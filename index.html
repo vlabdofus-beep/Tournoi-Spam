@@ -78,31 +78,39 @@ input::placeholder{color:#7d719a}
 .auth h2{font-size:32px;margin-bottom:20px}
 .auth .note{margin:20px 0 0;padding:0;background:none;border:0;font-size:15px}
 
-/* cartes : de vrais objets, donc les seuls coins arrondis du site */
-.c{--el:#888;position:relative;display:block;aspect-ratio:5/7;border-radius:8px;overflow:hidden;background:#0c0816;border:3px solid var(--el);color:#fff;text-align:left;padding:0}
-.c .art{position:absolute;inset:0;background:color-mix(in srgb,var(--el) 30%,#0c0816) center 30%/cover no-repeat}
-.c .eli{position:absolute;top:4px;left:4px;width:24px;height:24px}
-.c .gem{position:absolute;top:7px;right:7px;width:11px;height:11px;transform:rotate(45deg);background:var(--r);border:1px solid #0c0816}
-.c b{position:absolute;left:0;right:0;bottom:0;padding:20px 6px 6px;font-family:"Lilita One";font-weight:400;font-size:14px;line-height:1.05;background:linear-gradient(transparent,#0c0816 70%);overflow-wrap:break-word;hyphens:auto}
-.c .x{position:absolute;top:3px;right:3px;width:26px;height:26px;border:0;background:#0c0816d9;color:#fff;font-size:17px;line-height:1;z-index:2}
-.c .x:hover{background:var(--bad)}
-.tag{position:absolute;top:32px;left:4px;font-size:12px;font-weight:700;background:var(--mag);color:#fff;padding:1px 6px}
+/* cartes : reconstruites avec les calques du jeu (cadre d'élément, icône, rareté, barres de capacités).
+   Ce sont les seuls objets arrondis du site. */
+.c{--el:#888;--u:calc(100cqw / 961);container-type:inline-size;position:relative;display:block;width:100%;aspect-ratio:961/1375;padding:0;border:0;background:none;color:#fff;text-align:left;border-radius:calc(var(--u)*50)}
+.c .clip{position:absolute;inset:0;border-radius:calc(var(--u)*50);overflow:hidden;background:color-mix(in srgb,var(--el) 35%,#0c0816)}
+.c .art,.c .frame{position:absolute;inset:0;background-size:100% 100%;background-repeat:no-repeat}
+.c .fade{position:absolute;left:0;top:0;right:0;height:calc(var(--u)*270);background:linear-gradient(rgba(6,3,16,.9),rgba(6,3,16,0))}
+.c .ring{position:absolute;inset:0;border-radius:calc(var(--u)*50);box-shadow:inset 0 0 0 calc(var(--u)*15) #000;pointer-events:none}
+.c b{position:absolute;left:calc(var(--u)*150);top:calc(var(--u)*46);width:calc(var(--u)*700);font-family:"Lilita One";font-weight:400;font-size:max(11px,calc(var(--u)*78));line-height:1.02;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-shadow:0 0 .12em #000,0 0 .12em #000;hyphens:auto}
+.c .eli{position:absolute;left:calc(var(--u)*-55);top:calc(var(--u)*-45);width:calc(var(--u)*200);height:calc(var(--u)*200);pointer-events:none}
+.c .rar{position:absolute;left:calc(var(--u)*346);top:calc(var(--u)*1290);width:calc(var(--u)*269);height:calc(var(--u)*135);pointer-events:none}
+.c .ab{position:absolute;left:calc(var(--u)*38);width:calc(var(--u)*885);height:calc(var(--u)*141)}
+.c .ab::before{content:"";position:absolute;inset:0;background:url(https://spamgame.com/data/img/frame/ability-bar.webp) 0 0/100% 100% no-repeat;filter:brightness(0);opacity:.3}
+.c .ab i{position:absolute;left:calc(var(--u)*45);top:calc(var(--u)*20);width:calc(var(--u)*100);height:calc(var(--u)*100);background:center/contain no-repeat}
+.c .ab span{position:absolute;left:calc(var(--u)*170);right:calc(var(--u)*190);top:0;bottom:0;display:flex;align-items:center;justify-content:center;font-family:"Lilita One";font-size:calc(var(--u)*56);white-space:nowrap;overflow:hidden;text-shadow:0 0 .15em #000}
+.c .ab em{position:absolute;left:calc(var(--u)*714);top:calc(var(--u)*25);width:calc(var(--u)*91);height:calc(var(--u)*91);display:flex;align-items:center;justify-content:center;font:normal calc(var(--u)*62)/1 "Lilita One";background:#0009;border-radius:50%}
+@container (max-width:150px){.c .ab span{display:none}}
+.c .x{position:absolute;right:-8px;bottom:-8px;width:30px;height:30px;border:2px solid #0c0816;border-radius:50%;background:var(--bad);color:#fff;font-size:17px;line-height:1;z-index:3}
+.tag{position:absolute;left:0;bottom:calc(var(--u)*180);font-size:12px;font-weight:700;background:var(--mag);color:#fff;padding:1px 7px;z-index:2}
 
 /* le tapis de jeu : la pièce forte */
 .table{position:relative;padding:22px;background:
   repeating-linear-gradient(135deg,#ffffff05 0 2px,transparent 2px 14px),#1b1330;--cut:22px;clip-path:polygon(var(--cut) 0,100% 0,100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,0 100%,0 var(--cut))}
 .decks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
 @media(max-width:760px){.decks{grid-template-columns:minmax(0,1fr)}.table{padding:14px}}
-@media(max-width:520px){.slots{gap:6px}.slot .c b{font-size:11px;padding:14px 4px 4px}.slot .c .eli{width:20px;height:20px}.tabs button{font-size:18px;padding:10px 12px 8px}.grid{grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}.btn{flex:1 1 auto}}
+@media(max-width:520px){.slots{gap:8px}.tabs button{font-size:18px;padding:10px 12px 8px}.grid{grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}.btn{flex:1 1 auto}}
 .deck{padding:16px 14px 14px;background:#120c20;cursor:pointer;box-shadow:inset 0 4px 0 var(--line);transition:box-shadow .15s}
 .deck.active{box-shadow:inset 0 4px 0 var(--cyan)}
 .deck h3{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:14px;font-size:26px}
 .deck h3 small{font-family:"Barlow Semi Condensed";font-size:16px;color:var(--mut)}
 .deck.active h3 small{color:var(--cyan)}
 .slots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
-.slot{aspect-ratio:5/7;border-radius:8px;border:2px dashed #ffffff2e;display:flex;align-items:center;justify-content:center;font-family:"Lilita One";font-size:26px;color:#ffffff2e}
-.slot .c{width:100%;height:100%}
-.slot .gem{display:none}
+.slot{aspect-ratio:961/1375;border-radius:10px;border:2px dashed #ffffff2e;display:flex;align-items:center;justify-content:center;font-family:"Lilita One";font-size:26px;color:#ffffff2e}
+.slot .c{height:100%;cursor:zoom-in}
 .slot.full{border:0}
 .actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:22px 0 0}
 
@@ -117,11 +125,14 @@ input::placeholder{color:#7d719a}
 .chip.all{padding:4px 14px}
 .chip:hover{color:var(--ink)}
 .chip[aria-pressed=true]{background:var(--ink);color:#0c0816}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:12px}
-.grid button.c{cursor:pointer}
-.grid button.c:hover:not(:disabled){border-color:#fff}
-.grid button.c:disabled{cursor:not-allowed;filter:grayscale(.9) brightness(.5)}
-.grid button.c.sel{outline:3px solid var(--cyan);outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:16px 14px;padding:6px}
+.cell{position:relative}
+.grid .c{cursor:pointer}
+.grid .c:hover:not(:disabled) .ring{box-shadow:inset 0 0 0 calc(var(--u)*15) #000,0 0 0 2px #ffffffa0}
+.grid .c:disabled{cursor:not-allowed;filter:grayscale(.9) brightness(.45)}
+.grid .c.sel{outline:3px solid var(--cyan);outline-offset:3px}
+.info{position:absolute;right:-6px;top:-6px;width:28px;height:28px;border:2px solid var(--night);border-radius:50%;background:var(--raise);color:var(--ink);font:16px/1 "Lilita One";z-index:3}
+.info:hover{background:var(--cyan);color:#0c0816}
 
 /* decks inscrits */
 .toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:18px}
@@ -135,7 +146,7 @@ input::placeholder{color:#7d719a}
 @media(max-width:760px){.rd{grid-template-columns:minmax(0,1fr)}}
 .rd>div>span{font-weight:600;color:var(--mut)}
 .mini{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:6px}
-.mini .c b{font-size:12px;padding:14px 4px 4px}.mini .c .eli{width:19px;height:19px}
+.mini{gap:10px}.mini .c{cursor:zoom-in}.mini .c b{font-size:10px}
 
 /* administration */
 .panel{background:var(--plum);padding:22px 24px;margin-bottom:18px;--cut:14px;clip-path:polygon(var(--cut) 0,100% 0,100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,0 100%,0 var(--cut))}
@@ -154,6 +165,25 @@ td .rowbtns{display:flex;gap:6px;flex-wrap:wrap}
 .badge{font-size:14px;font-weight:600;color:var(--mut);white-space:nowrap}
 .badge.ad{color:var(--cyan)}.badge.bl{color:var(--bad)}.badge.ok{color:var(--ok)}
 .reset{display:flex;gap:6px;margin-top:8px}.reset input{min-height:36px;padding:6px 10px;max-width:190px}
+dialog#fiche{border:0;padding:0;background:var(--plum);color:var(--ink);width:min(780px,94vw);max-height:92vh;overflow:auto;clip-path:polygon(18px 0,100% 0,100% calc(100% - 18px),calc(100% - 18px) 100%,0 100%,0 18px)}
+dialog#fiche::backdrop{background:#0c0816d0}
+.fiche{display:grid;grid-template-columns:250px minmax(0,1fr);gap:26px;padding:26px}
+@media(max-width:620px){.fiche{grid-template-columns:minmax(0,1fr);padding:18px}.fiche .bigc{max-width:210px;margin:0 auto}}
+.fiche .bigc{padding:12px 0 0 12px}
+.fiche h2{font-size:32px}
+.fiche .meta{color:var(--mut);margin:6px 0 14px;display:flex;gap:8px 16px;flex-wrap:wrap;align-items:center}
+.fiche .meta img{width:22px;height:22px;vertical-align:-5px;margin-right:4px}
+.fiche .stats{display:flex;gap:26px;margin-bottom:16px}
+.fiche .stats div{color:var(--mut)}.fiche .stats b{display:block;font:26px/1 "Lilita One";color:var(--ink)}
+.fiche h3{font-size:20px;margin:18px 0 8px;color:var(--mut)}
+.fiche ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.fiche li{background:var(--night);padding:10px 14px;border-left:4px solid var(--el)}
+.fiche li h4{margin:0;font:400 19px "Lilita One";display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.fiche li h4 img{width:22px;height:22px}
+.fiche li h4 small{font:600 15px "Barlow Semi Condensed";color:var(--mut)}
+.fiche li p{margin:4px 0 0;white-space:pre-line;color:#ded6ef}
+.fiche .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.fiche .close{position:sticky;top:0;float:right;margin:-10px -10px 0 0}
 .foot{margin-top:56px;padding-top:16px;border-top:1px solid var(--line);color:var(--mut);font-size:15px}
 .foot a{color:var(--cyan)}
 </style>
@@ -209,8 +239,8 @@ td .rowbtns{display:flex;gap:6px;flex-wrap:wrap}
   <ul class="errs" id="errs"></ul>
   <div class="picker">
     <h2>Choisis tes cartes</h2>
-    <p>Clique sur un deck pour le sélectionner, puis sur les cartes à y ajouter. Une carte posée dans un deck ne peut pas aller dans l'autre.</p>
-    <div class="filters" id="filters"><input type="search" id="q" placeholder="Chercher une carte" aria-label="Chercher une carte"></div>
+    <p>Clique sur un deck pour le sélectionner, puis sur les cartes à y ajouter. Une carte posée dans un deck ne peut pas aller dans l'autre. Le bouton <b>?</b> ouvre la fiche complète de la carte. La recherche porte aussi sur les capacités et les passifs.</p>
+    <div class="filters" id="filters"><input type="search" id="q" placeholder="Carte, capacité ou passif" aria-label="Chercher une carte, une capacité ou un passif"></div>
     <div class="grid" id="grid"></div>
   </div>
 </section>
@@ -238,6 +268,7 @@ td .rowbtns{display:flex;gap:6px;flex-wrap:wrap}
     <p class="errs" id="adminErr"></p>
   </div>
 </section>
+<dialog id="fiche" aria-labelledby="ficheTitle"><div class="fiche" id="ficheBody"></div></dialog>
 <p class="foot">Tournoi organisé par la communauté, sans lien officiel avec l'éditeur. Illustrations des cartes : <a href="https://spamgame.com/spamdex">spamgame.com</a>.</p>
 </main>
 
@@ -255,7 +286,8 @@ const EL={fire:["Feu","#ff5a36"],water:["Eau","#2f8fff"],nature:["Nature","#3ccf
 const RAR={common:["Commune","#a9b1c4"],rare:["Rare","#3aa0ff"],epic:["Épique","#c04dff"],legendary:["Légendaire","#ffb020"],divine:["Divine","#ff5fcf"]};
 const elIcon=e=>SPAM+"img/elements/"+e+".webp";
 const BY=new Map(CARDS.map(c=>[c[0],c]));
-const ART=new Map(); // numéro -> {t: petite image, s: grande image}
+const DATA=new Map(); // numéro -> illustrations, PV, capacités, passifs, talents (chargés depuis spamgame.com)
+const FRAME=SPAM+"img/frame/";
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
 const PSEUDO_RE=/^[A-Za-z0-9][A-Za-z0-9_-]{2,19}$/;
@@ -268,11 +300,12 @@ const admin=()=>!!(S.profile?.is_admin&&!S.profile?.blocked);
 
 /* ---------- rendu d'une carte ---------- */
 function cardInner(n,{big=false,extra=""}={}){
-  const c=BY.get(n);if(!c)return `<span class="art"></span><b>Carte inconnue</b>`;
-  const a=ART.get(n),src=a?(big?a.s:a.t):"";
-  return `<span class="art${src?" img":""}"${src?` style="background-image:url('${esc(src)}')"`:""}></span>`+
-    `<img class="eli" src="${elIcon(c[2])}" alt="${EL[c[2]][0]}" loading="lazy" onerror="this.remove()">`+
-    `<span class="gem" style="--r:${RAR[c[3]][1]}" title="${RAR[c[3]][0]}"></span><b>${esc(c[1])}</b>${extra}`;
+  const c=BY.get(n);if(!c)return `<span class="clip"></span><b>Carte inconnue</b>`;
+  const d=DATA.get(n),src=d?(big?d.s:d.t):"";
+  const ab=d?d.ab.slice(0,3).map((x,i)=>`<span class="ab" style="top:calc(var(--u)*${(763+i*146.25).toFixed(2)})">${x.el[0]?`<i style="background-image:url('${elIcon(x.el[0])}')"></i>`:""}<span>${esc(x.n)}</span>${x.cd?`<em>${x.cd}</em>`:""}</span>`).join(""):"";
+  return `<span class="clip"><span class="art"${src?` style="background-image:url('${esc(src)}')"`:""}></span><span class="frame" style="background-image:url('${FRAME}body-${c[2]}.webp')"></span><span class="fade"></span></span>`+
+    `<b>${esc(c[1])}</b>${ab}<span class="ring"></span>`+
+    `<img class="eli" src="${elIcon(c[2])}" alt="" onerror="this.remove()"><img class="rar" src="${FRAME}rarity-${c[3]}.webp" alt="" onerror="this.remove()">${extra}`;
 }
 const cardStyle=n=>{const c=BY.get(n);return c?`--el:${EL[c[2]][1]}`:"";};
 const cardTitle=n=>{const c=BY.get(n);return c?`${c[1]}, ${EL[c[2]][0]}, ${RAR[c[3]][0]}`:"";};
@@ -350,16 +383,16 @@ function renderForm(){
 function renderDecks(){
   for(const d of [0,1]){const cards=S.decks[d];
     $("slots"+d).innerHTML=Array.from({length:DECK_SIZE},(_,i)=>{const n=cards[i];if(n==null)return `<div class="slot">${i+1}</div>`;
-      return `<div class="slot full"><div class="c" style="${cardStyle(n)}" title="${esc(cardTitle(n))}">${cardInner(n,{big:true,extra:`<button class="x" data-rm="${d}:${n}" aria-label="Retirer ${esc(BY.get(n)[1])}">×</button>`})}</div></div>`;}).join("");
+      return `<div class="slot full"><div class="c" data-n="${n}" style="${cardStyle(n)}" title="${esc(cardTitle(n))}">${cardInner(n,{big:true,extra:`<button class="x" data-rm="${d}:${n}" aria-label="Retirer ${esc(BY.get(n)[1])}">×</button>`})}</div></div>`;}).join("");
     $("cnt"+d).textContent=cards.length+" sur "+DECK_SIZE;document.querySelector(`.deck[data-deck="${d}"]`).classList.toggle("active",S.active===d);}
   renderGrid();
 }
 function renderGrid(){
   const q=S.q.trim().toLowerCase(),other=S.decks[1-S.active],mine=S.decks[S.active],full=mine.length>=DECK_SIZE;
-  $("grid").innerHTML=CARDS.filter(c=>(!S.el||c[2]===S.el)&&(!q||c[1].toLowerCase().includes(q))).map(c=>{
+  $("grid").innerHTML=CARDS.filter(c=>(!S.el||c[2]===S.el)&&(!q||c[1].toLowerCase().includes(q)||(DATA.get(c[0])?.search||"").includes(q))).map(c=>{
     const n=c[0],inO=other.includes(n),inM=mine.includes(n),dis=inO||(!inM&&full);
     const tag=inO?`<span class="tag">Deck ${2-S.active}</span>`:inM?`<span class="tag">Deck ${S.active+1}</span>`:"";
-    return `<button class="c${inM?" sel":""}" style="${cardStyle(n)}" data-card="${n}" title="${esc(cardTitle(n))}" ${dis?"disabled":""} aria-pressed="${inM}">${cardInner(n,{extra:tag})}</button>`;}).join("")||`<p class="note">Aucune carte ne correspond.</p>`;
+    return `<div class="cell"><button class="c${inM?" sel":""}" style="${cardStyle(n)}" data-card="${n}" title="${esc(cardTitle(n))}" ${dis?"disabled":""} aria-pressed="${inM}">${cardInner(n,{extra:tag})}</button><button class="info" data-info="${n}" aria-label="Fiche de ${esc(c[1])}">?</button></div>`;}).join("")||`<p class="note">Aucune carte ne correspond.</p>`;
   document.querySelectorAll("#filters .chip").forEach(b=>b.setAttribute("aria-pressed",b.dataset.el===S.el));
 }
 $("filters").insertAdjacentHTML("beforeend",`<button class="chip all" data-el="" aria-pressed="true">Tous</button>`+
@@ -380,9 +413,9 @@ async function submit(){
   S.mine=data;$("saveMsg").innerHTML=`<span class="okmsg">Inscription enregistrée ✓</span>`;renderForm();
 }
 document.querySelector(".decks").addEventListener("click",e=>{const rm=e.target.closest("[data-rm]");if(rm){e.stopPropagation();const[d,n]=rm.dataset.rm.split(":").map(Number);S.decks[d]=S.decks[d].filter(x=>x!==n);S.active=d;renderDecks();return;}
-  const d=e.target.closest(".deck");if(d){S.active=+d.dataset.deck;renderDecks();}});
+  const d=e.target.closest(".deck");if(d){S.active=+d.dataset.deck;const card=e.target.closest(".c[data-n]");renderDecks();if(card)openFiche(+card.dataset.n);}});
 document.querySelector(".decks").addEventListener("keydown",e=>{const d=e.target.closest(".deck");if(d&&e.target===d&&(e.key==="Enter"||e.key===" ")){e.preventDefault();S.active=+d.dataset.deck;renderDecks();}});
-$("grid").addEventListener("click",e=>{const b=e.target.closest("[data-card]");if(b&&!b.disabled)toggleCard(+b.dataset.card);});
+$("grid").addEventListener("click",e=>{const i=e.target.closest("[data-info]");if(i)return openFiche(+i.dataset.info);const b=e.target.closest("[data-card]");if(b&&!b.disabled)toggleCard(+b.dataset.card);});
 $("filters").addEventListener("click",e=>{const b=e.target.closest("[data-el]");if(b){S.el=b.dataset.el;renderGrid();}});
 $("q").addEventListener("input",e=>{S.q=e.target.value;renderGrid();});
 $("submit").addEventListener("click",submit);
@@ -400,10 +433,11 @@ function renderRegs(){
   const q=S.rq.trim().toLowerCase();
   const list=S.regs.filter(r=>!q||r.pseudo.toLowerCase().includes(q)||[...r.deck1,...r.deck2].some(n=>(BY.get(n)?.[1]||"").toLowerCase().includes(q))).sort((a,b)=>a.pseudo.localeCompare(b.pseudo,"fr"));
   $("rcount").textContent=`${S.regs.length} inscrit${S.regs.length>1?"s":""}`;$("copy").classList.toggle("hide",!admin());
-  const mini=a=>`<div class="mini">${a.map(n=>`<div class="c" style="${cardStyle(n)}" title="${esc(cardTitle(n))}">${cardInner(n)}</div>`).join("")}</div>`;
+  const mini=a=>`<div class="mini">${a.map(n=>`<div class="c" data-n="${n}" style="${cardStyle(n)}" title="${esc(cardTitle(n))}">${cardInner(n)}</div>`).join("")}</div>`;
   $("regs").innerHTML=list.length?list.map(r=>`<article class="reg"><header><h3>${esc(r.pseudo)}${r.user_id===S.session.user.id?" (toi)":""}</h3><time>${esc(fmt(r.updated_at))}</time>${admin()?`<button class="sm danger" data-delreg="${esc(r.user_id)}">Supprimer l'inscription</button>`:""}</header>
     <div class="rd"><div><span>Deck 1</span>${mini(r.deck1)}</div><div><span>Deck 2</span>${mini(r.deck2)}</div></div></article>`).join(""):`<p class="note">Aucune inscription pour l'instant.</p>`;
 }
+$("regs").addEventListener("click",e=>{const c=e.target.closest(".c[data-n]");if(c)openFiche(+c.dataset.n);});
 $("rq").addEventListener("input",e=>{S.rq=e.target.value;renderRegs();});
 $("reload").addEventListener("click",loadRegs);
 $("copy").addEventListener("click",()=>{const t=S.regs.map(r=>`${r.pseudo} — Deck 1 : ${r.deck1.map(n=>BY.get(n)?.[1]).join(", ")} | Deck 2 : ${r.deck2.map(n=>BY.get(n)?.[1]).join(", ")}`).join("\n");
@@ -448,11 +482,48 @@ async function setSetting(k){const next={[k]:!S.settings[k]};const {error}=await
 $("swOpen").addEventListener("click",()=>setSetting("open"));
 $("swVis").addEventListener("click",()=>setSetting("visible"));
 
-/* ---------- illustrations (chargées depuis spamgame.com) ---------- */
-fetch(CARDS_JSON).then(r=>r.ok?r.json():null).then(d=>{
-  if(!d?.cards)return;
-  for(const x of d.cards){const a=x.artwork||{};if(a.tiny||a.small)ART.set(x.number,{t:SPAM+(a.tiny||a.small),s:SPAM+(a.small||a.tiny)});}
-  if(S.tab==="form")renderDecks();if(S.tab==="decks")renderRegs();
+/* ---------- fiche d'une carte ---------- */
+function openFiche(n){if(!BY.has(n))return;S.fiche=n;renderFiche();const dl=$("fiche");if(!dl.open)dl.showModal();}
+function renderFiche(){
+  const n=S.fiche,c=BY.get(n),d=DATA.get(n),el=EL[c[2]];
+  const inD=S.decks.findIndex(x=>x.includes(n));
+  let acts="";
+  if(S.tab==="form"&&S.session){
+    if(inD>=0)acts=`<button class="btn ghost" data-fa="rm" data-d="${inD}">Retirer du deck ${inD+1}</button>`;
+    else acts=[0,1].filter(i=>S.decks[i].length<DECK_SIZE).map(i=>`<button class="btn" data-fa="add" data-d="${i}">Ajouter au deck ${i+1}</button>`).join("")||`<span class="note" style="margin:0">Tes deux decks sont complets.</span>`;
+  }
+  const extra=a=>[a.pr<100?`précision ${a.pr} %`:"",a.us?`usage limité ${a.us}`:"",a.cd?`recharge ${a.cd}`:""].filter(Boolean).join(", ");
+  const list=(arr,mk)=>arr.length?`<ul>${arr.map(mk).join("")}</ul>`:`<p class="note" style="margin:0">Aucun.</p>`;
+  $("ficheBody").innerHTML=`<div class="bigc"><div class="c" style="${cardStyle(n)}">${cardInner(n,{big:true})}</div></div>
+  <div style="--el:${el[1]}"><button class="sm close" data-fa="close">Fermer</button>
+    <h2 id="ficheTitle">${esc(c[1])}</h2>
+    <div class="meta"><span><img src="${elIcon(c[2])}" alt="">${el[0]}</span><span style="color:${RAR[c[3]][1]}">${RAR[c[3]][0]}</span><span>N° ${n}</span></div>
+    ${d?`<div class="stats"><div><b>${d.hp}</b>PV</div><div><b>${d.sp}</b>Spamton par tour</div></div>
+    <h3>Capacités</h3>${list(d.ab,a=>`<li><h4>${a.el.map(e=>`<img src="${elIcon(e)}" alt="">`).join("")}${esc(a.n)} <small>${esc(extra(a))}</small></h4><p>${esc(a.e)}</p></li>`)}
+    <h3>Passifs</h3>${list(d.sk,k=>`<li><h4>${esc(k.n)}</h4><p>${esc(k.e)}</p></li>`)}
+    <h3>Talents au choix</h3>${list(d.ta,t=>`<li><h4>${esc(t.n)}</h4><p>${esc(t.e)}</p></li>`)}`
+    :`<p class="note">Détails indisponibles : les données de spamgame.com ne sont pas chargées.</p>`}
+    <div class="acts">${acts}</div></div>`;
+}
+$("fiche").addEventListener("click",e=>{
+  if(e.target===$("fiche"))return $("fiche").close();
+  const b=e.target.closest("[data-fa]");if(!b)return;
+  if(b.dataset.fa==="close")return $("fiche").close();
+  const d=+b.dataset.d,n=S.fiche;
+  if(b.dataset.fa==="rm")S.decks[d]=S.decks[d].filter(x=>x!==n);
+  if(b.dataset.fa==="add"&&!S.decks[1-d].includes(n)&&S.decks[d].length<DECK_SIZE)S.decks[d].push(n);
+  S.active=d;$("saveMsg").textContent="";renderDecks();$("fiche").close();
+});
+
+/* ---------- données des cartes (chargées depuis spamgame.com) ---------- */
+fetch(CARDS_JSON).then(r=>r.ok?r.json():null).then(j=>{
+  if(!j?.cards)return;
+  for(const x of j.cards){const a=x.artwork||{};
+    const ab=(x.abilities||[]).map(y=>({n:y.name,e:y.effect||"",cd:y.cooldown||0,el:y.elements||[],pr:y.precision??100,us:y.uses||0}));
+    const sk=(x.skills||[]).map(k=>({n:k.name,e:k.effect||""})),ta=(x.talents||[]).map(t=>({n:t.name,e:t.effect||""}));
+    DATA.set(x.number,{t:SPAM+(a.tiny||a.small||""),s:SPAM+(a.small||a.tiny||""),hp:x.hp,sp:x.spamton,ab,sk,ta,
+      search:[...ab.map(y=>y.n+" "+y.e),...sk.map(k=>k.n+" "+k.e)].join(" ").toLowerCase()});}
+  if(S.tab==="form")renderDecks();if(S.tab==="decks")renderRegs();if($("fiche").open)renderFiche();
 }).catch(()=>{});
 
 /* ---------- démarrage ---------- */
