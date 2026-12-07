@@ -8,62 +8,161 @@
 <meta name="theme-color" content="#0e0b14">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://spamgame.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Lilita+One&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@400;600;700&family=Lilita+One&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#0e0b14;--panel:#1a1426;--panel2:#231b33;--line:#ffffff1f;--ink:#fff;--mut:#b9b1cc;
-  --mag:#e23cff;--cyan:#68f1ff;--grad:linear-gradient(90deg,var(--mag),var(--cyan));--ok:#3fb950;--bad:#ff4d6d;--lime:#a6f04a}
+/* Tournoi SPAM — la table d'inscription.
+   Une seule pièce forte : le tapis de jeu des deux decks. Tout le reste est
+   de l'interface de jeu plate : panneaux à coins coupés, aucun arrondi
+   (sauf les cartes, qui sont des objets), aucune lueur, aucun dégradé décoratif.
+   Couleurs : nuit #130e1f, prune #1e1631, relief #2b2047, filet #3d2f5e,
+   cyan #5ff0ff (action), magenta #e23cff (repère de deck).
+   Type : Lilita One (celle du jeu) pour les titres et les boutons,
+   Barlow Semi Condensed pour tout le reste. */
+:root{color-scheme:dark;--night:#130e1f;--plum:#1e1631;--raise:#2b2047;--line:#3d2f5e;--ink:#f4effd;--mut:#a89cc6;
+  --cyan:#5ff0ff;--mag:#e23cff;--ok:#57d36b;--bad:#ff5470;--cut:10px;
+  --chamfer:polygon(var(--cut) 0,100% 0,100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,0 100%,0 var(--cut))}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;min-height:100vh;background:var(--bg) radial-gradient(ellipse at 50% 0%,rgba(122,0,163,.38),transparent 60%) no-repeat;color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3,.lil{font-family:"Lilita One",system-ui,sans-serif;font-weight:400;letter-spacing:.01em;line-height:1.1;margin:0}
-button,input{font:inherit}button{cursor:pointer}
-:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
-.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+body{margin:0;min-height:100vh;background:var(--night);color:var(--ink);font:17px/1.45 "Barlow Semi Condensed",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Lilita One",system-ui,sans-serif;font-weight:400;line-height:1.05;margin:0}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px)}
 .hide{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
-/* ---- en-tête ---- */
-.top{background:linear-gradient(90deg,#0c042c,#080028 22%,#080028 58%,#201a3f 78%,#423959 91%,#5a4f73);border-bottom:1px solid var(--line)}
-.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:14px;padding-bottom:14px}
-.brand{display:flex;align-items:center;gap:14px}
-.brand h1 img{display:block;height:clamp(40px,6vw,56px);width:auto;filter:drop-shadow(0 4px 14px #0008)}
-.brand span small{display:block;font-family:Inter;font-size:12px;color:var(--mut);letter-spacing:0}
-.brand h1{font-size:clamp(28px,4vw,40px);background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-.brand span{font-family:"Lilita One";font-size:20px;color:#fff}
-.me{display:flex;align-items:center;gap:10px;font-size:15px;color:var(--mut)}
-.me b{color:#fff;font-weight:700}
-.hero{padding:26px 0 8px}
-.status{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
-.pill{font-size:13px;padding:5px 12px;border-radius:99px;background:#ffffff14;border:1px solid var(--line);color:#fff;display:inline-flex;align-items:center;gap:6px}
-.pill::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--mut)}
-.pill.on::before{background:var(--ok)}.pill.off::before{background:var(--bad)}.pill.cy::before{background:var(--cyan)}
-.tabs{display:inline-flex;gap:6px;flex-wrap:wrap;padding:5px;border-radius:14px;background:#00000040;border:1px solid var(--line)}
-.tabs button{border:1px solid transparent;background:transparent;color:var(--mut);padding:9px 18px;border-radius:9px;font-family:"Lilita One";font-size:17px;min-height:44px}
-.tabs button[aria-selected=true]{background:#ffffff1f;border-color:#fff;color:#fff}
-main{padding:22px 0 72px}
+/* en-tête : bandeau de menu de jeu */
+.top{background:#0c0816;border-bottom:2px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:12px;padding-bottom:12px}
+.brand{display:flex;align-items:center;gap:16px}
+.brand h1 img{display:block;height:clamp(40px,6vw,54px);width:auto}
+.brand span{font-family:"Lilita One";font-size:24px;line-height:1}
+.brand span small{display:block;font-family:"Barlow Semi Condensed";font-size:14px;color:var(--mut);margin-top:3px}
+.me{display:flex;align-items:center;gap:14px;color:var(--mut)}
+.me b{color:var(--ink);font-weight:600}
+.hero{padding:22px 0 0;margin-bottom:26px}
+.status{display:flex;gap:6px 22px;flex-wrap:wrap;margin-bottom:16px;font-size:16px;color:var(--mut)}
+.status span{display:inline-flex;align-items:center;gap:8px}
+.status span::before{content:"";width:9px;height:9px;background:var(--mut)}
+.status .on::before{background:var(--ok)}.status .off::before{background:var(--bad)}.status .cy::before{background:var(--cyan)}
+.status .on,.status .off,.status .cy{color:var(--ink)}
 
-/* ---- éléments communs ---- */
-.note{margin:14px 0;padding:12px 14px;border-radius:12px;background:var(--panel);border:1px solid var(--line);color:var(--mut);font-size:15px}
-.note b{color:#fff}
-.note.warn{border-color:var(--mag);color:#fff}
-.field{display:grid;gap:6px;margin-bottom:16px}
-.field label{font-family:"Lilita One";font-size:17px}.field small{color:var(--mut);font-size:14px}
-input[type=text],input[type=search],input[type=password]{min-height:44px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:#0b0912;color:#fff;font-size:16px;width:100%}
-input::placeholder{color:#8d86a0}
-.btn{min-height:46px;padding:10px 22px;border-radius:10px;border:0;background:var(--grad);color:#0b0912;font-family:"Lilita One";font-size:18px;box-shadow:0 6px 24px -8px var(--mag)}
-.btn.ghost,.sm{background:#ffffff1f;color:#fff;border:1px solid #ffffffb0;box-shadow:none}
-.btn:disabled{opacity:.4;cursor:not-allowed}
-.sm{min-height:36px;padding:6px 12px;border-radius:9px;font-size:14px}
-.sm.danger{border-color:var(--bad);color:var(--bad);background:#ff4d6d14}
-.errs{color:var(--bad);font-size:15px;margin:8px 0 0;padding-left:18px}
-.okmsg{color:var(--lime);font-weight:700}
-.auth{max-width:460px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:0 20px 60px -30px #7a00a3}
-.auth h2{font-size:28px;margin-bottom:18px}
+/* onglets : barre de menu soulignée */
+.tabs{display:flex;gap:4px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;border-bottom:2px solid var(--line)}
+.tabs button{flex:none}
+.tabs button{background:none;border:0;border-bottom:4px solid transparent;margin-bottom:-2px;padding:10px 16px 8px;font-family:"Lilita One";font-size:20px;color:var(--mut);min-height:46px}
+.tabs button:hover{color:var(--ink)}
+.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--cyan)}
+main{padding:0 0 72px}
+
+/* commandes */
+.btn{min-height:48px;padding:10px 26px;border:0;background:var(--cyan);color:#0c0816;font-family:"Lilita One";font-size:19px;clip-path:var(--chamfer)}
+.btn:hover:not(:disabled){background:#9ef6ff}
+.btn.ghost{background:var(--raise);color:var(--ink)}
+.btn.ghost:hover{background:var(--line)}
+.btn:disabled{opacity:.35;cursor:not-allowed}
+.sm{min-height:36px;padding:5px 12px;border:0;background:var(--raise);color:var(--ink);font-size:15px;font-weight:600;--cut:6px;clip-path:var(--chamfer)}
+.sm:hover{background:var(--line)}
+.sm.danger{color:var(--bad)}
+input[type=text],input[type=search],input[type=password]{min-height:46px;padding:10px 12px;border:0;border-bottom:2px solid var(--line);background:#0c0816;color:var(--ink);font-size:17px;width:100%;border-radius:0}
+input:focus{border-bottom-color:var(--cyan);outline:none}
+input::placeholder{color:#7d719a}
+.field{display:grid;gap:6px;margin-bottom:18px}
+.field label{font-weight:600}.field small{color:var(--mut);font-size:15px}
+.note{margin:0 0 18px;padding:12px 16px;background:var(--plum);border-left:4px solid var(--line);color:var(--mut)}
+.note b{color:var(--ink);font-weight:600}
+.note.warn{border-left-color:var(--mag);color:var(--ink)}
+.errs{color:var(--bad);margin:10px 0 0;padding-left:18px}
+.okmsg{color:var(--ok);font-weight:600}
+
+/* connexion / création de compte */
+.auth{max-width:440px;background:var(--plum);padding:26px 28px 24px;--cut:16px;clip-path:var(--chamfer)}
+.auth h2{font-size:32px;margin-bottom:20px}
+.auth .note{margin:20px 0 0;padding:0;background:none;border:0;font-size:15px}
+
+/* cartes : de vrais objets, donc les seuls coins arrondis du site */
+.c{--el:#888;position:relative;display:block;aspect-ratio:5/7;border-radius:8px;overflow:hidden;background:#0c0816;border:3px solid var(--el);color:#fff;text-align:left;padding:0}
+.c .art{position:absolute;inset:0;background:color-mix(in srgb,var(--el) 30%,#0c0816) center 30%/cover no-repeat}
+.c .eli{position:absolute;top:4px;left:4px;width:24px;height:24px}
+.c .gem{position:absolute;top:7px;right:7px;width:11px;height:11px;transform:rotate(45deg);background:var(--r);border:1px solid #0c0816}
+.c b{position:absolute;left:0;right:0;bottom:0;padding:20px 6px 6px;font-family:"Lilita One";font-weight:400;font-size:14px;line-height:1.05;background:linear-gradient(transparent,#0c0816 70%);overflow-wrap:break-word;hyphens:auto}
+.c .x{position:absolute;top:3px;right:3px;width:26px;height:26px;border:0;background:#0c0816d9;color:#fff;font-size:17px;line-height:1;z-index:2}
+.c .x:hover{background:var(--bad)}
+.tag{position:absolute;top:32px;left:4px;font-size:12px;font-weight:700;background:var(--mag);color:#fff;padding:1px 6px}
+
+/* le tapis de jeu : la pièce forte */
+.table{position:relative;padding:22px;background:
+  repeating-linear-gradient(135deg,#ffffff05 0 2px,transparent 2px 14px),#1b1330;--cut:22px;clip-path:var(--chamfer)}
+.decks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+@media(max-width:760px){.decks{grid-template-columns:minmax(0,1fr)}.table{padding:14px}}
+@media(max-width:520px){.slots{gap:6px}.slot .c b{font-size:11px;padding:14px 4px 4px}.slot .c .eli{width:20px;height:20px}.tabs button{font-size:18px;padding:10px 12px 8px}.grid{grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}.btn{flex:1 1 auto}}
+.deck{padding:16px 14px 14px;background:#120c20;cursor:pointer;box-shadow:inset 0 4px 0 var(--line);transition:box-shadow .15s}
+.deck.active{box-shadow:inset 0 4px 0 var(--cyan)}
+.deck h3{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:14px;font-size:26px}
+.deck h3 small{font-family:"Barlow Semi Condensed";font-size:16px;color:var(--mut)}
+.deck.active h3 small{color:var(--cyan)}
+.slots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.slot{aspect-ratio:5/7;border-radius:8px;border:2px dashed #ffffff2e;display:flex;align-items:center;justify-content:center;font-family:"Lilita One";font-size:26px;color:#ffffff2e}
+.slot .c{width:100%;height:100%}
+.slot .gem{display:none}
+.slot.full{border:0}
+.actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:22px 0 0}
+
+/* catalogue */
+.picker{margin-top:40px}
+.picker h2{font-size:30px;margin-bottom:6px}
+.picker p{margin:0 0 16px;color:var(--mut);max-width:68ch}
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px;align-items:center}
+.filters input{max-width:250px;margin-right:10px}
+.chip{min-height:42px;padding:4px 12px 4px 6px;border:0;background:var(--plum);color:var(--mut);font-size:16px;font-weight:600;display:inline-flex;align-items:center;gap:6px;--cut:6px;clip-path:var(--chamfer)}
+.chip img{width:28px;height:28px}
+.chip.all{padding:4px 14px}
+.chip:hover{color:var(--ink)}
+.chip[aria-pressed=true]{background:var(--ink);color:#0c0816}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:12px}
+.grid button.c{cursor:pointer}
+.grid button.c:hover:not(:disabled){border-color:#fff}
+.grid button.c:disabled{cursor:not-allowed;filter:grayscale(.9) brightness(.5)}
+.grid button.c.sel{outline:3px solid var(--cyan);outline-offset:2px}
+
+/* decks inscrits */
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:18px}
+.toolbar input{max-width:320px}
+.toolbar .count{color:var(--mut);margin-right:auto}
+.list{display:grid;gap:12px}
+.reg{background:var(--plum);padding:16px 18px;--cut:12px;clip-path:var(--chamfer)}
+.reg header{display:flex;gap:12px;flex-wrap:wrap;align-items:baseline;margin-bottom:12px}
+.reg h3{font-size:24px}.reg time{color:var(--mut);font-size:15px;margin-right:auto}
+.rd{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+@media(max-width:760px){.rd{grid-template-columns:minmax(0,1fr)}}
+.rd>div>span{font-weight:600;color:var(--mut)}
+.mini{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:6px}
+.mini .c b{font-size:12px;padding:14px 4px 4px}.mini .c .eli{width:19px;height:19px}
+
+/* administration */
+.panel{background:var(--plum);padding:22px 24px;margin-bottom:18px;--cut:14px;clip-path:var(--chamfer)}
+.panel h2{font-size:28px;margin-bottom:10px}
+.tg{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 0;border-top:1px solid var(--line)}
+.tg:first-of-type{border-top:0}.tg p{margin:0;font-weight:600}.tg p small{display:block;color:var(--mut);font-size:15px;font-weight:400}
+.sw{width:54px;height:28px;border:0;background:var(--night);position:relative;flex:none;box-shadow:inset 0 0 0 2px var(--line)}
+.sw::after{content:"";position:absolute;top:5px;left:5px;width:18px;height:18px;background:var(--mut);transition:left .12s}
+.sw[aria-checked=true]{box-shadow:inset 0 0 0 2px var(--cyan)}
+.sw[aria-checked=true]::after{left:31px;background:var(--cyan)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:11px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-size:15px;color:var(--mut);font-weight:600}
+td .rowbtns{display:flex;gap:6px;flex-wrap:wrap}
+.badge{font-size:14px;font-weight:600;color:var(--mut);white-space:nowrap}
+.badge.ad{color:var(--cyan)}.badge.bl{color:var(--bad)}.badge.ok{color:var(--ok)}
+.reset{display:flex;gap:6px;margin-top:8px}.reset input{min-height:36px;padding:6px 10px;max-width:190px}
+.foot{margin-top:56px;padding-top:16px;border-top:1px solid var(--line);color:var(--mut);font-size:15px}
+.foot a{color:var(--cyan)}
 </style>
 </head>
 <body>
 <header class="top">
   <div class="wrap">
-    <div class="brand"><h1><img src="https://spamgame.com/img/LogoSPAM.png" alt="SPAM" onerror="this.replaceWith('SPAM')"></h1><span>Tournoi<small>communautaire · non officiel</small></span></div>
+    <div class="brand"><h1><img src="https://spamgame.com/img/LogoSPAM.png" alt="SPAM" onerror="this.replaceWith('SPAM')"></h1><span>Tournoi<small>Communautaire, non officiel</small></span></div>
     <div class="me hide" id="me"><span>Connecté : <b id="meName"></b></span><button class="sm" id="logout">Déconnexion</button></div>
   </div>
 </header>
@@ -97,50 +196,12 @@ input::placeholder{color:#8d86a0}
   </form>
 </section>
 
-<style>
-/* ---- cartes ---- */
-.c{--el:#888;position:relative;display:block;aspect-ratio:5/7;border-radius:12px;overflow:hidden;background:#151020;border:3px solid var(--el);color:#fff;text-align:left;padding:0;box-shadow:0 8px 22px -12px var(--el)}
-.c .art{position:absolute;inset:0;background:radial-gradient(circle at 50% 35%,color-mix(in srgb,var(--el) 55%,#000),#0b0912) center/cover;background-size:cover;background-position:center 30%}
-.c .art.img{background-color:#0b0912}
-.c .eli{position:absolute;top:5px;left:5px;width:24px;height:24px;border-radius:50%;background:#0009;padding:2px}
-.c .gem{position:absolute;top:7px;right:7px;width:12px;height:12px;transform:rotate(45deg);border-radius:3px;background:var(--r);box-shadow:0 0 8px var(--r);border:1px solid #fff8}
-.c b{position:absolute;left:0;right:0;bottom:0;padding:22px 7px 7px;font-family:"Lilita One";font-weight:400;font-size:14px;line-height:1.05;background:linear-gradient(transparent,#000d 45%);overflow-wrap:anywhere;text-shadow:0 1px 2px #000}
-.c .x{position:absolute;top:34px;right:4px;width:28px;height:28px;border-radius:50%;border:1px solid #fff9;background:#000a;color:#fff;font-size:16px;line-height:1;z-index:2}
-.tag{position:absolute;top:34px;left:5px;font-size:11px;font-weight:700;background:var(--mag);color:#fff;padding:2px 7px;border-radius:6px}
-
-.decks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-@media(max-width:760px){.decks{grid-template-columns:minmax(0,1fr)}}
-.deck{background:linear-gradient(160deg,var(--panel2),var(--panel));border-radius:18px;padding:14px;border:2px solid var(--line);cursor:pointer;transition:border-color .15s,box-shadow .15s}
-.deck.active{border-color:var(--cyan);box-shadow:0 0 0 4px #68f1ff22,0 20px 50px -30px var(--cyan)}
-.deck h3{font-size:22px;display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}
-.deck h3 small{font-family:Inter;font-size:13px;color:var(--mut);background:#0006;padding:3px 10px;border-radius:99px}
-.deck.active h3 small{color:var(--cyan)}
-.slots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-.slot{aspect-ratio:5/7;border-radius:12px;border:2px dashed #ffffff40;display:flex;align-items:center;justify-content:center;font-family:"Lilita One";font-size:15px;color:#ffffff66;text-align:center;padding:4px;background:#0004}
-.slot .c{width:100%;height:100%}
-.slot.full{border:0;padding:0;background:none}
-.actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:20px 0 4px}
-.picker{margin-top:30px}
-.picker h2{font-size:28px;margin-bottom:4px}
-.picker p{margin:0 0 14px;color:var(--mut);font-size:15px}
-.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;align-items:center}
-.filters input{max-width:260px}
-.chip{min-height:42px;padding:5px 12px 5px 6px;border-radius:99px;border:1px solid var(--line);background:#ffffff0f;color:#fff;font-size:14px;display:inline-flex;align-items:center;gap:6px}
-.chip img{width:28px;height:28px}
-.chip.all{padding:5px 16px}
-.chip[aria-pressed=true]{background:#ffffff26;border-color:#fff}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:12px}
-.grid button.c{cursor:pointer;transition:transform .12s,filter .12s}
-.grid button.c:hover:not(:disabled){transform:translateY(-3px)}
-.grid button.c:disabled{cursor:not-allowed;filter:grayscale(.9) brightness(.55)}
-.grid button.c.sel{outline:3px solid var(--cyan);outline-offset:3px}
-</style>
 <section id="v-form" class="hide">
   <div id="formNote"></div>
-  <div class="decks">
-    <div class="deck active" data-deck="0" tabindex="0" role="button" aria-label="Choisir le deck 1"><h3>Deck 1 <small id="cnt0">0/4</small></h3><div class="slots" id="slots0"></div></div>
-    <div class="deck" data-deck="1" tabindex="0" role="button" aria-label="Choisir le deck 2"><h3>Deck 2 <small id="cnt1">0/4</small></h3><div class="slots" id="slots1"></div></div>
-  </div>
+  <div class="table"><div class="decks">
+    <div class="deck active" data-deck="0" tabindex="0" role="button" aria-label="Choisir le deck 1"><h3>Deck 1 <small id="cnt0">0 sur 4</small></h3><div class="slots" id="slots0"></div></div>
+    <div class="deck" data-deck="1" tabindex="0" role="button" aria-label="Choisir le deck 2"><h3>Deck 2 <small id="cnt1">0 sur 4</small></h3><div class="slots" id="slots1"></div></div>
+  </div></div>
   <div class="actions">
     <button class="btn" id="submit">Valider mon inscription</button>
     <button class="btn ghost" id="reset">Vider les decks</button>
@@ -155,19 +216,6 @@ input::placeholder{color:#8d86a0}
   </div>
 </section>
 
-<style>
-.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
-.toolbar .count{color:var(--mut)}
-.list{display:grid;gap:14px}
-.reg{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px}
-.reg header{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
-.reg h3{font-size:22px}.reg time{color:var(--mut);font-size:13px}
-.rd{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-@media(max-width:760px){.rd{grid-template-columns:minmax(0,1fr)}}
-.rd>div>span{font-family:"Lilita One";font-size:15px;color:var(--cyan)}
-.mini{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:6px}
-.mini .c b{font-size:12px;padding:16px 5px 5px}.mini .c .eli{width:20px;height:20px}
-</style>
 <section id="v-decks" class="hide">
   <div class="toolbar">
     <input type="search" id="rq" placeholder="Chercher un pseudo ou une carte" aria-label="Chercher un pseudo ou une carte" style="max-width:320px">
@@ -178,23 +226,6 @@ input::placeholder{color:#8d86a0}
   <div class="list" id="regs"></div>
 </section>
 
-<style>
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:16px}
-.panel h2{font-size:26px;margin-bottom:12px}
-.tg{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
-.tg:first-of-type{border-top:0}.tg p{margin:0;font-weight:700}.tg p small{display:block;color:var(--mut);font-size:14px;font-weight:400}
-.sw{width:58px;height:32px;border-radius:99px;border:1px solid var(--line);background:#ffffff1a;position:relative;flex:none}
-.sw::after{content:"";position:absolute;top:3px;left:4px;width:24px;height:24px;border-radius:50%;background:#fff;transition:left .15s}
-.sw[aria-checked=true]{background:var(--grad);border-color:transparent}.sw[aria-checked=true]::after{left:29px}
-.scroll{overflow-x:auto}
-table{border-collapse:collapse;width:100%;font-size:15px}
-th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
-th{font-size:13px;color:var(--mut);font-weight:500}
-td .rowbtns{display:flex;gap:6px;flex-wrap:wrap}
-.badge{font-size:12px;padding:3px 9px;border-radius:99px;background:#ffffff1a;white-space:nowrap}
-.badge.ad{background:var(--grad);color:#0b0912;font-weight:700}.badge.bl{background:var(--bad)}.badge.ok{background:#3fb95033;color:var(--lime)}
-.reset{display:flex;gap:6px;margin-top:6px}.reset input{min-height:36px;padding:6px 10px;max-width:180px}
-</style>
 <section id="v-admin" class="hide">
   <div class="panel">
     <h2>Réglages du tournoi</h2>
@@ -208,7 +239,7 @@ td .rowbtns{display:flex;gap:6px;flex-wrap:wrap}
     <p class="errs" id="adminErr"></p>
   </div>
 </section>
-<p class="note" style="margin-top:40px;font-size:13px">Tournoi organisé par la communauté, non officiel. Illustrations des cartes : <a href="https://spamgame.com/spamdex" style="color:var(--cyan)">spamgame.com</a>.</p>
+<p class="foot">Tournoi organisé par la communauté, sans lien officiel avec l'éditeur. Illustrations des cartes : <a href="https://spamgame.com/spamdex">spamgame.com</a>.</p>
 </main>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
@@ -245,7 +276,7 @@ function cardInner(n,{big=false,extra=""}={}){
     `<span class="gem" style="--r:${RAR[c[3]][1]}" title="${RAR[c[3]][0]}"></span><b>${esc(c[1])}</b>${extra}`;
 }
 const cardStyle=n=>{const c=BY.get(n);return c?`--el:${EL[c[2]][1]}`:"";};
-const cardTitle=n=>{const c=BY.get(n);return c?`${c[1]} · ${EL[c[2]][0]} · ${RAR[c[3]][0]}`:"";};
+const cardTitle=n=>{const c=BY.get(n);return c?`${c[1]}, ${EL[c[2]][0]}, ${RAR[c[3]][0]}`:"";};
 
 /* ---------- onglets ---------- */
 function tabsFor(){
@@ -259,7 +290,7 @@ function renderTabs(){
   const t=tabsFor();if(!t.some(x=>x[0]===S.tab))S.tab=t[0][0];
   $("tabs").innerHTML=t.map(([k,l])=>`<button role="tab" data-tab="${k}" aria-selected="${S.tab===k}">${l}</button>`).join("");
   for(const v of ["login","signup","form","decks","admin"])$("v-"+v).classList.toggle("hide",v!==S.tab);
-  $("me").classList.toggle("hide",!S.session);$("meName").textContent=S.profile?S.profile.pseudo+(admin()?" · admin":""):"";
+  $("me").classList.toggle("hide",!S.session);$("meName").textContent=S.profile?S.profile.pseudo+(admin()?" (admin)":""):"";
   $("status").innerHTML=`<span class="pill ${S.settings.open?"on":"off"}">Inscriptions ${S.settings.open?"ouvertes":"fermées"}</span>`+
     (S.session?`<span class="pill cy">Decks ${S.settings.visible?"visibles":"masqués"}</span>`:"")+
     (S.profile?.blocked?`<span class="pill off">Compte bloqué</span>`:S.profile?.can_register===false?`<span class="pill off">Inscription non autorisée</span>`:"");
@@ -321,7 +352,7 @@ function renderDecks(){
   for(const d of [0,1]){const cards=S.decks[d];
     $("slots"+d).innerHTML=Array.from({length:DECK_SIZE},(_,i)=>{const n=cards[i];if(n==null)return `<div class="slot">${i+1}</div>`;
       return `<div class="slot full"><div class="c" style="${cardStyle(n)}" title="${esc(cardTitle(n))}">${cardInner(n,{big:true,extra:`<button class="x" data-rm="${d}:${n}" aria-label="Retirer ${esc(BY.get(n)[1])}">×</button>`})}</div></div>`;}).join("");
-    $("cnt"+d).textContent=cards.length+" / "+DECK_SIZE;document.querySelector(`.deck[data-deck="${d}"]`).classList.toggle("active",S.active===d);}
+    $("cnt"+d).textContent=cards.length+" sur "+DECK_SIZE;document.querySelector(`.deck[data-deck="${d}"]`).classList.toggle("active",S.active===d);}
   renderGrid();
 }
 function renderGrid(){
@@ -390,7 +421,7 @@ async function loadAdmin(){
 }
 function renderAccounts(){
   const q=S.aq.trim().toLowerCase(),me=S.session.user.id;const list=S.profiles.filter(p=>!q||p.pseudo.toLowerCase().includes(q));
-  $("acount").textContent=`${S.profiles.length} compte${S.profiles.length>1?"s":""} · ${S.profiles.filter(p=>p.inscrit).length} inscrit(s) · ${S.profiles.filter(p=>p.can_register===false).length} non autorisé(s)`;
+  $("acount").textContent=`${S.profiles.length} compte${S.profiles.length>1?"s":""}, ${S.profiles.filter(p=>p.inscrit).length} inscrit(s), ${S.profiles.filter(p=>p.can_register===false).length} non autorisé(s)`;
   $("accounts").innerHTML=list.map(p=>{const self=p.id===me;
     const st=(p.is_admin?`<span class="badge ad">Admin</span> `:"")+(p.blocked?`<span class="badge bl">Bloqué</span>`:(!p.is_admin?`<span class="badge">Joueur</span>`:""));
     return `<tr><td><b>${esc(p.pseudo)}</b>${self?" (toi)":""}</td><td>${st}</td><td><button class="sw" role="switch" data-act="reg" data-id="${p.id}" aria-checked="${p.can_register!==false}" aria-label="Autoriser ${esc(p.pseudo)} à s'inscrire"></button></td><td>${p.inscrit?'<span class="badge ok">Oui</span>':"Non"}</td><td>${esc(fmt(p.created_at))}</td>
