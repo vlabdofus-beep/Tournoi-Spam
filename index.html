@@ -214,6 +214,14 @@ select:focus{border-bottom-color:var(--cyan);outline:none}
 .banlist button:hover{color:var(--bad)}
 .banlist button::after{content:" ×";color:var(--bad)}
 .mytours td .sw{vertical-align:middle}
+.invites{margin-top:10px}
+.invites .head{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+.invites .head input{max-width:220px}
+.invites .head span{color:var(--mut)}
+.checks{max-height:260px;overflow:auto;background:#0c0816;padding:6px;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:2px}
+.checks label{display:flex;align-items:center;gap:8px;padding:7px 8px;cursor:pointer;font-weight:600}
+.checks label:hover{background:var(--plum)}
+.checks input{width:18px;height:18px;accent-color:var(--cyan)}
 </style>
 </head>
 <body>
@@ -302,6 +310,8 @@ select:focus{border-bottom-color:var(--cyan);outline:none}
         <div class="field"><label>Nombre de decks par joueur</label><div class="seg" id="tDecks"><button type="button" data-v="1" aria-pressed="false">1 deck</button><button type="button" data-v="2" aria-pressed="true">2 decks</button></div></div>
       </div>
       <div>
+        <div class="rule"><div class="tg"><p>Inscription ouverte à tous<small>Désactivée, seuls les joueurs que tu coches pourront s'inscrire.</small></p><button type="button" class="sw" id="tPubOn" role="switch" aria-checked="true" aria-label="Inscription ouverte à tous"></button></div>
+          <div class="sub invites hide" id="tInvBox"><div class="head"><input type="search" id="tInvQ" placeholder="Chercher un joueur" aria-label="Chercher un joueur"><span id="tInvCount"></span><button type="button" class="sm" id="tInvAll">Tout cocher</button><button type="button" class="sm" id="tInvNone">Tout décocher</button></div><div class="checks" id="tInvList"></div></div></div>
         <div class="rule"><div class="tg"><p>Autoriser plusieurs fois la même carte<small>Dans un deck et entre les decks.</small></p><button type="button" class="sw" id="tDup" role="switch" aria-checked="false" aria-label="Autoriser plusieurs fois la même carte"></button></div></div>
         <div class="rule"><div class="tg"><p>Imposer une carte<small>Elle sera dans chaque deck.</small></p><button type="button" class="sw" id="tReqOn" role="switch" aria-checked="false" aria-label="Imposer une carte"></button></div>
           <div class="sub hide" id="tReqBox"><select id="tReq" aria-label="Carte imposée"></select></div></div>
@@ -361,7 +371,7 @@ const plural=(n,w)=>`${n} ${w}${n>1?"s":""}`;
 const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 const S={tab:"login",view:"login",back:"list",session:null,profile:null,tours:[],names:new Map(),myEntries:new Map(),cur:null,
   decks:[[],[]],active:0,el:"",q:"",rq:"",aq:"",regs:[],profiles:[],fiche:null,editId:null,
-  form:{decks:2,dup:false,reqOn:false,rarOn:false,banOn:false,ban:[]}};
+  form:{decks:2,dup:false,reqOn:false,rarOn:false,banOn:false,ban:[],pub:true,inv:new Set(),invQ:""},myInvites:new Set()};
 const admin=()=>!!(S.profile?.is_admin&&!S.profile?.blocked);
 const orga=()=>!!((S.profile?.is_organizer||S.profile?.is_admin)&&!S.profile?.blocked);
 const canManage=t=>admin()||(orga()&&t?.organizer_id===S.session?.user.id);
@@ -380,7 +390,7 @@ const cardTitle=n=>{const c=BY.get(n);return c?`${c[1]}, ${EL[c[2]][0]}, ${RAR[c
 
 /* ---------- règles d'un tournoi ---------- */
 function rulesList(t){
-  const r=[[`${plural(t.deck_count,"deck")} de 4 cartes`,0],[t.allow_duplicates?"Doublons autorisés":"Chaque carte une seule fois",t.allow_duplicates]];
+  const r=[...(t.invite_only?[["Sur invitation",1]]:[]),[`${plural(t.deck_count,"deck")} de 4 cartes`,0],[t.allow_duplicates?"Doublons autorisés":"Chaque carte une seule fois",t.allow_duplicates]];
   if(t.required_card)r.push([`Carte imposée : ${cname(t.required_card)}`,1]);
   if(t.required_rarity)r.push([`Rareté imposée : ${RAR[t.required_rarity]?.[0]||t.required_rarity}`,1]);
   if(t.banned_cards?.length){const k=t.banned_cards.length,x=k>1?"s":"";r.push([`${k} carte${x} bannie${x}`,1]);}
@@ -448,10 +458,12 @@ async function onSession(session){
 }
 async function loadTours(){
   if(!S.session)return;
-  const [{data:t},{data:p},{data:me}]=await Promise.all([
+  const [{data:t},{data:p},{data:me},{data:inv}]=await Promise.all([
     sb.from("tournaments").select("*").order("created_at",{ascending:false}),
     sb.from("profiles").select("id,pseudo"),
-    sb.from("entries").select("*").eq("user_id",S.session.user.id)]);
+    sb.from("entries").select("*").eq("user_id",S.session.user.id),
+    sb.from("tournament_invites").select("tournament_id").eq("user_id",S.session.user.id)]);
+  S.myInvites=new Set((inv||[]).map(x=>x.tournament_id));
   S.tours=t||[];S.names=new Map((p||[]).map(x=>[x.id,x.pseudo]));S.myEntries=new Map((me||[]).map(x=>[x.tournament_id,x]));
   if(S.cur)S.cur=S.tours.find(x=>x.id===S.cur.id)||null;
   renderChrome();if(S.view==="list")renderList();if(S.view==="orga")renderOrga();
@@ -461,8 +473,9 @@ async function loadTours(){
 function renderList(){
   if(!S.tours.length){$("tours").innerHTML=`<p class="empty">Aucun tournoi pour l'instant.${orga()?" Crée le premier dans l'onglet Organiser.":""}</p>`;return;}
   $("tours").innerHTML=S.tours.map(t=>{const mine=S.myEntries.get(t.id),mg=canManage(t);
-    const can=t.open&&!S.profile?.blocked&&S.profile?.can_register!==false;
-    const state=mine?`<span class="state me">Tu es inscrit</span>`:`<span class="state ${t.open?"on":"off"}">Inscriptions ${t.open?"ouvertes":"fermées"}</span>`;
+    const invited=!t.invite_only||S.myInvites.has(t.id);
+    const can=t.open&&invited&&!S.profile?.blocked&&S.profile?.can_register!==false;
+    const state=mine?`<span class="state me">Tu es inscrit</span>`:!invited?`<span class="state off">Sur invitation, tu ne fais pas partie des participants</span>`:`<span class="state ${t.open?"on":"off"}">Inscriptions ${t.open?"ouvertes":"fermées"}</span>`;
     return `<article class="tour"><header><h3>${esc(t.name)}</h3><span class="by">Organisé par ${esc(S.names.get(t.organizer_id)||"?")}</span>${state}</header>
       ${t.description?`<p class="desc">${esc(t.description)}</p>`:""}<ul class="rules">${rulesList(t)}</ul>${t.banned_cards?.length?`<p class="banned">${esc(bannedLine(t))}</p>`:""}
       <div class="row">${can?`<button class="btn" data-enter="${t.id}">${mine?"Modifier mon inscription":"M'inscrire"}</button>`:mine?`<button class="btn ghost" data-enter="${t.id}">Voir mon inscription</button>`:""}
@@ -482,6 +495,7 @@ function openEntry(id){
   S.active=0;S.q="";S.el="";$("q").value="";errList("errs",[]);$("saveMsg").textContent="";go("entry","list");
 }
 const rule=()=>S.cur||{};
+const canJoin=t=>!S.profile?.blocked&&S.profile?.can_register!==false&&(!t.invite_only||S.myInvites.has(t.id));
 function allowedCard(n){const t=rule(),c=BY.get(n);if(!c)return false;
   if(t.banned_cards?.includes(n))return false;if(t.required_rarity&&c[3]!==t.required_rarity)return false;return true;}
 function canAdd(n,d){const t=rule(),deck=S.decks[d];if(!deck||deck.length>=DECK_SIZE||!allowedCard(n))return false;
@@ -494,9 +508,10 @@ function renderEntry(){
   const t=S.cur;if(!t)return go("list","list");
   const mine=S.myEntries.get(t.id);
   $("entryTitle").textContent=t.name;$("entryRules").innerHTML=rulesList(t);$("entryBanned").textContent=bannedLine(t);
-  const blocked=S.profile?.blocked,noReg=S.profile?.can_register===false;
+  const blocked=S.profile?.blocked,noReg=S.profile?.can_register===false||(t.invite_only&&!S.myInvites.has(t.id));
   let h="";
   if(blocked)h=`<div class="note warn">Ton compte est bloqué par un admin : tu ne peux pas t'inscrire.</div>`;
+  else if(t.invite_only&&!S.myInvites.has(t.id))h=`<div class="note warn">Ce tournoi est sur invitation et tu ne fais pas partie des participants. Contacte l'organisateur.</div>`;
   else if(noReg)h=`<div class="note warn">Ton compte n'est pas autorisé à s'inscrire pour le moment. Contacte un organisateur.</div>`;
   else if(!t.open)h=`<div class="note warn">Les inscriptions à ce tournoi sont fermées.${mine?" Ton inscription reste enregistrée.":""}</div>`;
   else if(mine)h=`<div class="note">Tu es inscrit (dernière modification le <b>${esc(fmt(mine.updated_at))}</b>). Tu peux encore modifier et revalider.</div>`;
@@ -512,7 +527,7 @@ function renderEntry(){
   renderDecks();
 }
 function renderDecks(){
-  const t=rule(),editable=t.open&&!S.profile?.blocked&&S.profile?.can_register!==false;
+  const t=rule(),editable=t.open&&canJoin(t);
   S.decks.forEach((cards,d)=>{
     $("slots"+d).innerHTML=Array.from({length:DECK_SIZE},(_,i)=>{const n=cards[i];if(n==null)return `<div class="slot">${i+1}</div>`;
       const lock=locked(d,i);
@@ -521,7 +536,7 @@ function renderDecks(){
   renderGrid();
 }
 function renderGrid(){
-  const t=rule(),q=S.q.trim().toLowerCase(),mine=S.decks[S.active]||[],editable=t.open&&!S.profile?.blocked&&S.profile?.can_register!==false;
+  const t=rule(),q=S.q.trim().toLowerCase(),mine=S.decks[S.active]||[],editable=t.open&&canJoin(t);
   const list=CARDS.filter(c=>(!t.required_rarity||c[3]===t.required_rarity)&&(!S.el||c[2]===S.el)&&(!q||c[1].toLowerCase().includes(q)||(DATA.get(c[0])?.search||"").includes(q)));
   $("grid").innerHTML=list.map(c=>{const n=c[0],banned=t.banned_cards?.includes(n),inM=mine.includes(n),cnt=mine.filter(x=>x===n).length;
     const otherD=S.decks.findIndex((x,i)=>i!==S.active&&x.includes(n));
@@ -610,17 +625,29 @@ function syncForm(){const f=S.form;
   const keep=$("tReq").value;$("tReq").innerHTML=cardOpts(f.rarOn?$("tRar").value:"","Choisis la carte imposée");$("tReq").value=keep;
   $("tBanAdd").innerHTML=cardOpts("","Ajouter une carte à bannir");
   $("tBanList").innerHTML=f.ban.map(n=>`<button type="button" data-unban="${n}" aria-label="Retirer ${esc(cname(n))} des cartes bannies">${esc(cname(n))}</button>`).join("");
+  $("tPubOn").setAttribute("aria-checked",f.pub);$("tInvBox").classList.toggle("hide",f.pub);
+  const me=S.session?.user.id,q=f.invQ.trim().toLowerCase();
+  const players=[...S.names].filter(([id])=>id!==me).sort((a,b)=>a[1].localeCompare(b[1],"fr"));
+  $("tInvList").innerHTML=players.filter(([,n])=>!q||n.toLowerCase().includes(q)).map(([id,n])=>`<label><input type="checkbox" data-inv="${id}" ${f.inv.has(id)?"checked":""}>${esc(n)}</label>`).join("")||`<p class="empty" style="padding:8px">Aucun joueur trouvé.</p>`;
+  $("tInvCount").textContent=`${plural(f.inv.size,"participant")} coché${f.inv.size>1?"s":""}`;
   $("tSubmit").textContent=S.editId?"Enregistrer les modifications":"Créer le tournoi";$("tFormTitle").textContent=S.editId?"Modifier le tournoi":"Créer un tournoi";
   $("tCancel").classList.toggle("hide",!S.editId);
 }
 $("tDecks").addEventListener("click",e=>{const b=e.target.closest("[data-v]");if(b){S.form.decks=+b.dataset.v;syncForm();}});
 [["tDup","dup"],["tReqOn","reqOn"],["tRarOn","rarOn"],["tBanOn","banOn"]].forEach(([id,k])=>$(id).addEventListener("click",()=>{S.form[k]=!S.form[k];syncForm();}));
 $("tRar").addEventListener("change",syncForm);
+$("tPubOn").addEventListener("click",()=>{S.form.pub=!S.form.pub;syncForm();});
+$("tInvQ").addEventListener("input",e=>{S.form.invQ=e.target.value;syncForm();$("tInvQ").focus();});
+$("tInvList").addEventListener("change",e=>{const c=e.target.closest("[data-inv]");if(!c)return;c.checked?S.form.inv.add(c.dataset.inv):S.form.inv.delete(c.dataset.inv);
+  $("tInvCount").textContent=`${plural(S.form.inv.size,"participant")} coché${S.form.inv.size>1?"s":""}`;});
+$("tInvAll").addEventListener("click",()=>{$("tInvList").querySelectorAll("[data-inv]").forEach(c=>S.form.inv.add(c.dataset.inv));syncForm();});
+$("tInvNone").addEventListener("click",()=>{$("tInvList").querySelectorAll("[data-inv]").forEach(c=>S.form.inv.delete(c.dataset.inv));syncForm();});
 $("tBanAdd").addEventListener("change",e=>{const n=+e.target.value;if(n&&!S.form.ban.includes(n))S.form.ban.push(n);syncForm();});
 $("tBanList").addEventListener("click",e=>{const b=e.target.closest("[data-unban]");if(b){S.form.ban=S.form.ban.filter(x=>x!==+b.dataset.unban);syncForm();}});
-function resetForm(){S.editId=null;S.form={decks:2,dup:false,reqOn:false,rarOn:false,banOn:false,ban:[]};$("tName").value="";$("tDesc").value="";$("tReq").value="";errList("tErr",[]);syncForm();}
+function resetForm(){S.editId=null;S.form={decks:2,dup:false,reqOn:false,rarOn:false,banOn:false,ban:[],pub:true,inv:new Set(),invQ:""};$("tInvQ").value="";$("tName").value="";$("tDesc").value="";$("tReq").value="";errList("tErr",[]);syncForm();}
 $("tCancel").addEventListener("click",resetForm);
-function editTour(t){S.editId=t.id;S.form={decks:t.deck_count,dup:t.allow_duplicates,reqOn:!!t.required_card,rarOn:!!t.required_rarity,banOn:!!t.banned_cards?.length,ban:[...(t.banned_cards||[])]};
+async function editTour(t){S.editId=t.id;S.form={decks:t.deck_count,dup:t.allow_duplicates,reqOn:!!t.required_card,rarOn:!!t.required_rarity,banOn:!!t.banned_cards?.length,ban:[...(t.banned_cards||[])],pub:!t.invite_only,inv:new Set(),invQ:""};
+  if(t.invite_only){const {data}=await sb.from("tournament_invites").select("user_id").eq("tournament_id",t.id);S.form.inv=new Set((data||[]).map(x=>x.user_id));}$("tInvQ").value="";
   $("tName").value=t.name;$("tDesc").value=t.description||"";if(t.required_rarity)$("tRar").value=t.required_rarity;syncForm();$("tReq").value=t.required_card||"";
   errList("tErr",[]);$("tForm").scrollIntoView({behavior:"smooth"});}
 $("tForm").addEventListener("submit",async e=>{
@@ -631,10 +658,15 @@ $("tForm").addEventListener("submit",async e=>{
   if(req&&ban.includes(req))er.push("La carte imposée ne peut pas être bannie.");
   if(req&&rar&&BY.get(req)[3]!==rar)er.push("La carte imposée doit être de la rareté imposée.");
   if(rar){const pool=CARDS.filter(c=>c[3]===rar&&!ban.includes(c[0])).length;const need=f.dup?1:DECK_SIZE*f.decks-(req&&f.decks===2?1:0);if(pool<need)er.push(`Pas assez de cartes disponibles avec ces règles (${pool} pour ${need} nécessaires).`);}
+  if(!f.pub&&!f.inv.size)er.push("Coche au moins un participant, ou rends l'inscription ouverte à tous.");
   if(er.length)return errList("tErr",er);
-  const row={name,description:$("tDesc").value.trim(),deck_count:f.decks,allow_duplicates:f.dup,required_card:req,required_rarity:rar,banned_cards:ban};
-  const q=S.editId?sb.from("tournaments").update(row).eq("id",S.editId):sb.from("tournaments").insert({...row,organizer_id:S.session.user.id,open:true,visible:false});
-  const {error}=await q;if(error)return errList("tErr",[error.message]);
+  const row={invite_only:!f.pub,name,description:$("tDesc").value.trim(),deck_count:f.decks,allow_duplicates:f.dup,required_card:req,required_rarity:rar,banned_cards:ban};
+  const q=S.editId?sb.from("tournaments").update(row).eq("id",S.editId).select().single():sb.from("tournaments").insert({...row,organizer_id:S.session.user.id,open:true,visible:false}).select().single();
+  const {data:saved,error}=await q;if(error)return errList("tErr",[error.message]);
+  const del=await sb.from("tournament_invites").delete().eq("tournament_id",saved.id);
+  if(del.error)return errList("tErr",["Tournoi enregistré, mais la liste des participants n'a pas pu être mise à jour : "+del.error.message]);
+  if(!f.pub){const {error:e2}=await sb.from("tournament_invites").insert([...f.inv].map(u=>({tournament_id:saved.id,user_id:u})));
+    if(e2)return errList("tErr",["Tournoi enregistré, mais la liste des participants n'a pas pu être enregistrée : "+e2.message]);}
   $("tMsg").innerHTML=`<span class="okmsg">${S.editId?"Tournoi modifié ✓":"Tournoi créé ✓"}</span>`;setTimeout(()=>$("tMsg").textContent="",2500);resetForm();loadTours();
 });
 async function renderOrga(){
@@ -643,7 +675,7 @@ async function renderOrga(){
   $("myToursTitle").textContent=admin()?"Tous les tournois":"Mes tournois";
   let counts=new Map();
   if(list.length){const {data}=await sb.from("entries").select("tournament_id").in("tournament_id",list.map(t=>t.id));(data||[]).forEach(r=>counts.set(r.tournament_id,(counts.get(r.tournament_id)||0)+1));}
-  $("myTours").innerHTML=list.length?list.map(t=>`<tr><td><b>${esc(t.name)}</b>${admin()&&t.organizer_id!==S.session.user.id?`<br><small style="color:var(--mut)">par ${esc(S.names.get(t.organizer_id)||"?")}</small>`:""}</td>
+  $("myTours").innerHTML=list.length?list.map(t=>`<tr><td><b>${esc(t.name)}</b>${t.invite_only?`<br><small style="color:var(--cyan)">Sur invitation</small>`:""}${admin()&&t.organizer_id!==S.session.user.id?`<br><small style="color:var(--mut)">par ${esc(S.names.get(t.organizer_id)||"?")}</small>`:""}</td>
     <td><button class="sw" role="switch" data-tog="open" data-id="${t.id}" aria-checked="${t.open}" aria-label="Inscriptions ouvertes pour ${esc(t.name)}"></button></td>
     <td><button class="sw" role="switch" data-tog="visible" data-id="${t.id}" aria-checked="${t.visible}" aria-label="Decks visibles pour ${esc(t.name)}"></button></td>
     <td>${counts.get(t.id)||0}</td>
@@ -699,7 +731,7 @@ function openFiche(n){if(!BY.has(n))return;S.fiche=n;renderFiche();const dl=$("f
 function renderFiche(){
   const n=S.fiche,c=BY.get(n),d=DATA.get(n),el=EL[c[2]],t=rule();
   let acts="";
-  if(S.view==="entry"&&t.open&&!S.profile?.blocked&&S.profile?.can_register!==false){
+  if(S.view==="entry"&&t.open&&canJoin(t)){
     const lbl=i=>S.decks.length>1?` au deck ${i+1}`:"";
     if(t.banned_cards?.includes(n))acts=`<span class="state off">Carte bannie dans ce tournoi.</span>`;
     else if(t.required_rarity&&c[3]!==t.required_rarity)acts=`<span class="state off">Rareté non autorisée dans ce tournoi.</span>`;
