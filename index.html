@@ -24,7 +24,9 @@ button,input{font:inherit}button{cursor:pointer}
 /* ---- en-tête ---- */
 .top{background:linear-gradient(90deg,#0c042c,#080028 22%,#080028 58%,#201a3f 78%,#423959 91%,#5a4f73);border-bottom:1px solid var(--line)}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:14px;padding-bottom:14px}
-.brand{display:flex;align-items:baseline;gap:12px}
+.brand{display:flex;align-items:center;gap:14px}
+.brand h1 img{display:block;height:clamp(40px,6vw,56px);width:auto;filter:drop-shadow(0 4px 14px #0008)}
+.brand span small{display:block;font-family:Inter;font-size:12px;color:var(--mut);letter-spacing:0}
 .brand h1{font-size:clamp(28px,4vw,40px);background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 .brand span{font-family:"Lilita One";font-size:20px;color:#fff}
 .me{display:flex;align-items:center;gap:10px;font-size:15px;color:var(--mut)}
@@ -61,7 +63,7 @@ input::placeholder{color:#8d86a0}
 <body>
 <header class="top">
   <div class="wrap">
-    <div class="brand"><h1>SPAM</h1><span>Tournoi</span></div>
+    <div class="brand"><h1><img src="https://spamgame.com/img/LogoSPAM.png" alt="SPAM" onerror="this.replaceWith('SPAM')"></h1><span>Tournoi<small>communautaire · non officiel</small></span></div>
     <div class="me hide" id="me"><span>Connecté : <b id="meName"></b></span><button class="sm" id="logout">Déconnexion</button></div>
   </div>
 </header>
