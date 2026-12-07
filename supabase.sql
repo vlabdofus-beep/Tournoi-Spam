@@ -144,3 +144,12 @@ drop policy if exists "reglages admin"   on public.settings;
 create policy "reglages lecture" on public.settings for select to anon, authenticated using (true);
 create policy "reglages admin"   on public.settings for update to authenticated
   using (public.is_admin()) with check (public.is_admin());
+
+-- ---------- Droits d'accès aux tables (nécessaires sur les nouveaux projets) ----------
+grant usage on schema public to anon, authenticated;
+grant select                         on public.settings      to anon, authenticated;
+grant update                         on public.settings      to authenticated;
+grant select, update                 on public.profiles      to authenticated;
+grant select, insert, update, delete on public.registrations to authenticated;
+grant execute on function public.is_admin()   to authenticated;
+grant execute on function public.is_blocked() to authenticated;

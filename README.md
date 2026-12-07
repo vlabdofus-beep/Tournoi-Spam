@@ -10,7 +10,9 @@ Page d'inscription au tournoi du jeu de cartes SPAM : création de compte (pseud
 1. **Créer la base** : Supabase > *SQL Editor* > *New query*, coller tout `supabase.sql`, cliquer *Run*.
 2. **Désactiver la confirmation par e-mail** (indispensable, les comptes n'ont pas d'e-mail) :
    Supabase > *Authentication* > *Sign In / Providers* > *Email* > décocher **Confirm email** > *Save*.
-3. **Activer GitHub Pages** : GitHub > dépôt > *Settings* > *Pages* > *Source* : *Deploy from a branch*, branche `main`, dossier `/ (root)`.
+3. **Mettre en ligne**, au choix :
+   - **Cloudflare Workers** (comme les autres sites) : Cloudflare > *Workers & Pages* > *Create* > *Import a repository* > `Tournoi-spam`, sans commande de build (le fichier `wrangler.jsonc` suffit). Chaque push sur `main` redéploie.
+   - **GitHub Pages** : dépôt > *Settings* > *Pages* > *Deploy from a branch*, `main`, `/ (root)`.
 4. **Créer ton compte en premier** sur le site : le tout premier compte créé devient automatiquement admin.
 
 ## Fonctionnement

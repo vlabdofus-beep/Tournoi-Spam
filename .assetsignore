@@ -1,0 +1,6 @@
+.git
+.github
+supabase.sql
+README.md
+wrangler.jsonc
+.assetsignore
