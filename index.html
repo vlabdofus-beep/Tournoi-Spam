@@ -19,8 +19,7 @@
    Type : Lilita One (celle du jeu) pour les titres et les boutons,
    Barlow Semi Condensed pour tout le reste. */
 :root{color-scheme:dark;--night:#130e1f;--plum:#1e1631;--raise:#2b2047;--line:#3d2f5e;--ink:#f4effd;--mut:#a89cc6;
-  --cyan:#5ff0ff;--mag:#e23cff;--ok:#57d36b;--bad:#ff5470;--cut:10px;
-  --chamfer:polygon(var(--cut) 0,100% 0,100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,0 100%,0 var(--cut))}
+  --cyan:#5ff0ff;--mag:#e23cff;--ok:#57d36b;--bad:#ff5470;--cut:10px}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;min-height:100vh;background:var(--night);color:var(--ink);font:17px/1.45 "Barlow Semi Condensed",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:"Lilita One",system-ui,sans-serif;font-weight:400;line-height:1.05;margin:0}
@@ -55,12 +54,12 @@ button,input{font:inherit;color:inherit}button{cursor:pointer}
 main{padding:0 0 72px}
 
 /* commandes */
-.btn{min-height:48px;padding:10px 26px;border:0;background:var(--cyan);color:#0c0816;font-family:"Lilita One";font-size:19px;clip-path:var(--chamfer)}
+.btn{min-height:48px;padding:10px 26px;border:0;background:var(--cyan);color:#0c0816;font-family:"Lilita One";font-size:19px;clip-path:polygon(var(--cut) 0,100% 0,100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,0 100%,0 var(--cut))}
 .btn:hover:not(:disabled){background:#9ef6ff}
 .btn.ghost{background:var(--raise);color:var(--ink)}
 .btn.ghost:hover{background:var(--line)}
 .btn:disabled{opacity:.35;cursor:not-allowed}
-.sm{min-height:36px;padding:5px 12px;border:0;background:var(--raise);color:var(--ink);font-size:15px;font-weight:600;--cut:6px;clip-path:var(--chamfer)}
+.sm{min-height:36px;padding:5px 12px;border:0;background:var(--raise);color:var(--ink);font-size:15px;font-weight:600;--cut:6px;clip-path:polygon(var(--cut) 0,100% 0,100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,0 100%,0 var(--cut))}
 .sm:hover{background:var(--line)}
 .sm.danger{color:var(--bad)}
 input[type=text],input[type=search],input[type=password]{min-height:46px;padding:10px 12px;border:0;border-bottom:2px solid var(--line);background:#0c0816;color:var(--ink);font-size:17px;width:100%;border-radius:0}
@@ -75,7 +74,7 @@ input::placeholder{color:#7d719a}
 .okmsg{color:var(--ok);font-weight:600}
 
 /* connexion / création de compte */
-.auth{max-width:440px;background:var(--plum);padding:26px 28px 24px;--cut:16px;clip-path:var(--chamfer)}
+.auth{max-width:440px;background:var(--plum);padding:26px 28px 24px;--cut:16px;clip-path:polygon(var(--cut) 0,100% 0,100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,0 100%,0 var(--cut))}
 .auth h2{font-size:32px;margin-bottom:20px}
 .auth .note{margin:20px 0 0;padding:0;background:none;border:0;font-size:15px}
 
@@ -91,7 +90,7 @@ input::placeholder{color:#7d719a}
 
 /* le tapis de jeu : la pièce forte */
 .table{position:relative;padding:22px;background:
-  repeating-linear-gradient(135deg,#ffffff05 0 2px,transparent 2px 14px),#1b1330;--cut:22px;clip-path:var(--chamfer)}
+  repeating-linear-gradient(135deg,#ffffff05 0 2px,transparent 2px 14px),#1b1330;--cut:22px;clip-path:polygon(var(--cut) 0,100% 0,100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,0 100%,0 var(--cut))}
 .decks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
 @media(max-width:760px){.decks{grid-template-columns:minmax(0,1fr)}.table{padding:14px}}
 @media(max-width:520px){.slots{gap:6px}.slot .c b{font-size:11px;padding:14px 4px 4px}.slot .c .eli{width:20px;height:20px}.tabs button{font-size:18px;padding:10px 12px 8px}.grid{grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}.btn{flex:1 1 auto}}
@@ -113,7 +112,7 @@ input::placeholder{color:#7d719a}
 .picker p{margin:0 0 16px;color:var(--mut);max-width:68ch}
 .filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px;align-items:center}
 .filters input{max-width:250px;margin-right:10px}
-.chip{min-height:42px;padding:4px 12px 4px 6px;border:0;background:var(--plum);color:var(--mut);font-size:16px;font-weight:600;display:inline-flex;align-items:center;gap:6px;--cut:6px;clip-path:var(--chamfer)}
+.chip{min-height:42px;padding:4px 12px 4px 6px;border:0;background:var(--plum);color:var(--mut);font-size:16px;font-weight:600;display:inline-flex;align-items:center;gap:6px;--cut:6px;clip-path:polygon(var(--cut) 0,100% 0,100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,0 100%,0 var(--cut))}
 .chip img{width:28px;height:28px}
 .chip.all{padding:4px 14px}
 .chip:hover{color:var(--ink)}
@@ -129,7 +128,7 @@ input::placeholder{color:#7d719a}
 .toolbar input{max-width:320px}
 .toolbar .count{color:var(--mut);margin-right:auto}
 .list{display:grid;gap:12px}
-.reg{background:var(--plum);padding:16px 18px;--cut:12px;clip-path:var(--chamfer)}
+.reg{background:var(--plum);padding:16px 18px;--cut:12px;clip-path:polygon(var(--cut) 0,100% 0,100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,0 100%,0 var(--cut))}
 .reg header{display:flex;gap:12px;flex-wrap:wrap;align-items:baseline;margin-bottom:12px}
 .reg h3{font-size:24px}.reg time{color:var(--mut);font-size:15px;margin-right:auto}
 .rd{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
@@ -139,7 +138,7 @@ input::placeholder{color:#7d719a}
 .mini .c b{font-size:12px;padding:14px 4px 4px}.mini .c .eli{width:19px;height:19px}
 
 /* administration */
-.panel{background:var(--plum);padding:22px 24px;margin-bottom:18px;--cut:14px;clip-path:var(--chamfer)}
+.panel{background:var(--plum);padding:22px 24px;margin-bottom:18px;--cut:14px;clip-path:polygon(var(--cut) 0,100% 0,100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,0 100%,0 var(--cut))}
 .panel h2{font-size:28px;margin-bottom:10px}
 .tg{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 0;border-top:1px solid var(--line)}
 .tg:first-of-type{border-top:0}.tg p{margin:0;font-weight:600}.tg p small{display:block;color:var(--mut);font-size:15px;font-weight:400}
