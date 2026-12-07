@@ -204,7 +204,7 @@ td .rowbtns{display:flex;gap:6px;flex-wrap:wrap}
   <div class="panel">
     <h2>Gestion des comptes</h2>
     <div class="toolbar"><input type="search" id="aq" placeholder="Chercher un pseudo" aria-label="Chercher un pseudo" style="max-width:280px"><span class="count" id="acount"></span></div>
-    <div class="scroll"><table><thead><tr><th>Pseudo</th><th>Statut</th><th>Inscrit</th><th>Créé le</th><th>Actions</th></tr></thead><tbody id="accounts"></tbody></table></div>
+    <div class="scroll"><table><thead><tr><th>Pseudo</th><th>Statut</th><th>Peut s'inscrire</th><th>Inscrit</th><th>Créé le</th><th>Actions</th></tr></thead><tbody id="accounts"></tbody></table></div>
     <p class="errs" id="adminErr"></p>
   </div>
 </section>
@@ -262,7 +262,7 @@ function renderTabs(){
   $("me").classList.toggle("hide",!S.session);$("meName").textContent=S.profile?S.profile.pseudo+(admin()?" · admin":""):"";
   $("status").innerHTML=`<span class="pill ${S.settings.open?"on":"off"}">Inscriptions ${S.settings.open?"ouvertes":"fermées"}</span>`+
     (S.session?`<span class="pill cy">Decks ${S.settings.visible?"visibles":"masqués"}</span>`:"")+
-    (S.profile?.blocked?`<span class="pill off">Compte bloqué</span>`:"");
+    (S.profile?.blocked?`<span class="pill off">Compte bloqué</span>`:S.profile?.can_register===false?`<span class="pill off">Inscription non autorisée</span>`:"");
 }
 function show(t){S.tab=t;renderTabs();if(t==="form")renderForm();if(t==="decks")loadRegs();if(t==="admin")loadAdmin();}
 $("tabs").addEventListener("click",e=>{const b=e.target.closest("[data-tab]");if(b)show(b.dataset.tab);});
@@ -311,10 +311,11 @@ async function onSession(session){
 function renderForm(){
   let h="";
   if(S.profile?.blocked)h=`<div class="note warn">Ton compte est bloqué par un admin : tu ne peux pas t'inscrire.</div>`;
+  else if(S.profile&&S.profile.can_register===false)h=`<div class="note warn">Ton compte n'est pas autorisé à s'inscrire pour le moment. Contacte un organisateur.${S.mine?" Ton inscription actuelle reste enregistrée.":""}</div>`;
   else if(!S.settings.open)h=`<div class="note warn">Les inscriptions sont fermées.${S.mine?" Ton inscription reste enregistrée.":""}</div>`;
   else if(S.mine)h=`<div class="note">Tu es inscrit (dernière modification le <b>${esc(fmt(S.mine.updated_at))}</b>). Tu peux encore modifier tes decks et revalider.</div>`;
   $("formNote").innerHTML=h;$("submit").textContent=S.mine?"Mettre à jour mon inscription":"Valider mon inscription";
-  $("submit").disabled=!S.settings.open||!!S.profile?.blocked;renderDecks();
+  $("submit").disabled=!S.settings.open||!!S.profile?.blocked||S.profile?.can_register===false;renderDecks();
 }
 function renderDecks(){
   for(const d of [0,1]){const cards=S.decks[d];
@@ -345,7 +346,7 @@ async function submit(){
   $("submit").disabled=true;$("saveMsg").textContent="Enregistrement…";
   const {data,error}=await sb.from("registrations").upsert({user_id:S.session.user.id,deck1:S.decks[0],deck2:S.decks[1]},{onConflict:"user_id"}).select().maybeSingle();
   $("submit").disabled=false;
-  if(error){$("saveMsg").textContent="";return errList("errs",[/row-level security/i.test(error.message)?"Inscription refusée : inscriptions fermées ou compte bloqué.":"L'enregistrement a échoué : "+error.message]);}
+  if(error){$("saveMsg").textContent="";return errList("errs",[/row-level security/i.test(error.message)?"Inscription refusée : inscriptions fermées, compte bloqué ou non autorisé à s'inscrire.":"L'enregistrement a échoué : "+error.message]);}
   S.mine=data;$("saveMsg").innerHTML=`<span class="okmsg">Inscription enregistrée ✓</span>`;renderForm();
 }
 document.querySelector(".decks").addEventListener("click",e=>{const rm=e.target.closest("[data-rm]");if(rm){e.stopPropagation();const[d,n]=rm.dataset.rm.split(":").map(Number);S.decks[d]=S.decks[d].filter(x=>x!==n);S.active=d;renderDecks();return;}
@@ -389,10 +390,10 @@ async function loadAdmin(){
 }
 function renderAccounts(){
   const q=S.aq.trim().toLowerCase(),me=S.session.user.id;const list=S.profiles.filter(p=>!q||p.pseudo.toLowerCase().includes(q));
-  $("acount").textContent=`${S.profiles.length} compte${S.profiles.length>1?"s":""} · ${S.profiles.filter(p=>p.inscrit).length} inscrit(s)`;
+  $("acount").textContent=`${S.profiles.length} compte${S.profiles.length>1?"s":""} · ${S.profiles.filter(p=>p.inscrit).length} inscrit(s) · ${S.profiles.filter(p=>p.can_register===false).length} non autorisé(s)`;
   $("accounts").innerHTML=list.map(p=>{const self=p.id===me;
     const st=(p.is_admin?`<span class="badge ad">Admin</span> `:"")+(p.blocked?`<span class="badge bl">Bloqué</span>`:(!p.is_admin?`<span class="badge">Joueur</span>`:""));
-    return `<tr><td><b>${esc(p.pseudo)}</b>${self?" (toi)":""}</td><td>${st}</td><td>${p.inscrit?'<span class="badge ok">Oui</span>':"Non"}</td><td>${esc(fmt(p.created_at))}</td>
+    return `<tr><td><b>${esc(p.pseudo)}</b>${self?" (toi)":""}</td><td>${st}</td><td><button class="sw" role="switch" data-act="reg" data-id="${p.id}" aria-checked="${p.can_register!==false}" aria-label="Autoriser ${esc(p.pseudo)} à s'inscrire"></button></td><td>${p.inscrit?'<span class="badge ok">Oui</span>':"Non"}</td><td>${esc(fmt(p.created_at))}</td>
     <td><div class="rowbtns">${self?"":`<button class="sm" data-act="admin" data-id="${p.id}">${p.is_admin?"Retirer admin":"Rendre admin"}</button>
       <button class="sm" data-act="block" data-id="${p.id}">${p.blocked?"Débloquer":"Bloquer"}</button>
       <button class="sm" data-act="pw" data-id="${p.id}">Mot de passe</button>
@@ -403,6 +404,7 @@ $("aq").addEventListener("input",e=>{S.aq=e.target.value;renderAccounts();});
 $("accounts").addEventListener("click",async e=>{
   const b=e.target.closest("[data-act]");if(!b)return;const id=b.dataset.id,p=S.profiles.find(x=>x.id===id);$("adminErr").textContent="";let error;
   if(b.dataset.act==="admin")({error}=await sb.from("profiles").update({is_admin:!p.is_admin}).eq("id",id));
+  else if(b.dataset.act==="reg")({error}=await sb.from("profiles").update({can_register:p.can_register===false}).eq("id",id));
   else if(b.dataset.act==="block")({error}=await sb.from("profiles").update({blocked:!p.blocked}).eq("id",id));
   else if(b.dataset.act==="pw"){$("pw-"+id).classList.toggle("hide");$("pw-"+id).querySelector("input").focus();return;}
   else if(b.dataset.act==="pwgo"){const v=$("pw-"+id).querySelector("input").value;if(v.length<6){$("adminErr").textContent="Mot de passe trop court (6 caractères minimum).";return;}

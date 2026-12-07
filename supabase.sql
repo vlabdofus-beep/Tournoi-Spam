@@ -153,3 +153,20 @@ grant select, update                 on public.profiles      to authenticated;
 grant select, insert, update, delete on public.registrations to authenticated;
 grant execute on function public.is_admin()   to authenticated;
 grant execute on function public.is_blocked() to authenticated;
+
+-- ---------- Autorisation d'inscription par joueur (gérée dans « Gestion des comptes ») ----------
+alter table public.profiles add column if not exists can_register boolean not null default true;
+
+create or replace function public.can_register()
+returns boolean language sql stable security definer set search_path = public as $$
+  select coalesce((select can_register and not blocked from public.profiles where id = auth.uid()), false)
+$$;
+grant execute on function public.can_register() to authenticated;
+
+drop policy if exists "inscriptions creation" on public.registrations;
+drop policy if exists "inscriptions modif"    on public.registrations;
+create policy "inscriptions creation" on public.registrations for insert to authenticated
+  with check (user_id = auth.uid() and public.can_register() and (select open from public.settings where id = 1));
+create policy "inscriptions modif" on public.registrations for update to authenticated
+  using (user_id = auth.uid())
+  with check (user_id = auth.uid() and public.can_register() and (select open from public.settings where id = 1));

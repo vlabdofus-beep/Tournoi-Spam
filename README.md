@@ -19,5 +19,5 @@ Page d'inscription au tournoi du jeu de cartes SPAM : création de compte (pseud
 
 - Les mots de passe sont gérés par Supabase Auth (chiffrés, jamais lisibles). En interne, chaque pseudo est associé à une adresse technique `pseudo@joueurs.tournoi-spam.fr` qui ne reçoit jamais de mail.
 - Les règles sont appliquées par le serveur : un joueur ne peut modifier que sa propre inscription, uniquement si les inscriptions sont ouvertes et que son compte n'est pas bloqué ; les decks des autres ne sont lisibles que par les admins, ou par tous quand l'admin les rend visibles. La base refuse aussi un deck qui n'a pas 4 cartes distinctes ou une carte présente dans les deux decks.
-- Gestion des comptes (admin) : rendre ou retirer admin, bloquer, réinitialiser un mot de passe, supprimer un compte (supprime aussi son inscription).
+- Gestion des comptes (admin) : autoriser ou non un joueur à s'inscrire (interrupteur, autorisé par défaut), rendre ou retirer admin, bloquer, réinitialiser un mot de passe, supprimer un compte (supprime aussi son inscription).
 - Pour changer la taille des decks : `DECK_SIZE` dans `index.html` et les contraintes `deck1_size` / `deck2_size` dans `supabase.sql`.
