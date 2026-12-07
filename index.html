@@ -94,7 +94,8 @@ input::placeholder{color:#7d719a}
 .c .ab span{position:absolute;left:calc(var(--u)*170);right:calc(var(--u)*190);top:0;bottom:0;display:flex;align-items:center;justify-content:center;font-family:"Lilita One";font-size:calc(var(--u)*56);white-space:nowrap;overflow:hidden;text-shadow:0 0 .15em #000}
 .c .ab em{position:absolute;left:calc(var(--u)*714);top:calc(var(--u)*25);width:calc(var(--u)*91);height:calc(var(--u)*91);display:flex;align-items:center;justify-content:center;font:normal calc(var(--u)*62)/1 "Lilita One";background:#0009;border-radius:50%}
 @container (max-width:150px){.c .ab span{display:none}}
-.c .x{position:absolute;right:-8px;bottom:-8px;width:30px;height:30px;border:2px solid #0c0816;border-radius:50%;background:var(--bad);color:#fff;font-size:17px;line-height:1;z-index:3}
+.c .x{position:absolute;right:-6px;top:-6px;width:26px;height:26px;border:2px solid var(--night);border-radius:50%;background:var(--raise);color:var(--ink);font-size:16px;line-height:1;z-index:3}
+.c .x:hover{background:var(--bad);color:#fff}
 .tag{position:absolute;left:0;bottom:calc(var(--u)*180);font-size:12px;font-weight:700;background:var(--mag);color:#fff;padding:1px 7px;z-index:2}
 
 /* le tapis de jeu : la pièce forte */
@@ -182,7 +183,7 @@ dialog#fiche::backdrop{background:#0c0816d0}
 .fiche li h4 img{width:22px;height:22px}
 .fiche li h4 small{font:600 15px "Barlow Semi Condensed";color:var(--mut)}
 .fiche li p{margin:4px 0 0;white-space:pre-line;color:#ded6ef}
-.fiche .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.fiche .acts{display:flex;gap:10px;flex-wrap:wrap;margin:4px 0 8px}.fiche .acts:empty{display:none}
 .fiche .close{position:sticky;top:0;float:right;margin:-10px -10px 0 0}
 .foot{margin-top:56px;padding-top:16px;border-top:1px solid var(--line);color:var(--mut);font-size:15px}
 .foot a{color:var(--cyan)}
@@ -498,12 +499,12 @@ function renderFiche(){
   <div style="--el:${el[1]}"><button class="sm close" data-fa="close">Fermer</button>
     <h2 id="ficheTitle">${esc(c[1])}</h2>
     <div class="meta"><span><img src="${elIcon(c[2])}" alt="">${el[0]}</span><span style="color:${RAR[c[3]][1]}">${RAR[c[3]][0]}</span><span>N° ${n}</span></div>
-    ${d?`<div class="stats"><div><b>${d.hp}</b>PV</div><div><b>${d.sp}</b>Spamton par tour</div></div>
+    ${d?`<div class="stats"><div><b>${d.hp}</b>PV</div><div><b>${d.sp}</b>Spamton par tour</div></div><div class="acts">${acts}</div>
     <h3>Capacités</h3>${list(d.ab,a=>`<li><h4>${a.el.map(e=>`<img src="${elIcon(e)}" alt="">`).join("")}${esc(a.n)} <small>${esc(extra(a))}</small></h4><p>${esc(a.e)}</p></li>`)}
     <h3>Passifs</h3>${list(d.sk,k=>`<li><h4>${esc(k.n)}</h4><p>${esc(k.e)}</p></li>`)}
     <h3>Talents au choix</h3>${list(d.ta,t=>`<li><h4>${esc(t.n)}</h4><p>${esc(t.e)}</p></li>`)}`
     :`<p class="note">Détails indisponibles : les données de spamgame.com ne sont pas chargées.</p>`}
-    <div class="acts">${acts}</div></div>`;
+    ${d?"":`<div class="acts">${acts}</div>`}</div>`;
 }
 $("fiche").addEventListener("click",e=>{
   if(e.target===$("fiche"))return $("fiche").close();
