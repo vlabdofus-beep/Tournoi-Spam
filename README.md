@@ -1,4 +1,4 @@
-# Tournoi SPAM — inscriptions
+# Tournois SPAM — inscriptions
 
 Page d'inscription au tournoi du jeu de cartes SPAM : création de compte (pseudo + mot de passe, sans e-mail), inscription de deux decks de 4 cartes sans carte commune, et administration (visibilité des decks, ouverture des inscriptions, gestion des comptes).
 
@@ -21,3 +21,11 @@ Page d'inscription au tournoi du jeu de cartes SPAM : création de compte (pseud
 - Les règles sont appliquées par le serveur : un joueur ne peut modifier que sa propre inscription, uniquement si les inscriptions sont ouvertes et que son compte n'est pas bloqué ; les decks des autres ne sont lisibles que par les admins, ou par tous quand l'admin les rend visibles. La base refuse aussi un deck qui n'a pas 4 cartes distinctes ou une carte présente dans les deux decks.
 - Gestion des comptes (admin) : autoriser ou non un joueur à s'inscrire (interrupteur, autorisé par défaut), rendre ou retirer admin, bloquer, réinitialiser un mot de passe, supprimer un compte (supprime aussi son inscription).
 - Pour changer la taille des decks : `DECK_SIZE` dans `index.html` et les contraintes `deck1_size` / `deck2_size` dans `supabase.sql`.
+
+## V2 : plusieurs tournois
+
+- Coller `migration-v2-tournois.sql` dans le SQL Editor de Supabase (une fois).
+- Un admin donne le rôle **Organisateur** dans Administration > Gestion des comptes.
+- Un organisateur crée ses tournois dans l'onglet **Organiser** : 1 ou 2 decks, doublons autorisés ou non, carte imposée, rareté imposée, cartes bannies ; il ouvre ou ferme les inscriptions et rend les decks visibles, tournoi par tournoi.
+- La base vérifie chaque inscription selon les règles de son tournoi (table `cards` pour les raretés et les bans).
+- La carte imposée est placée dans chaque deck ; elle est la seule carte autorisée dans les deux decks quand les doublons sont interdits.

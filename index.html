@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Tournoi SPAM — Inscription</title>
-<meta name="description" content="Inscription au tournoi SPAM : crée ton compte, compose deux decks de 4 cartes sans carte commune.">
-<meta name="theme-color" content="#0e0b14">
+<title>Tournois SPAM — Inscription</title>
+<meta name="description" content="Inscription aux tournois communautaires de SPAM : crée ton compte, choisis un tournoi et compose tes decks selon ses règles.">
+<meta name="theme-color" content="#130e1f">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://spamgame.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@400;600;700&family=Lilita+One&display=swap" rel="stylesheet">
@@ -78,40 +78,32 @@ input::placeholder{color:#7d719a}
 .auth h2{font-size:32px;margin-bottom:20px}
 .auth .note{margin:20px 0 0;padding:0;background:none;border:0;font-size:15px}
 
-/* cartes : reconstruites avec les calques du jeu (cadre d'élément, icône, rareté, barres de capacités).
-   Ce sont les seuls objets arrondis du site. */
-.c{--el:#888;--u:calc(100cqw / 961);container-type:inline-size;position:relative;display:block;width:100%;aspect-ratio:961/1375;padding:0;border:0;background:none;color:#fff;text-align:left;border-radius:calc(var(--u)*50)}
-.c .clip{position:absolute;inset:0;border-radius:calc(var(--u)*50);overflow:hidden;background:color-mix(in srgb,var(--el) 35%,#0c0816)}
-.c .art,.c .frame{position:absolute;inset:0;background-size:100% 100%;background-repeat:no-repeat}
-.c .fade{position:absolute;left:0;top:0;right:0;height:calc(var(--u)*270);background:linear-gradient(rgba(6,3,16,.9),rgba(6,3,16,0))}
-.c .ring{position:absolute;inset:0;border-radius:calc(var(--u)*50);box-shadow:inset 0 0 0 calc(var(--u)*15) #000;pointer-events:none}
-.c b{position:absolute;left:calc(var(--u)*150);top:calc(var(--u)*46);width:calc(var(--u)*700);font-family:"Lilita One";font-weight:400;font-size:max(11px,calc(var(--u)*78));line-height:1.02;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-shadow:0 0 .12em #000,0 0 .12em #000;hyphens:auto}
-.c .eli{position:absolute;left:calc(var(--u)*-55);top:calc(var(--u)*-45);width:calc(var(--u)*200);height:calc(var(--u)*200);pointer-events:none}
-.c .rar{position:absolute;left:calc(var(--u)*346);top:calc(var(--u)*1290);width:calc(var(--u)*269);height:calc(var(--u)*135);pointer-events:none}
-.c .ab{position:absolute;left:calc(var(--u)*38);width:calc(var(--u)*885);height:calc(var(--u)*141)}
-.c .ab::before{content:"";position:absolute;inset:0;background:url(https://spamgame.com/data/img/frame/ability-bar.webp) 0 0/100% 100% no-repeat;filter:brightness(0);opacity:.3}
-.c .ab i{position:absolute;left:calc(var(--u)*45);top:calc(var(--u)*20);width:calc(var(--u)*100);height:calc(var(--u)*100);background:center/contain no-repeat}
-.c .ab span{position:absolute;left:calc(var(--u)*170);right:calc(var(--u)*190);top:0;bottom:0;display:flex;align-items:center;justify-content:center;font-family:"Lilita One";font-size:calc(var(--u)*56);white-space:nowrap;overflow:hidden;text-shadow:0 0 .15em #000}
-.c .ab em{position:absolute;left:calc(var(--u)*714);top:calc(var(--u)*25);width:calc(var(--u)*91);height:calc(var(--u)*91);display:flex;align-items:center;justify-content:center;font:normal calc(var(--u)*62)/1 "Lilita One";background:#0009;border-radius:50%}
-@container (max-width:150px){.c .ab span{display:none}}
-.c .x{position:absolute;right:-6px;top:-6px;width:26px;height:26px;border:2px solid var(--night);border-radius:50%;background:var(--raise);color:var(--ink);font-size:16px;line-height:1;z-index:3}
-.c .x:hover{background:var(--bad);color:#fff}
-.tag{position:absolute;left:0;bottom:calc(var(--u)*180);font-size:12px;font-weight:700;background:var(--mag);color:#fff;padding:1px 7px;z-index:2}
+/* cartes : de vrais objets, donc les seuls coins arrondis du site */
+.c{--el:#888;position:relative;display:block;width:100%;aspect-ratio:5/7;border-radius:8px;overflow:hidden;background:#0c0816;border:3px solid var(--el);color:#fff;text-align:left;padding:0}
+.c .art{position:absolute;inset:0;background:color-mix(in srgb,var(--el) 30%,#0c0816) center 30%/cover no-repeat}
+.c .eli{position:absolute;top:4px;left:4px;width:24px;height:24px}
+.c .gem{position:absolute;top:7px;right:7px;width:11px;height:11px;transform:rotate(45deg);background:var(--r);border:1px solid #0c0816}
+.c b{position:absolute;left:0;right:0;bottom:0;padding:20px 6px 6px;font-family:"Lilita One";font-weight:400;font-size:14px;line-height:1.05;background:linear-gradient(transparent,#0c0816 70%);overflow-wrap:break-word;hyphens:auto}
+.c .x{position:absolute;top:3px;right:3px;width:26px;height:26px;border:0;background:#0c0816d9;color:#fff;font-size:17px;line-height:1;z-index:2}
+.c .x:hover{background:var(--bad)}
+.tag{position:absolute;top:32px;left:4px;font-size:12px;font-weight:700;background:var(--mag);color:#fff;padding:1px 6px}
+.tag.lock{background:var(--cyan);color:#0c0816}.tag.ban{background:var(--bad)}
 
 /* le tapis de jeu : la pièce forte */
 .table{position:relative;padding:22px;background:
   repeating-linear-gradient(135deg,#ffffff05 0 2px,transparent 2px 14px),#1b1330;--cut:22px;clip-path:polygon(var(--cut) 0,100% 0,100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,0 100%,0 var(--cut))}
 .decks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
 @media(max-width:760px){.decks{grid-template-columns:minmax(0,1fr)}.table{padding:14px}}
-@media(max-width:520px){.slots{gap:8px}.tabs button{font-size:18px;padding:10px 12px 8px}.grid{grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}.btn{flex:1 1 auto}}
+@media(max-width:520px){.slots{gap:6px}.slot .c b{font-size:11px;padding:14px 4px 4px}.slot .c .eli{width:20px;height:20px}.tabs button{font-size:18px;padding:10px 12px 8px}.grid{grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}.btn{flex:1 1 auto}}
 .deck{padding:16px 14px 14px;background:#120c20;cursor:pointer;box-shadow:inset 0 4px 0 var(--line);transition:box-shadow .15s}
 .deck.active{box-shadow:inset 0 4px 0 var(--cyan)}
 .deck h3{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:14px;font-size:26px}
 .deck h3 small{font-family:"Barlow Semi Condensed";font-size:16px;color:var(--mut)}
 .deck.active h3 small{color:var(--cyan)}
 .slots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
-.slot{aspect-ratio:961/1375;border-radius:10px;border:2px dashed #ffffff2e;display:flex;align-items:center;justify-content:center;font-family:"Lilita One";font-size:26px;color:#ffffff2e}
+.slot{aspect-ratio:5/7;border-radius:8px;border:2px dashed #ffffff2e;display:flex;align-items:center;justify-content:center;font-family:"Lilita One";font-size:26px;color:#ffffff2e}
 .slot .c{height:100%;cursor:zoom-in}
+.slot .gem{display:none}
 .slot.full{border:0}
 .actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:22px 0 0}
 
@@ -126,11 +118,11 @@ input::placeholder{color:#7d719a}
 .chip.all{padding:4px 14px}
 .chip:hover{color:var(--ink)}
 .chip[aria-pressed=true]{background:var(--ink);color:#0c0816}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:16px 14px;padding:6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:14px 12px;padding:6px}
 .cell{position:relative}
 .grid .c{cursor:pointer}
-.grid .c:hover:not(:disabled) .ring{box-shadow:inset 0 0 0 calc(var(--u)*15) #000,0 0 0 2px #ffffffa0}
-.grid .c:disabled{cursor:not-allowed;filter:grayscale(.9) brightness(.45)}
+.grid .c:hover:not(:disabled){border-color:#fff}
+.grid .c:disabled{cursor:not-allowed;filter:grayscale(.9) brightness(.5)}
 .grid .c.sel{outline:3px solid var(--cyan);outline-offset:3px}
 .info{position:absolute;right:-6px;top:-6px;width:28px;height:28px;border:2px solid var(--night);border-radius:50%;background:var(--raise);color:var(--ink);font:16px/1 "Lilita One";z-index:3}
 .info:hover{background:var(--cyan);color:#0c0816}
@@ -147,7 +139,7 @@ input::placeholder{color:#7d719a}
 @media(max-width:760px){.rd{grid-template-columns:minmax(0,1fr)}}
 .rd>div>span{font-weight:600;color:var(--mut)}
 .mini{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:6px}
-.mini{gap:10px}.mini .c{cursor:zoom-in}.mini .c b{font-size:10px}
+.mini .c{cursor:zoom-in}.mini .c b{font-size:12px;padding:14px 4px 4px}.mini .c .eli{width:19px;height:19px}
 
 /* administration */
 .panel{background:var(--plum);padding:22px 24px;margin-bottom:18px;--cut:14px;clip-path:polygon(var(--cut) 0,100% 0,100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,0 100%,0 var(--cut))}
@@ -170,7 +162,7 @@ dialog#fiche{border:0;padding:0;background:var(--plum);color:var(--ink);width:mi
 dialog#fiche::backdrop{background:#0c0816d0}
 .fiche{display:grid;grid-template-columns:250px minmax(0,1fr);gap:26px;padding:26px}
 @media(max-width:620px){.fiche{grid-template-columns:minmax(0,1fr);padding:18px}.fiche .bigc{max-width:210px;margin:0 auto}}
-.fiche .bigc{padding:12px 0 0 12px}
+.fiche .bigc{padding:0}
 .fiche h2{font-size:32px}
 .fiche .meta{color:var(--mut);margin:6px 0 14px;display:flex;gap:8px 16px;flex-wrap:wrap;align-items:center}
 .fiche .meta img{width:22px;height:22px;vertical-align:-5px;margin-right:4px}
@@ -187,19 +179,54 @@ dialog#fiche::backdrop{background:#0c0816d0}
 .fiche .close{position:sticky;top:0;float:right;margin:-10px -10px 0 0}
 .foot{margin-top:56px;padding-top:16px;border-top:1px solid var(--line);color:var(--mut);font-size:15px}
 .foot a{color:var(--cyan)}
+/* liste des tournois */
+.tours{display:grid;gap:14px}
+.tour{background:var(--plum);padding:18px 20px;--cut:14px;clip-path:polygon(var(--cut) 0,100% 0,100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,0 100%,0 var(--cut))}
+.tour header{display:flex;gap:8px 16px;flex-wrap:wrap;align-items:baseline;margin-bottom:6px}
+.tour h3{font-size:26px}
+.tour .by{color:var(--mut)}
+.tour .desc{margin:0 0 10px;max-width:70ch;white-space:pre-line}
+.rules{list-style:none;padding:0;margin:0 0 12px;display:flex;flex-wrap:wrap;gap:6px}
+.rules li{background:var(--night);padding:4px 10px;font-size:15px;font-weight:600;color:#ded6ef}
+.rules li.hot{color:var(--cyan)}
+.banned{color:var(--mut);font-size:15px;margin:-4px 0 12px}
+.tour .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.state{font-weight:600}.state.on{color:var(--ok)}.state.off{color:var(--bad)}.state.me{color:var(--cyan)}
+.backbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
+.backbar h2{font-size:30px;margin-right:auto}
+.empty{color:var(--mut);padding:24px 0}
+
+/* formulaire organisateur */
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 28px}
+@media(max-width:760px){.form-grid{grid-template-columns:minmax(0,1fr)}}
+textarea{min-height:80px;padding:10px 12px;border:0;border-bottom:2px solid var(--line);background:#0c0816;color:var(--ink);font:inherit;width:100%;resize:vertical}
+textarea:focus{border-bottom-color:var(--cyan);outline:none}
+select{min-height:44px;padding:8px 10px;border:0;border-bottom:2px solid var(--line);background:#0c0816;color:var(--ink);font:inherit;width:100%;border-radius:0}
+select:focus{border-bottom-color:var(--cyan);outline:none}
+.seg{display:inline-flex;gap:4px}
+.seg button{min-height:42px;padding:6px 18px;border:0;background:var(--night);color:var(--mut);font-family:"Lilita One";font-size:18px}
+.seg button[aria-pressed=true]{background:var(--ink);color:#0c0816}
+.rule{padding:14px 0;border-top:1px solid var(--line)}
+.rule .tg{padding:0;border:0}
+.rule .sub{margin-top:10px}
+.banlist{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.banlist button{min-height:34px;padding:4px 10px;border:0;background:var(--night);color:var(--ink);font-size:15px;font-weight:600}
+.banlist button:hover{color:var(--bad)}
+.banlist button::after{content:" ×";color:var(--bad)}
+.mytours td .sw{vertical-align:middle}
 </style>
 </head>
 <body>
 <header class="top">
   <div class="wrap">
-    <div class="brand"><h1><img src="https://spamgame.com/img/LogoSPAM.png" alt="SPAM" onerror="this.replaceWith('SPAM')"></h1><span>Tournoi<small>Communautaire, non officiel</small></span></div>
+    <div class="brand"><h1><img src="https://spamgame.com/img/LogoSPAM.png" alt="SPAM" onerror="this.replaceWith('SPAM')"></h1><span>Tournois<small>Communautaires, non officiels</small></span></div>
     <div class="me hide" id="me"><span>Connecté : <b id="meName"></b></span><button class="sm" id="logout">Déconnexion</button></div>
   </div>
 </header>
 
 <main class="wrap">
   <div class="hero">
-    <div class="status" id="status"><span class="pill">Chargement…</span></div>
+    <div class="status" id="status"></div>
     <nav class="tabs" role="tablist" id="tabs"></nav>
   </div>
 
@@ -226,51 +253,85 @@ dialog#fiche::backdrop{background:#0c0816d0}
   </form>
 </section>
 
-<section id="v-form" class="hide">
+<section id="v-list" class="hide">
+  <div class="tours" id="tours"></div>
+</section>
+
+<section id="v-entry" class="hide">
+  <div class="backbar"><h2 id="entryTitle"></h2><button class="sm" data-go="list">Retour aux tournois</button></div>
+  <ul class="rules" id="entryRules"></ul>
+  <p class="banned" id="entryBanned"></p>
   <div id="formNote"></div>
-  <div class="table"><div class="decks">
+  <div class="table"><div class="decks" id="decksBox">
     <div class="deck active" data-deck="0" tabindex="0" role="button" aria-label="Choisir le deck 1"><h3>Deck 1 <small id="cnt0">0 sur 4</small></h3><div class="slots" id="slots0"></div></div>
     <div class="deck" data-deck="1" tabindex="0" role="button" aria-label="Choisir le deck 2"><h3>Deck 2 <small id="cnt1">0 sur 4</small></h3><div class="slots" id="slots1"></div></div>
   </div></div>
   <div class="actions">
     <button class="btn" id="submit">Valider mon inscription</button>
-    <button class="btn ghost" id="reset">Vider les decks</button>
+    <button class="btn ghost" id="reset">Vider</button>
+    <button class="sm danger hide" id="leave">Me désinscrire</button>
     <span id="saveMsg"></span>
   </div>
   <ul class="errs" id="errs"></ul>
   <div class="picker">
     <h2>Choisis tes cartes</h2>
-    <p>Clique sur un deck pour le sélectionner, puis sur les cartes à y ajouter. Une carte posée dans un deck ne peut pas aller dans l'autre. Le bouton <b>?</b> ouvre la fiche complète de la carte. La recherche porte aussi sur les capacités et les passifs.</p>
+    <p id="pickHelp"></p>
     <div class="filters" id="filters"><input type="search" id="q" placeholder="Carte, capacité ou passif" aria-label="Chercher une carte, une capacité ou un passif"></div>
     <div class="grid" id="grid"></div>
   </div>
 </section>
 
 <section id="v-decks" class="hide">
+  <div class="backbar"><h2 id="decksTitle"></h2><button class="sm" data-go="back">Retour</button></div>
   <div class="toolbar">
-    <input type="search" id="rq" placeholder="Chercher un pseudo ou une carte" aria-label="Chercher un pseudo ou une carte" style="max-width:320px">
+    <input type="search" id="rq" placeholder="Chercher un pseudo ou une carte" aria-label="Chercher un pseudo ou une carte">
     <span class="count" id="rcount"></span>
     <button class="sm" id="reload">Actualiser</button>
-    <button class="sm hide" id="copy">Copier la liste</button>
+    <button class="sm" id="copy">Copier la liste</button>
   </div>
   <div class="list" id="regs"></div>
 </section>
 
-<section id="v-admin" class="hide">
+<section id="v-orga" class="hide">
+  <form class="panel" id="tForm">
+    <h2 id="tFormTitle">Créer un tournoi</h2>
+    <div class="form-grid">
+      <div>
+        <div class="field"><label for="tName">Nom du tournoi</label><input id="tName" type="text" maxlength="60" required></div>
+        <div class="field"><label for="tDesc">Description</label><textarea id="tDesc" maxlength="500" placeholder="Date, format des matchs, lots, lien Discord…"></textarea></div>
+        <div class="field"><label>Nombre de decks par joueur</label><div class="seg" id="tDecks"><button type="button" data-v="1" aria-pressed="false">1 deck</button><button type="button" data-v="2" aria-pressed="true">2 decks</button></div></div>
+      </div>
+      <div>
+        <div class="rule"><div class="tg"><p>Autoriser plusieurs fois la même carte<small>Dans un deck et entre les decks.</small></p><button type="button" class="sw" id="tDup" role="switch" aria-checked="false" aria-label="Autoriser plusieurs fois la même carte"></button></div></div>
+        <div class="rule"><div class="tg"><p>Imposer une carte<small>Elle sera dans chaque deck.</small></p><button type="button" class="sw" id="tReqOn" role="switch" aria-checked="false" aria-label="Imposer une carte"></button></div>
+          <div class="sub hide" id="tReqBox"><select id="tReq" aria-label="Carte imposée"></select></div></div>
+        <div class="rule"><div class="tg"><p>Imposer une rareté<small>Toutes les cartes des decks.</small></p><button type="button" class="sw" id="tRarOn" role="switch" aria-checked="false" aria-label="Imposer une rareté"></button></div>
+          <div class="sub hide" id="tRarBox"><select id="tRar" aria-label="Rareté imposée"></select></div></div>
+        <div class="rule"><div class="tg"><p>Bannir des cartes<small>Elles ne pourront pas être jouées.</small></p><button type="button" class="sw" id="tBanOn" role="switch" aria-checked="false" aria-label="Bannir des cartes"></button></div>
+          <div class="sub hide" id="tBanBox"><select id="tBanAdd" aria-label="Ajouter une carte bannie"></select><div class="banlist" id="tBanList"></div></div></div>
+      </div>
+    </div>
+    <div class="actions"><button class="btn" type="submit" id="tSubmit">Créer le tournoi</button><button class="btn ghost hide" type="button" id="tCancel">Annuler la modification</button><span id="tMsg"></span></div>
+    <ul class="errs" id="tErr"></ul>
+  </form>
   <div class="panel">
-    <h2>Réglages du tournoi</h2>
-    <div class="tg"><p>Inscriptions ouvertes<small>Fermées, plus personne ne peut s'inscrire ni modifier ses decks.</small></p><button class="sw" id="swOpen" role="switch" aria-checked="true" aria-label="Inscriptions ouvertes"></button></div>
-    <div class="tg"><p>Decks visibles par les participants<small>Activé, tous les joueurs connectés voient l'onglet « Decks inscrits ».</small></p><button class="sw" id="swVis" role="switch" aria-checked="false" aria-label="Decks visibles"></button></div>
+    <h2 id="myToursTitle">Mes tournois</h2>
+    <div class="scroll"><table class="mytours"><thead><tr><th>Tournoi</th><th>Inscriptions ouvertes</th><th>Decks visibles</th><th>Inscrits</th><th>Actions</th></tr></thead><tbody id="myTours"></tbody></table></div>
+    <p class="errs" id="orgaErr"></p>
   </div>
+</section>
+
+<section id="v-admin" class="hide">
   <div class="panel">
     <h2>Gestion des comptes</h2>
     <div class="toolbar"><input type="search" id="aq" placeholder="Chercher un pseudo" aria-label="Chercher un pseudo" style="max-width:280px"><span class="count" id="acount"></span></div>
-    <div class="scroll"><table><thead><tr><th>Pseudo</th><th>Statut</th><th>Peut s'inscrire</th><th>Inscrit</th><th>Créé le</th><th>Actions</th></tr></thead><tbody id="accounts"></tbody></table></div>
+    <div class="scroll"><table><thead><tr><th>Pseudo</th><th>Statut</th><th>Organisateur</th><th>Peut s'inscrire</th><th>Tournois</th><th>Créé le</th><th>Actions</th></tr></thead><tbody id="accounts"></tbody></table></div>
     <p class="errs" id="adminErr"></p>
   </div>
 </section>
+
 <dialog id="fiche" aria-labelledby="ficheTitle"><div class="fiche" id="ficheBody"></div></dialog>
-<p class="foot">Tournoi organisé par la communauté, sans lien officiel avec l'éditeur. Illustrations des cartes : <a href="https://spamgame.com/spamdex">spamgame.com</a>.</p>
+<p class="foot">Tournois organisés par la communauté, sans lien officiel avec l'éditeur. Illustrations et données des cartes : <a href="https://spamgame.com/spamdex">spamgame.com</a>.</p>
 </main>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
@@ -280,59 +341,78 @@ const SUPABASE_URL="https://hpssxdadlockuhrykcnu.supabase.co";
 const SUPABASE_KEY="sb_publishable_hvS9_cE0u_-X4xvWg-mSBg_29FHGEJT";
 const EMAIL_DOMAIN="joueurs.tournoi-spam.fr"; // adresse technique invisible, jamais utilisée pour envoyer un mail
 const SPAM="https://spamgame.com/data/";
-const CARDS_JSON=SPAM+"1.30/cards.fr.json"; // source des illustrations ; à mettre à jour si le jeu change de version
+const CARDS_JSON=SPAM+"1.30/cards.fr.json"; // source des illustrations et des fiches ; à mettre à jour si le jeu change de version
 const DECK_SIZE=4;
 const CARDS=[[1,"Esprit Feu","fire","common"],[2,"Esprit Eau","water","common"],[3,"Esprit Nature","nature","common"],[4,"Esprit Terre","earth","common"],[5,"Esprit Ombre","shadow","common"],[6,"Esprit Lumière","light","common"],[7,"Hibernatus","water","common"],[8,"Croqueur de Fruits Verdoyant","earth","common"],[9,"Félin Errant","shadow","common"],[10,"Lueur d'Espoir","light","common"],[11,"Artisan des Heures","light","common"],[12,"Amber","fire","rare"],[13,"Blaze","fire","rare"],[14,"Hippocampe Nimbé","water","rare"],[15,"Princesse Meridia","nature","rare"],[16,"Naissance d'Aldrin","nature","rare"],[17,"Raffteru","earth","rare"],[18,"Maîtresse des Teintes","earth","rare"],[19,"Nakyel","shadow","rare"],[20,"Éclat du Renard Blanc","shadow","rare"],[21,"Léo","light","rare"],[22,"Astry","light","rare"],[23,"Roi des Flammes Ardentes","fire","epic"],[24,"Sylvan, Protecteur de la Verdure","nature","common"],[25,"Dragonnet des Lumières","light","epic"],[26,"Souverain des Flammes","fire","legendary"],[27,"Léviathan des Cieux","water","legendary"],[28,"Aldrin & Gorakar","nature","legendary"],[29,"Veilleur Nocturne","shadow","legendary"],[30,"Sorcière Pyrokinétique","fire","common"],[31,"Loutre Intrépide","water","common"],[32,"Lisa, la Dragonnière","nature","common"],[33,"Le Transporteur Sauvage","earth","common"],[34,"Guerrier des Neiges","earth","common"],[35,"Protecteur des ruines","earth","common"],[36,"Shado, Fléau abyssal","shadow","common"],[37,"Maître Thronebéur","light","common"],[38,"Logidrake, l'Ignatius","fire","rare"],[39,"Scorch, les Lézards Ignés","water","rare"],[40,"Soigneuse Astrale des Bois","nature","rare"],[41,"Girafe Florale","nature","rare"],[42,"Gardien Vert","light","rare"],[43,"Luminaire Abyssal","water","epic"],[44,"Baleine Farceuse","water","common"],[45,"Panthère imaginaire","nature","epic"],[46,"Bleu-mange-cailloux","earth","epic"],[47,"Régent des Abysses","earth","epic"],[48,"Faerylia","shadow","epic"],[49,"Ignea","fire","legendary"],[50,"Frost & Glacier","water","legendary"],[51,"Zayd","earth","legendary"],[52,"Mélodie des Divinités","light","legendary"],[53,"Pyro","fire","common"],[54,"Blancheur Aquatique","water","common"],[55,"Neilla","water","common"],[56,"Murmures du Corail Noir","water","common"],[57,"Lame de la forêt","nature","common"],[58,"L'Épine d'Amour","earth","common"],[59,"Lums","light","common"],[60,"Aidan","fire","common"],[61,"Prisonnière de la Machine","fire","common"],[62,"Keria","fire","rare"],[63,"Fleurmarine","water","common"],[64,"Esprit de la Faune","nature","common"],[65,"Tisseuse de Mots","nature","common"],[66,"Wyrm des Dunes Cornu","earth","common"],[67,"Spectre Canin","shadow","common"],[68,"Dévoreur de faune","shadow","common"],[69,"Wibs l'Enflammé","fire","common"],[70,"Souverain des Chutes d'Éther","water","rare"],[71,"Cerf des Couleurs Funèbres","nature","rare"],[72,"Cornu mythologique","earth","rare"],[73,"Souris des blés","earth","rare"],[74,"Squall, Émissaire des cauchemars","shadow","rare"],[75,"Poulpe Parleur","water","epic"],[76,"Sbire des Flammes","fire","common"],[77,"Le Héraut des Cendres","fire","common"],[78,"L'Inventeur","fire","common"],[79,"L'Œil des montagnes","water","common"],[80,"Lapin-Plume","nature","common"],[81,"Sanglier Doré","earth","common"],[82,"Zombie Floral","nature","common"],[83,"Rob l'Aventurier","earth","common"],[84,"Moxilys, la Fredonneuse","shadow","common"],[85,"Épine Médusine","shadow","common"],[86,"Dragon Ciel","light","common"],[87,"Commando Gerz","earth","rare"],[88,"Lames en peine","shadow","rare"],[89,"Ameru","light","rare"],[90,"Vladislaus","fire","epic"],[91,"Gabriel","nature","epic"],[92,"Codex des Maux Ancestraux","shadow","epic"],[93,"Codex des Sorts Lumineux","light","epic"],[94,"Ashtarae Lycaria","shadow","legendary"],[95,"Ephial","light","legendary"],[96,"Catimimi","fire","common"],[97,"Dragosaure Céleste","nature","common"],[98,"Catixy","shadow","common"],[99,"Crapaud des Étoiles","light","common"],[100,"Fleur de Vie","light","common"],[101,"Apprenti Évocateur","water","common"],[102,"Chouette Polychrome","nature","common"],[103,"Maître Amphibian","earth","common"],[104,"Aleera Mange-Cauchemars","shadow","common"],[105,"Oisillons de Midas","light","common"],[106,"Rongeur Nuageux","light","common"],[107,"Apprentie de la Mort","fire","rare"],[108,"Voyageur des Crêtes","water","rare"],[109,"Chimère Brasse-chair","water","rare"],[110,"Vivy","shadow","common"],[111,"Gazpoison Flottant","shadow","rare"],[112,"Shinobi Éclairant","light","rare"],[113,"Roi Feu","fire","epic"],[114,"Roi Eau","water","epic"],[115,"Roi Nature","nature","epic"],[116,"Roi Terre","earth","epic"],[117,"Roi Ombre","shadow","epic"],[118,"Roi Lumière","light","epic"],[119,"Verdelune","nature","legendary"],[120,"Héraldesse Serpentine","earth","legendary"],[121,"Dragon de la Cité Infernale","fire","common"],[122,"Le compagnon des esprits","water","common"],[123,"Godlur","earth","common"],[124,"Yotaru Gardefeuille","nature","common"],[125,"Paguroniyx","shadow","common"],[126,"Aristocrate Nébulaire","light","common"],[127,"Manchot des Laves","fire","common"],[128,"Haut-bois des Glaces","water","common"],[129,"Koala Fleuri","nature","common"],[130,"Sage de la Pierre Sacrée","earth","common"],[131,"Bernard, Le Fluide Visqueux","shadow","common"],[132,"Glouton des Lueurs","light","common"],[133,"Pyropoule","fire","common"],[134,"Fleur de Givre","water","common"],[135,"Maîtresse de la Girafe Pourpre","nature","common"],[136,"Crabe Joyau-Monde","earth","common"],[137,"Misty","shadow","common"],[138,"Coursier de l'Aube","light","common"],[139,"Pyrocoq","fire","rare"],[140,"Sarah, Mélodie Marine","water","rare"],[141,"Arbre des Mystères","nature","rare"],[142,"Guerrier Tatou","earth","rare"],[143,"Chef Croac-Croac","shadow","rare"],[144,"Zafren","light","rare"],[145,"Keria l'ensorcelée","fire","epic"],[146,"Serpent de Cristal Arctique","water","epic"],[147,"Fanure","nature","epic"],[148,"Trésorière","earth","epic"],[149,"Kagura","shadow","epic"],[150,"Chenille Mielleuse","light","epic"],[265,"Aeltheria, Mère Primordiale","divine","divine"]];
 const EL={fire:["Feu","#ff5a36"],water:["Eau","#2f8fff"],nature:["Nature","#3ccf5c"],earth:["Terre","#d08a3e"],light:["Lumière","#ffc83d"],shadow:["Ombre","#9a5cff"],divine:["Divin","#ff5fcf"]};
 const RAR={common:["Commune","#a9b1c4"],rare:["Rare","#3aa0ff"],epic:["Épique","#c04dff"],legendary:["Légendaire","#ffb020"],divine:["Divine","#ff5fcf"]};
 const elIcon=e=>SPAM+"img/elements/"+e+".webp";
 const BY=new Map(CARDS.map(c=>[c[0],c]));
-const DATA=new Map(); // numéro -> illustrations, PV, capacités, passifs, talents (chargés depuis spamgame.com)
-const FRAME=SPAM+"img/frame/";
+const BYNAME=[...CARDS].sort((a,b)=>a[1].localeCompare(b[1],"fr"));
+const DATA=new Map();
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
 const PSEUDO_RE=/^[A-Za-z0-9][A-Za-z0-9_-]{2,19}$/;
 const toEmail=p=>p.trim().toLowerCase()+"@"+EMAIL_DOMAIN;
 const fmt=d=>d?new Date(d).toLocaleString("fr-FR",{dateStyle:"short",timeStyle:"short"}):"";
+const cname=n=>BY.get(n)?.[1]||"Carte inconnue";
+const plural=(n,w)=>`${n} ${w}${n>1?"s":""}`;
 
 const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
-const S={tab:"login",session:null,profile:null,settings:{open:true,visible:false},decks:[[],[]],active:0,el:"",q:"",rq:"",aq:"",regs:[],profiles:[],mine:null};
+const S={tab:"login",view:"login",back:"list",session:null,profile:null,tours:[],names:new Map(),myEntries:new Map(),cur:null,
+  decks:[[],[]],active:0,el:"",q:"",rq:"",aq:"",regs:[],profiles:[],fiche:null,editId:null,
+  form:{decks:2,dup:false,reqOn:false,rarOn:false,banOn:false,ban:[]}};
 const admin=()=>!!(S.profile?.is_admin&&!S.profile?.blocked);
+const orga=()=>!!((S.profile?.is_organizer||S.profile?.is_admin)&&!S.profile?.blocked);
+const canManage=t=>admin()||(orga()&&t?.organizer_id===S.session?.user.id);
+const errList=(el,arr)=>{$(el).innerHTML=arr.map(x=>`<li>${esc(x)}</li>`).join("");};
 
-/* ---------- rendu d'une carte ---------- */
+/* ---------- carte ---------- */
 function cardInner(n,{big=false,extra=""}={}){
-  const c=BY.get(n);if(!c)return `<span class="clip"></span><b>Carte inconnue</b>`;
+  const c=BY.get(n);if(!c)return `<span class="art"></span><b>Carte inconnue</b>`;
   const d=DATA.get(n),src=d?(big?d.s:d.t):"";
-  const ab=d?d.ab.slice(0,3).map((x,i)=>`<span class="ab" style="top:calc(var(--u)*${(763+i*146.25).toFixed(2)})">${x.el[0]?`<i style="background-image:url('${elIcon(x.el[0])}')"></i>`:""}<span>${esc(x.n)}</span>${x.cd?`<em>${x.cd}</em>`:""}</span>`).join(""):"";
-  return `<span class="clip"><span class="art"${src?` style="background-image:url('${esc(src)}')"`:""}></span><span class="frame" style="background-image:url('${FRAME}body-${c[2]}.webp')"></span><span class="fade"></span></span>`+
-    `<b>${esc(c[1])}</b>${ab}<span class="ring"></span>`+
-    `<img class="eli" src="${elIcon(c[2])}" alt="" onerror="this.remove()"><img class="rar" src="${FRAME}rarity-${c[3]}.webp" alt="" onerror="this.remove()">${extra}`;
+  return `<span class="art"${src?` style="background-image:url('${esc(src)}')"`:""}></span>`+
+    `<img class="eli" src="${elIcon(c[2])}" alt="${EL[c[2]][0]}" loading="lazy" onerror="this.remove()">`+
+    `<span class="gem" style="--r:${RAR[c[3]][1]}" title="${RAR[c[3]][0]}"></span><b>${esc(c[1])}</b>${extra}`;
 }
 const cardStyle=n=>{const c=BY.get(n);return c?`--el:${EL[c[2]][1]}`:"";};
 const cardTitle=n=>{const c=BY.get(n);return c?`${c[1]}, ${EL[c[2]][0]}, ${RAR[c[3]][0]}`:"";};
 
-/* ---------- onglets ---------- */
+/* ---------- règles d'un tournoi ---------- */
+function rulesList(t){
+  const r=[[`${plural(t.deck_count,"deck")} de 4 cartes`,0],[t.allow_duplicates?"Doublons autorisés":"Chaque carte une seule fois",t.allow_duplicates]];
+  if(t.required_card)r.push([`Carte imposée : ${cname(t.required_card)}`,1]);
+  if(t.required_rarity)r.push([`Rareté imposée : ${RAR[t.required_rarity]?.[0]||t.required_rarity}`,1]);
+  if(t.banned_cards?.length){const k=t.banned_cards.length,x=k>1?"s":"";r.push([`${k} carte${x} bannie${x}`,1]);}
+  return r.map(([x,h])=>`<li${h?' class="hot"':""}>${esc(x)}</li>`).join("");
+}
+const bannedLine=t=>t.banned_cards?.length?`Cartes bannies : ${t.banned_cards.map(cname).sort((a,b)=>a.localeCompare(b,"fr")).join(", ")}.`:"";
+
+/* ---------- navigation ---------- */
 function tabsFor(){
   if(!S.session)return [["login","Connexion"],["signup","Créer un compte"]];
-  const t=[["form","Mon inscription"]];
-  if(admin()||S.settings.visible)t.push(["decks","Decks inscrits"]);
-  if(admin())t.push(["admin","Administration"]);
-  return t;
+  const t=[["list","Tournois"]];if(orga())t.push(["orga","Organiser"]);if(admin())t.push(["admin","Administration"]);return t;
 }
-function renderTabs(){
-  const t=tabsFor();if(!t.some(x=>x[0]===S.tab))S.tab=t[0][0];
+function renderChrome(){
+  const t=tabsFor();if(!t.some(x=>x[0]===S.tab)){S.tab=t[0][0];S.view=S.tab;}
   $("tabs").innerHTML=t.map(([k,l])=>`<button role="tab" data-tab="${k}" aria-selected="${S.tab===k}">${l}</button>`).join("");
-  for(const v of ["login","signup","form","decks","admin"])$("v-"+v).classList.toggle("hide",v!==S.tab);
-  $("me").classList.toggle("hide",!S.session);$("meName").textContent=S.profile?S.profile.pseudo+(admin()?" (admin)":""):"";
-  $("status").innerHTML=`<span class="pill ${S.settings.open?"on":"off"}">Inscriptions ${S.settings.open?"ouvertes":"fermées"}</span>`+
-    (S.session?`<span class="pill cy">Decks ${S.settings.visible?"visibles":"masqués"}</span>`:"")+
-    (S.profile?.blocked?`<span class="pill off">Compte bloqué</span>`:S.profile?.can_register===false?`<span class="pill off">Inscription non autorisée</span>`:"");
+  for(const v of ["login","signup","list","entry","decks","orga","admin"])$("v-"+v).classList.toggle("hide",v!==S.view);
+  $("me").classList.toggle("hide",!S.session);
+  $("meName").textContent=S.profile?S.profile.pseudo+(admin()?" (admin)":orga()?" (organisateur)":""):"";
+  let st="";const t2=S.cur&&(S.view==="entry"||S.view==="decks")?S.cur:null;
+  if(t2)st=`<span class="${t2.open?"on":"off"}">Inscriptions ${t2.open?"ouvertes":"fermées"}</span><span class="cy">Decks ${t2.visible?"visibles":"masqués"}</span>`;
+  else if(S.session){const o=S.tours.filter(x=>x.open).length;st=`<span class="cy">${plural(o,"tournoi")} ouvert${o>1?"s":""} aux inscriptions</span>`;}
+  if(S.profile?.blocked)st+=`<span class="off">Compte bloqué</span>`;
+  else if(S.profile&&S.profile.can_register===false)st+=`<span class="off">Inscription non autorisée</span>`;
+  $("status").innerHTML=st;
 }
-function show(t){S.tab=t;renderTabs();if(t==="form")renderForm();if(t==="decks")loadRegs();if(t==="admin")loadAdmin();}
-$("tabs").addEventListener("click",e=>{const b=e.target.closest("[data-tab]");if(b)show(b.dataset.tab);});
+function go(view,tab){S.view=view;if(tab)S.tab=tab;renderChrome();
+  if(view==="list")renderList();if(view==="entry")renderEntry();if(view==="decks")loadRegs();if(view==="orga")renderOrga();if(view==="admin")loadAdmin();
+  window.scrollTo({top:0});}
+$("tabs").addEventListener("click",e=>{const b=e.target.closest("[data-tab]");if(!b)return;const k=b.dataset.tab;go(k,k);if(k==="list"||k==="orga")loadTours();});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(!b)return;go(b.dataset.go==="back"?S.back:b.dataset.go,b.dataset.go==="back"?(S.back==="orga"?"orga":"list"):"list");});
 
 /* ---------- comptes ---------- */
-const errList=(el,arr)=>{$(el).innerHTML=arr.map(x=>`<li>${esc(x)}</li>`).join("");};
 function authMsg(e){const m=String(e?.message||e||"");
   if(/Invalid login/i.test(m))return "Pseudo ou mot de passe incorrect.";
   if(/already registered|already exists|duplicate/i.test(m))return "Ce pseudo est déjà pris.";
@@ -349,116 +429,251 @@ $("signupForm").addEventListener("submit",async e=>{
   const {data:free}=await sb.rpc("pseudo_available",{p});if(free===false)return errList("signupErr",["Ce pseudo est déjà pris."]);
   const {data,error}=await sb.auth.signUp({email:toEmail(p),password:w,options:{data:{pseudo:p}}});
   if(error)return errList("signupErr",[authMsg(error)]);
-  if(!data.session)return errList("signupErr",["Compte créé mais pas encore actif : l'organisateur doit désactiver la confirmation par e-mail dans Supabase."]);
+  if(!data.session)return errList("signupErr",["Compte créé mais pas encore actif : la confirmation par e-mail doit être désactivée dans Supabase."]);
   errList("signupErr",[]);$("signupForm").reset();
 });
 $("loginForm").addEventListener("submit",async e=>{
-  e.preventDefault();const p=$("lp").value.trim();
-  const {error}=await sb.auth.signInWithPassword({email:toEmail(p),password:$("lw").value});
+  e.preventDefault();const {error}=await sb.auth.signInWithPassword({email:toEmail($("lp").value),password:$("lw").value});
   if(error)return errList("loginErr",[authMsg(error)]);errList("loginErr",[]);$("loginForm").reset();
 });
 $("logout").addEventListener("click",()=>sb.auth.signOut());
 
-async function loadSettings(){const {data}=await sb.from("settings").select("open,visible").eq("id",1).maybeSingle();if(data)S.settings=data;}
 async function onSession(session){
-  S.session=session;S.profile=null;S.mine=null;
+  S.session=session;S.profile=null;S.myEntries=new Map();
   if(session){
     const {data}=await sb.from("profiles").select("*").eq("id",session.user.id).maybeSingle();S.profile=data;
-    const {data:r}=await sb.from("registrations").select("*").eq("user_id",session.user.id).maybeSingle();S.mine=r;
-    S.decks=r?[[...r.deck1],[...r.deck2]]:[[],[]];
-    if(S.tab==="login"||S.tab==="signup")S.tab="form";
-  }else S.tab="login";
-  await loadSettings();renderTabs();if(S.tab==="form")renderForm();
+    await loadTours();S.tab="list";S.view="list";
+  }else{S.tab="login";S.view="login";}
+  renderChrome();if(S.view==="list")renderList();
+}
+async function loadTours(){
+  if(!S.session)return;
+  const [{data:t},{data:p},{data:me}]=await Promise.all([
+    sb.from("tournaments").select("*").order("created_at",{ascending:false}),
+    sb.from("profiles").select("id,pseudo"),
+    sb.from("entries").select("*").eq("user_id",S.session.user.id)]);
+  S.tours=t||[];S.names=new Map((p||[]).map(x=>[x.id,x.pseudo]));S.myEntries=new Map((me||[]).map(x=>[x.tournament_id,x]));
+  if(S.cur)S.cur=S.tours.find(x=>x.id===S.cur.id)||null;
+  renderChrome();if(S.view==="list")renderList();if(S.view==="orga")renderOrga();
 }
 
-/* ---------- formulaire de decks ---------- */
-function renderForm(){
+/* ---------- liste des tournois ---------- */
+function renderList(){
+  if(!S.tours.length){$("tours").innerHTML=`<p class="empty">Aucun tournoi pour l'instant.${orga()?" Crée le premier dans l'onglet Organiser.":""}</p>`;return;}
+  $("tours").innerHTML=S.tours.map(t=>{const mine=S.myEntries.get(t.id),mg=canManage(t);
+    const can=t.open&&!S.profile?.blocked&&S.profile?.can_register!==false;
+    const state=mine?`<span class="state me">Tu es inscrit</span>`:`<span class="state ${t.open?"on":"off"}">Inscriptions ${t.open?"ouvertes":"fermées"}</span>`;
+    return `<article class="tour"><header><h3>${esc(t.name)}</h3><span class="by">Organisé par ${esc(S.names.get(t.organizer_id)||"?")}</span>${state}</header>
+      ${t.description?`<p class="desc">${esc(t.description)}</p>`:""}<ul class="rules">${rulesList(t)}</ul>${t.banned_cards?.length?`<p class="banned">${esc(bannedLine(t))}</p>`:""}
+      <div class="row">${can?`<button class="btn" data-enter="${t.id}">${mine?"Modifier mon inscription":"M'inscrire"}</button>`:mine?`<button class="btn ghost" data-enter="${t.id}">Voir mon inscription</button>`:""}
+      ${t.visible||mg?`<button class="btn ghost" data-see="${t.id}">Voir les decks inscrits</button>`:""}</div></article>`;}).join("");
+}
+$("tours").addEventListener("click",e=>{
+  const en=e.target.closest("[data-enter]");if(en)return openEntry(en.dataset.enter);
+  const se=e.target.closest("[data-see]");if(se){S.cur=S.tours.find(t=>t.id===se.dataset.see);S.back="list";go("decks","list");}
+});
+
+/* ---------- inscription à un tournoi ---------- */
+function openEntry(id){
+  const t=S.tours.find(x=>x.id===id);if(!t)return;S.cur=t;
+  const mine=S.myEntries.get(id);
+  S.decks=mine?[[...mine.deck1],...(t.deck_count===2?[[...(mine.deck2||[])]]:[])]:Array.from({length:t.deck_count},()=>[]);
+  if(t.required_card)S.decks.forEach(d=>{if(!d.includes(t.required_card)&&d.length<DECK_SIZE)d.unshift(t.required_card);});
+  S.active=0;S.q="";S.el="";$("q").value="";errList("errs",[]);$("saveMsg").textContent="";go("entry","list");
+}
+const rule=()=>S.cur||{};
+function allowedCard(n){const t=rule(),c=BY.get(n);if(!c)return false;
+  if(t.banned_cards?.includes(n))return false;if(t.required_rarity&&c[3]!==t.required_rarity)return false;return true;}
+function canAdd(n,d){const t=rule(),deck=S.decks[d];if(!deck||deck.length>=DECK_SIZE||!allowedCard(n))return false;
+  if(t.allow_duplicates)return true;
+  if(deck.includes(n))return false;
+  if(S.decks.some((x,i)=>i!==d&&x.includes(n))&&n!==t.required_card)return false;
+  return true;}
+const locked=(d,i)=>{const t=rule();return t.required_card&&S.decks[d][i]===t.required_card&&S.decks[d].indexOf(t.required_card)===i;};
+function renderEntry(){
+  const t=S.cur;if(!t)return go("list","list");
+  const mine=S.myEntries.get(t.id);
+  $("entryTitle").textContent=t.name;$("entryRules").innerHTML=rulesList(t);$("entryBanned").textContent=bannedLine(t);
+  const blocked=S.profile?.blocked,noReg=S.profile?.can_register===false;
   let h="";
-  if(S.profile?.blocked)h=`<div class="note warn">Ton compte est bloqué par un admin : tu ne peux pas t'inscrire.</div>`;
-  else if(S.profile&&S.profile.can_register===false)h=`<div class="note warn">Ton compte n'est pas autorisé à s'inscrire pour le moment. Contacte un organisateur.${S.mine?" Ton inscription actuelle reste enregistrée.":""}</div>`;
-  else if(!S.settings.open)h=`<div class="note warn">Les inscriptions sont fermées.${S.mine?" Ton inscription reste enregistrée.":""}</div>`;
-  else if(S.mine)h=`<div class="note">Tu es inscrit (dernière modification le <b>${esc(fmt(S.mine.updated_at))}</b>). Tu peux encore modifier tes decks et revalider.</div>`;
-  $("formNote").innerHTML=h;$("submit").textContent=S.mine?"Mettre à jour mon inscription":"Valider mon inscription";
-  $("submit").disabled=!S.settings.open||!!S.profile?.blocked||S.profile?.can_register===false;renderDecks();
+  if(blocked)h=`<div class="note warn">Ton compte est bloqué par un admin : tu ne peux pas t'inscrire.</div>`;
+  else if(noReg)h=`<div class="note warn">Ton compte n'est pas autorisé à s'inscrire pour le moment. Contacte un organisateur.</div>`;
+  else if(!t.open)h=`<div class="note warn">Les inscriptions à ce tournoi sont fermées.${mine?" Ton inscription reste enregistrée.":""}</div>`;
+  else if(mine)h=`<div class="note">Tu es inscrit (dernière modification le <b>${esc(fmt(mine.updated_at))}</b>). Tu peux encore modifier et revalider.</div>`;
+  $("formNote").innerHTML=h;
+  const editable=t.open&&!blocked&&!noReg;
+  $("submit").textContent=mine?"Mettre à jour mon inscription":"Valider mon inscription";$("submit").disabled=!editable;$("reset").disabled=!editable;
+  $("leave").classList.toggle("hide",!mine||!t.open);
+  document.querySelector('.deck[data-deck="1"]').classList.toggle("hide",t.deck_count===1);
+  $("decksBox").style.gridTemplateColumns=t.deck_count===1?"minmax(0,560px)":"";
+  $("pickHelp").textContent=(t.deck_count===2?"Clique sur un deck pour le sélectionner, puis sur les cartes à y ajouter. ":"Clique sur les cartes pour les ajouter à ton deck. ")+
+    (t.allow_duplicates?"Une carte peut être ajoutée plusieurs fois. ":t.deck_count===2?"Une carte posée dans un deck ne peut pas aller dans l'autre. ":"")+
+    (t.required_rarity?`Seules les cartes ${RAR[t.required_rarity][0].toLowerCase()}s sont affichées. `:"")+"Le bouton ? ouvre la fiche complète d'une carte.";
+  renderDecks();
 }
 function renderDecks(){
-  for(const d of [0,1]){const cards=S.decks[d];
+  const t=rule(),editable=t.open&&!S.profile?.blocked&&S.profile?.can_register!==false;
+  S.decks.forEach((cards,d)=>{
     $("slots"+d).innerHTML=Array.from({length:DECK_SIZE},(_,i)=>{const n=cards[i];if(n==null)return `<div class="slot">${i+1}</div>`;
-      return `<div class="slot full"><div class="c" data-n="${n}" style="${cardStyle(n)}" title="${esc(cardTitle(n))}">${cardInner(n,{big:true,extra:`<button class="x" data-rm="${d}:${n}" aria-label="Retirer ${esc(BY.get(n)[1])}">×</button>`})}</div></div>`;}).join("");
-    $("cnt"+d).textContent=cards.length+" sur "+DECK_SIZE;document.querySelector(`.deck[data-deck="${d}"]`).classList.toggle("active",S.active===d);}
+      const lock=locked(d,i);
+      return `<div class="slot full"><div class="c" data-n="${n}" style="${cardStyle(n)}" title="${esc(cardTitle(n))}">${cardInner(n,{big:true,extra:lock?`<span class="tag lock">Imposée</span>`:editable?`<button class="x" data-rm="${d}:${i}" aria-label="Retirer ${esc(cname(n))}">×</button>`:""})}</div></div>`;}).join("");
+    $("cnt"+d).textContent=cards.length+" sur "+DECK_SIZE;document.querySelector(`.deck[data-deck="${d}"]`).classList.toggle("active",S.active===d);});
   renderGrid();
 }
 function renderGrid(){
-  const q=S.q.trim().toLowerCase(),other=S.decks[1-S.active],mine=S.decks[S.active],full=mine.length>=DECK_SIZE;
-  $("grid").innerHTML=CARDS.filter(c=>(!S.el||c[2]===S.el)&&(!q||c[1].toLowerCase().includes(q)||(DATA.get(c[0])?.search||"").includes(q))).map(c=>{
-    const n=c[0],inO=other.includes(n),inM=mine.includes(n),dis=inO||(!inM&&full);
-    const tag=inO?`<span class="tag">Deck ${2-S.active}</span>`:inM?`<span class="tag">Deck ${S.active+1}</span>`:"";
+  const t=rule(),q=S.q.trim().toLowerCase(),mine=S.decks[S.active]||[],editable=t.open&&!S.profile?.blocked&&S.profile?.can_register!==false;
+  const list=CARDS.filter(c=>(!t.required_rarity||c[3]===t.required_rarity)&&(!S.el||c[2]===S.el)&&(!q||c[1].toLowerCase().includes(q)||(DATA.get(c[0])?.search||"").includes(q)));
+  $("grid").innerHTML=list.map(c=>{const n=c[0],banned=t.banned_cards?.includes(n),inM=mine.includes(n),cnt=mine.filter(x=>x===n).length;
+    const otherD=S.decks.findIndex((x,i)=>i!==S.active&&x.includes(n));
+    let tag="";
+    if(banned)tag=`<span class="tag ban">Bannie</span>`;
+    else if(n===t.required_card)tag=`<span class="tag lock">Imposée</span>`;
+    else if(cnt>1)tag=`<span class="tag">×${cnt}</span>`;
+    else if(inM)tag=`<span class="tag">Deck ${S.active+1}</span>`;
+    else if(otherD>=0&&!t.allow_duplicates)tag=`<span class="tag">Deck ${otherD+1}</span>`;
+    const removable=!t.allow_duplicates&&inM&&n!==t.required_card;
+    const dis=!editable||banned||(!removable&&!canAdd(n,S.active));
     return `<div class="cell"><button class="c${inM?" sel":""}" style="${cardStyle(n)}" data-card="${n}" title="${esc(cardTitle(n))}" ${dis?"disabled":""} aria-pressed="${inM}">${cardInner(n,{extra:tag})}</button><button class="info" data-info="${n}" aria-label="Fiche de ${esc(c[1])}">?</button></div>`;}).join("")||`<p class="note">Aucune carte ne correspond.</p>`;
   document.querySelectorAll("#filters .chip").forEach(b=>b.setAttribute("aria-pressed",b.dataset.el===S.el));
 }
 $("filters").insertAdjacentHTML("beforeend",`<button class="chip all" data-el="" aria-pressed="true">Tous</button>`+
   Object.entries(EL).map(([k,v])=>`<button class="chip" data-el="${k}" aria-pressed="false"><img src="${elIcon(k)}" alt="" onerror="this.remove()">${v[0]}</button>`).join(""));
-function toggleCard(n){const mine=S.decks[S.active];
-  if(mine.includes(n))S.decks[S.active]=mine.filter(x=>x!==n);
-  else{if(S.decks[1-S.active].includes(n)||mine.length>=DECK_SIZE)return;mine.push(n);if(mine.length===DECK_SIZE&&S.decks[1-S.active].length<DECK_SIZE)S.active=1-S.active;}
+function clickCard(n){const t=rule(),deck=S.decks[S.active];
+  if(!t.allow_duplicates&&deck.includes(n)&&n!==t.required_card)S.decks[S.active]=deck.filter(x=>x!==n);
+  else if(canAdd(n,S.active)){deck.push(n);if(deck.length===DECK_SIZE&&S.decks.length>1&&S.decks[1-S.active].length<DECK_SIZE)S.active=1-S.active;}
+  else return;
   $("saveMsg").textContent="";renderDecks();}
+function validate(){const t=rule(),e=[];
+  S.decks.forEach((d,i)=>{const lbl=S.decks.length>1?`Le deck ${i+1}`:"Ton deck";
+    if(d.length!==DECK_SIZE)e.push(`${lbl} doit contenir ${DECK_SIZE} cartes (il en a ${d.length}).`);
+    if(t.required_card&&!d.includes(t.required_card))e.push(`${lbl} doit contenir la carte imposée (${cname(t.required_card)}).`);
+    if(d.some(n=>t.banned_cards?.includes(n)))e.push(`${lbl} contient une carte bannie.`);
+    if(t.required_rarity&&d.some(n=>BY.get(n)?.[3]!==t.required_rarity))e.push(`${lbl} contient une carte qui n'est pas ${RAR[t.required_rarity][0].toLowerCase()}.`);
+    if(!t.allow_duplicates&&new Set(d).size!==d.length)e.push(`${lbl} contient une carte en double.`);});
+  if(S.decks.length===2&&!t.allow_duplicates){const dup=[...new Set(S.decks[0].filter(n=>S.decks[1].includes(n)&&n!==t.required_card))];if(dup.length)e.push("Ces cartes sont dans les deux decks : "+dup.map(cname).join(", ")+".");}
+  if(!t.open)e.push("Les inscriptions à ce tournoi sont fermées.");
+  return e;}
 async function submit(){
-  const e=[];S.decks.forEach((d,i)=>{if(d.length!==DECK_SIZE)e.push(`Le deck ${i+1} doit contenir ${DECK_SIZE} cartes (il en a ${d.length}).`);});
-  const dup=S.decks[0].filter(n=>S.decks[1].includes(n));if(dup.length)e.push("Ces cartes sont dans les deux decks : "+dup.map(n=>BY.get(n)[1]).join(", ")+".");
-  if(!S.settings.open)e.push("Les inscriptions sont fermées.");
-  errList("errs",e);if(e.length)return;
-  $("submit").disabled=true;$("saveMsg").textContent="Enregistrement…";
-  const {data,error}=await sb.from("registrations").upsert({user_id:S.session.user.id,deck1:S.decks[0],deck2:S.decks[1]},{onConflict:"user_id"}).select().maybeSingle();
+  const e=validate();errList("errs",e);if(e.length)return;
+  const t=rule();$("submit").disabled=true;$("saveMsg").textContent="Enregistrement…";
+  const {data,error}=await sb.from("entries").upsert({tournament_id:t.id,user_id:S.session.user.id,deck1:S.decks[0],deck2:t.deck_count===2?S.decks[1]:null},{onConflict:"tournament_id,user_id"}).select().maybeSingle();
   $("submit").disabled=false;
-  if(error){$("saveMsg").textContent="";return errList("errs",[/row-level security/i.test(error.message)?"Inscription refusée : inscriptions fermées, compte bloqué ou non autorisé à s'inscrire.":"L'enregistrement a échoué : "+error.message]);}
-  S.mine=data;$("saveMsg").innerHTML=`<span class="okmsg">Inscription enregistrée ✓</span>`;renderForm();
+  if(error){$("saveMsg").textContent="";return errList("errs",[/row-level security/i.test(error.message)?"Inscription refusée : inscriptions fermées, compte bloqué ou non autorisé.":error.message]);}
+  S.myEntries.set(t.id,data);$("saveMsg").innerHTML=`<span class="okmsg">Inscription enregistrée ✓</span>`;renderEntry();
 }
-document.querySelector(".decks").addEventListener("click",e=>{const rm=e.target.closest("[data-rm]");if(rm){e.stopPropagation();const[d,n]=rm.dataset.rm.split(":").map(Number);S.decks[d]=S.decks[d].filter(x=>x!==n);S.active=d;renderDecks();return;}
+$("submit").addEventListener("click",submit);
+$("reset").addEventListener("click",()=>{const t=rule();S.decks=S.decks.map(()=>t.required_card?[t.required_card]:[]);S.active=0;errList("errs",[]);renderDecks();});
+$("leave").addEventListener("click",async e=>{const b=e.currentTarget;if(b.dataset.c!=="1"){b.dataset.c="1";b.textContent="Confirmer la désinscription";return;}
+  b.dataset.c="";b.textContent="Me désinscrire";const t=rule();
+  const {error}=await sb.from("entries").delete().eq("tournament_id",t.id).eq("user_id",S.session.user.id);
+  if(error)return errList("errs",[error.message]);S.myEntries.delete(t.id);openEntry(t.id);$("saveMsg").innerHTML=`<span class="okmsg">Désinscription enregistrée</span>`;});
+document.querySelector(".decks").addEventListener("click",e=>{const rm=e.target.closest("[data-rm]");if(rm){e.stopPropagation();const[d,i]=rm.dataset.rm.split(":").map(Number);S.decks[d].splice(i,1);S.active=d;renderDecks();return;}
   const d=e.target.closest(".deck");if(d){S.active=+d.dataset.deck;const card=e.target.closest(".c[data-n]");renderDecks();if(card)openFiche(+card.dataset.n);}});
 document.querySelector(".decks").addEventListener("keydown",e=>{const d=e.target.closest(".deck");if(d&&e.target===d&&(e.key==="Enter"||e.key===" ")){e.preventDefault();S.active=+d.dataset.deck;renderDecks();}});
-$("grid").addEventListener("click",e=>{const i=e.target.closest("[data-info]");if(i)return openFiche(+i.dataset.info);const b=e.target.closest("[data-card]");if(b&&!b.disabled)toggleCard(+b.dataset.card);});
+$("grid").addEventListener("click",e=>{const i=e.target.closest("[data-info]");if(i)return openFiche(+i.dataset.info);const b=e.target.closest("[data-card]");if(b&&!b.disabled)clickCard(+b.dataset.card);});
 $("filters").addEventListener("click",e=>{const b=e.target.closest("[data-el]");if(b){S.el=b.dataset.el;renderGrid();}});
 $("q").addEventListener("input",e=>{S.q=e.target.value;renderGrid();});
-$("submit").addEventListener("click",submit);
-$("reset").addEventListener("click",()=>{S.decks=[[],[]];S.active=0;errList("errs",[]);renderDecks();});
 
-/* ---------- decks inscrits ---------- */
+/* ---------- decks inscrits d'un tournoi ---------- */
 async function loadRegs(){
-  $("regs").innerHTML=`<p class="note">Chargement…</p>`;
-  const [{data:regs,error},{data:profs}]=await Promise.all([sb.from("registrations").select("*"),sb.from("profiles").select("id,pseudo")]);
-  if(error){$("regs").innerHTML=`<p class="note">Impossible de charger les inscriptions.</p>`;return;}
-  const names=new Map((profs||[]).map(p=>[p.id,p.pseudo]));S.regs=(regs||[]).map(r=>({...r,pseudo:names.get(r.user_id)||"?"}));renderRegs();
+  const t=S.cur;if(!t)return;$("decksTitle").textContent="Decks inscrits : "+t.name;$("regs").innerHTML=`<p class="empty">Chargement…</p>`;
+  const {data,error}=await sb.from("entries").select("*").eq("tournament_id",t.id);
+  if(error){$("regs").innerHTML=`<p class="empty">Impossible de charger les inscriptions.</p>`;return;}
+  S.regs=(data||[]).map(r=>({...r,pseudo:S.names.get(r.user_id)||"?",decks:[r.deck1,...(r.deck2?[r.deck2]:[])]}));renderRegs();
 }
 function renderRegs(){
-  if(!S.session)return;
-  const q=S.rq.trim().toLowerCase();
-  const list=S.regs.filter(r=>!q||r.pseudo.toLowerCase().includes(q)||[...r.deck1,...r.deck2].some(n=>(BY.get(n)?.[1]||"").toLowerCase().includes(q))).sort((a,b)=>a.pseudo.localeCompare(b.pseudo,"fr"));
-  $("rcount").textContent=`${S.regs.length} inscrit${S.regs.length>1?"s":""}`;$("copy").classList.toggle("hide",!admin());
+  const t=S.cur,q=S.rq.trim().toLowerCase(),mg=canManage(t);
+  const list=S.regs.filter(r=>!q||r.pseudo.toLowerCase().includes(q)||r.decks.flat().some(n=>cname(n).toLowerCase().includes(q))).sort((a,b)=>a.pseudo.localeCompare(b.pseudo,"fr"));
+  $("rcount").textContent=plural(S.regs.length,"inscrit");$("copy").classList.toggle("hide",!mg);
   const mini=a=>`<div class="mini">${a.map(n=>`<div class="c" data-n="${n}" style="${cardStyle(n)}" title="${esc(cardTitle(n))}">${cardInner(n)}</div>`).join("")}</div>`;
-  $("regs").innerHTML=list.length?list.map(r=>`<article class="reg"><header><h3>${esc(r.pseudo)}${r.user_id===S.session.user.id?" (toi)":""}</h3><time>${esc(fmt(r.updated_at))}</time>${admin()?`<button class="sm danger" data-delreg="${esc(r.user_id)}">Supprimer l'inscription</button>`:""}</header>
-    <div class="rd"><div><span>Deck 1</span>${mini(r.deck1)}</div><div><span>Deck 2</span>${mini(r.deck2)}</div></div></article>`).join(""):`<p class="note">Aucune inscription pour l'instant.</p>`;
+  $("regs").innerHTML=list.length?list.map(r=>`<article class="reg"><header><h3>${esc(r.pseudo)}${r.user_id===S.session.user.id?" (toi)":""}</h3><time>${esc(fmt(r.updated_at))}</time>${mg?`<button class="sm danger" data-delreg="${esc(r.user_id)}">Supprimer l'inscription</button>`:""}</header>
+    <div class="rd"${r.decks.length===1?' style="grid-template-columns:minmax(0,560px)"':""}>${r.decks.map((d,i)=>`<div><span>${r.decks.length>1?"Deck "+(i+1):"Deck"}</span>${mini(d)}</div>`).join("")}</div></article>`).join("")
+    :`<p class="empty">Aucune inscription pour l'instant.</p>`;
 }
-$("regs").addEventListener("click",e=>{const c=e.target.closest(".c[data-n]");if(c)openFiche(+c.dataset.n);});
 $("rq").addEventListener("input",e=>{S.rq=e.target.value;renderRegs();});
 $("reload").addEventListener("click",loadRegs);
-$("copy").addEventListener("click",()=>{const t=S.regs.map(r=>`${r.pseudo} — Deck 1 : ${r.deck1.map(n=>BY.get(n)?.[1]).join(", ")} | Deck 2 : ${r.deck2.map(n=>BY.get(n)?.[1]).join(", ")}`).join("\n");
-  navigator.clipboard?.writeText(t).then(()=>{$("copy").textContent="Copié ✓";setTimeout(()=>$("copy").textContent="Copier la liste",1500);});});
-$("regs").addEventListener("click",async e=>{const b=e.target.closest("[data-delreg]");if(!b)return;
+$("copy").addEventListener("click",()=>{const txt=S.regs.map(r=>`${r.pseudo} : `+r.decks.map((d,i)=>(r.decks.length>1?`Deck ${i+1} : `:"")+d.map(cname).join(", ")).join(" | ")).join("\n");
+  navigator.clipboard?.writeText(txt).then(()=>{$("copy").textContent="Copié ✓";setTimeout(()=>$("copy").textContent="Copier la liste",1500);});});
+$("regs").addEventListener("click",async e=>{
+  const c=e.target.closest(".c[data-n]");if(c)return openFiche(+c.dataset.n);
+  const b=e.target.closest("[data-delreg]");if(!b)return;
   if(b.dataset.c!=="1"){b.dataset.c="1";b.textContent="Confirmer ?";return;}
-  const {error}=await sb.from("registrations").delete().eq("user_id",b.dataset.delreg);if(error)b.textContent="Échec";else loadRegs();});
+  const {error}=await sb.from("entries").delete().eq("tournament_id",S.cur.id).eq("user_id",b.dataset.delreg);if(error)b.textContent="Échec";else loadRegs();});
+
+/* ---------- espace organisateur ---------- */
+const cardOpts=(filterRar,ph)=>`<option value="">${ph}</option>`+BYNAME.filter(c=>!filterRar||c[3]===filterRar).map(c=>`<option value="${c[0]}">${esc(c[1])} (${RAR[c[3]][0]})</option>`).join("");
+$("tRar").innerHTML=Object.entries(RAR).map(([k,v])=>`<option value="${k}">${v[0]}</option>`).join("");
+function syncForm(){const f=S.form;
+  $("tDecks").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.v===f.decks));
+  [["tDup","dup"],["tReqOn","reqOn"],["tRarOn","rarOn"],["tBanOn","banOn"]].forEach(([id,k])=>$(id).setAttribute("aria-checked",!!f[k]));
+  $("tReqBox").classList.toggle("hide",!f.reqOn);$("tRarBox").classList.toggle("hide",!f.rarOn);$("tBanBox").classList.toggle("hide",!f.banOn);
+  const keep=$("tReq").value;$("tReq").innerHTML=cardOpts(f.rarOn?$("tRar").value:"","Choisis la carte imposée");$("tReq").value=keep;
+  $("tBanAdd").innerHTML=cardOpts("","Ajouter une carte à bannir");
+  $("tBanList").innerHTML=f.ban.map(n=>`<button type="button" data-unban="${n}" aria-label="Retirer ${esc(cname(n))} des cartes bannies">${esc(cname(n))}</button>`).join("");
+  $("tSubmit").textContent=S.editId?"Enregistrer les modifications":"Créer le tournoi";$("tFormTitle").textContent=S.editId?"Modifier le tournoi":"Créer un tournoi";
+  $("tCancel").classList.toggle("hide",!S.editId);
+}
+$("tDecks").addEventListener("click",e=>{const b=e.target.closest("[data-v]");if(b){S.form.decks=+b.dataset.v;syncForm();}});
+[["tDup","dup"],["tReqOn","reqOn"],["tRarOn","rarOn"],["tBanOn","banOn"]].forEach(([id,k])=>$(id).addEventListener("click",()=>{S.form[k]=!S.form[k];syncForm();}));
+$("tRar").addEventListener("change",syncForm);
+$("tBanAdd").addEventListener("change",e=>{const n=+e.target.value;if(n&&!S.form.ban.includes(n))S.form.ban.push(n);syncForm();});
+$("tBanList").addEventListener("click",e=>{const b=e.target.closest("[data-unban]");if(b){S.form.ban=S.form.ban.filter(x=>x!==+b.dataset.unban);syncForm();}});
+function resetForm(){S.editId=null;S.form={decks:2,dup:false,reqOn:false,rarOn:false,banOn:false,ban:[]};$("tName").value="";$("tDesc").value="";$("tReq").value="";errList("tErr",[]);syncForm();}
+$("tCancel").addEventListener("click",resetForm);
+function editTour(t){S.editId=t.id;S.form={decks:t.deck_count,dup:t.allow_duplicates,reqOn:!!t.required_card,rarOn:!!t.required_rarity,banOn:!!t.banned_cards?.length,ban:[...(t.banned_cards||[])]};
+  $("tName").value=t.name;$("tDesc").value=t.description||"";if(t.required_rarity)$("tRar").value=t.required_rarity;syncForm();$("tReq").value=t.required_card||"";
+  errList("tErr",[]);$("tForm").scrollIntoView({behavior:"smooth"});}
+$("tForm").addEventListener("submit",async e=>{
+  e.preventDefault();const f=S.form,er=[];const name=$("tName").value.trim();
+  const req=f.reqOn?+$("tReq").value||null:null,rar=f.rarOn?$("tRar").value:null,ban=f.banOn?f.ban:[];
+  if(name.length<3)er.push("Le nom doit faire au moins 3 caractères.");
+  if(f.reqOn&&!req)er.push("Choisis la carte imposée.");
+  if(req&&ban.includes(req))er.push("La carte imposée ne peut pas être bannie.");
+  if(req&&rar&&BY.get(req)[3]!==rar)er.push("La carte imposée doit être de la rareté imposée.");
+  if(rar){const pool=CARDS.filter(c=>c[3]===rar&&!ban.includes(c[0])).length;const need=f.dup?1:DECK_SIZE*f.decks-(req&&f.decks===2?1:0);if(pool<need)er.push(`Pas assez de cartes disponibles avec ces règles (${pool} pour ${need} nécessaires).`);}
+  if(er.length)return errList("tErr",er);
+  const row={name,description:$("tDesc").value.trim(),deck_count:f.decks,allow_duplicates:f.dup,required_card:req,required_rarity:rar,banned_cards:ban};
+  const q=S.editId?sb.from("tournaments").update(row).eq("id",S.editId):sb.from("tournaments").insert({...row,organizer_id:S.session.user.id,open:true,visible:false});
+  const {error}=await q;if(error)return errList("tErr",[error.message]);
+  $("tMsg").innerHTML=`<span class="okmsg">${S.editId?"Tournoi modifié ✓":"Tournoi créé ✓"}</span>`;setTimeout(()=>$("tMsg").textContent="",2500);resetForm();loadTours();
+});
+async function renderOrga(){
+  syncForm();
+  const list=S.tours.filter(t=>admin()||t.organizer_id===S.session.user.id);
+  $("myToursTitle").textContent=admin()?"Tous les tournois":"Mes tournois";
+  let counts=new Map();
+  if(list.length){const {data}=await sb.from("entries").select("tournament_id").in("tournament_id",list.map(t=>t.id));(data||[]).forEach(r=>counts.set(r.tournament_id,(counts.get(r.tournament_id)||0)+1));}
+  $("myTours").innerHTML=list.length?list.map(t=>`<tr><td><b>${esc(t.name)}</b>${admin()&&t.organizer_id!==S.session.user.id?`<br><small style="color:var(--mut)">par ${esc(S.names.get(t.organizer_id)||"?")}</small>`:""}</td>
+    <td><button class="sw" role="switch" data-tog="open" data-id="${t.id}" aria-checked="${t.open}" aria-label="Inscriptions ouvertes pour ${esc(t.name)}"></button></td>
+    <td><button class="sw" role="switch" data-tog="visible" data-id="${t.id}" aria-checked="${t.visible}" aria-label="Decks visibles pour ${esc(t.name)}"></button></td>
+    <td>${counts.get(t.id)||0}</td>
+    <td><div class="rowbtns"><button class="sm" data-tact="see" data-id="${t.id}">Voir les inscrits</button><button class="sm" data-tact="edit" data-id="${t.id}">Modifier</button><button class="sm danger" data-tact="del" data-id="${t.id}">Supprimer</button></div></td></tr>`).join("")
+    :`<tr><td colspan="5" class="empty">Tu n'as pas encore créé de tournoi.</td></tr>`;
+}
+$("myTours").addEventListener("click",async e=>{
+  const b=e.target.closest("[data-tog],[data-tact]");if(!b)return;const t=S.tours.find(x=>x.id===b.dataset.id);if(!t)return;errList("orgaErr",[]);let error;
+  if(b.dataset.tog)({error}=await sb.from("tournaments").update({[b.dataset.tog]:!t[b.dataset.tog]}).eq("id",t.id));
+  else if(b.dataset.tact==="see"){S.cur=t;S.back="orga";return go("decks","orga");}
+  else if(b.dataset.tact==="edit")return editTour(t);
+  else if(b.dataset.tact==="del"){if(b.dataset.c!=="1"){b.dataset.c="1";b.textContent="Confirmer la suppression";return;}({error}=await sb.from("tournaments").delete().eq("id",t.id));}
+  if(error)$("orgaErr").textContent="Action refusée : "+error.message;else loadTours();
+});
 
 /* ---------- administration ---------- */
 async function loadAdmin(){
-  await loadSettings();$("swOpen").setAttribute("aria-checked",S.settings.open);$("swVis").setAttribute("aria-checked",S.settings.visible);
-  const [{data:profs},{data:regs}]=await Promise.all([sb.from("profiles").select("*").order("created_at"),sb.from("registrations").select("user_id")]);
-  const ins=new Set((regs||[]).map(r=>r.user_id));S.profiles=(profs||[]).map(p=>({...p,inscrit:ins.has(p.id)}));renderAccounts();
+  const [{data:profs},{data:ent}]=await Promise.all([sb.from("profiles").select("*").order("created_at"),sb.from("entries").select("user_id")]);
+  const cnt=new Map();(ent||[]).forEach(r=>cnt.set(r.user_id,(cnt.get(r.user_id)||0)+1));
+  S.profiles=(profs||[]).map(p=>({...p,nb:cnt.get(p.id)||0}));renderAccounts();
 }
 function renderAccounts(){
   const q=S.aq.trim().toLowerCase(),me=S.session.user.id;const list=S.profiles.filter(p=>!q||p.pseudo.toLowerCase().includes(q));
-  $("acount").textContent=`${S.profiles.length} compte${S.profiles.length>1?"s":""}, ${S.profiles.filter(p=>p.inscrit).length} inscrit(s), ${S.profiles.filter(p=>p.can_register===false).length} non autorisé(s)`;
+  $("acount").textContent=`${plural(S.profiles.length,"compte")}, ${plural(S.profiles.filter(p=>p.is_organizer).length,"organisateur")}, ${S.profiles.filter(p=>p.can_register===false).length} non autorisé(s)`;
   $("accounts").innerHTML=list.map(p=>{const self=p.id===me;
-    const st=(p.is_admin?`<span class="badge ad">Admin</span> `:"")+(p.blocked?`<span class="badge bl">Bloqué</span>`:(!p.is_admin?`<span class="badge">Joueur</span>`:""));
-    return `<tr><td><b>${esc(p.pseudo)}</b>${self?" (toi)":""}</td><td>${st}</td><td><button class="sw" role="switch" data-act="reg" data-id="${p.id}" aria-checked="${p.can_register!==false}" aria-label="Autoriser ${esc(p.pseudo)} à s'inscrire"></button></td><td>${p.inscrit?'<span class="badge ok">Oui</span>':"Non"}</td><td>${esc(fmt(p.created_at))}</td>
+    const st=p.blocked?`<span class="badge bl">Bloqué</span>`:p.is_admin?`<span class="badge ad">Admin</span>`:`<span class="badge">Joueur</span>`;
+    return `<tr><td><b>${esc(p.pseudo)}</b>${self?" (toi)":""}</td><td>${st}</td>
+    <td><button class="sw" role="switch" data-act="orga" data-id="${p.id}" aria-checked="${!!p.is_organizer||p.is_admin}" ${p.is_admin?"disabled":""} aria-label="${esc(p.pseudo)} organisateur"></button></td>
+    <td><button class="sw" role="switch" data-act="reg" data-id="${p.id}" aria-checked="${p.can_register!==false}" aria-label="Autoriser ${esc(p.pseudo)} à s'inscrire"></button></td>
+    <td>${p.nb}</td><td>${esc(fmt(p.created_at))}</td>
     <td><div class="rowbtns">${self?"":`<button class="sm" data-act="admin" data-id="${p.id}">${p.is_admin?"Retirer admin":"Rendre admin"}</button>
       <button class="sm" data-act="block" data-id="${p.id}">${p.blocked?"Débloquer":"Bloquer"}</button>
       <button class="sm" data-act="pw" data-id="${p.id}">Mot de passe</button>
@@ -467,31 +682,29 @@ function renderAccounts(){
 }
 $("aq").addEventListener("input",e=>{S.aq=e.target.value;renderAccounts();});
 $("accounts").addEventListener("click",async e=>{
-  const b=e.target.closest("[data-act]");if(!b)return;const id=b.dataset.id,p=S.profiles.find(x=>x.id===id);$("adminErr").textContent="";let error;
+  const b=e.target.closest("[data-act]");if(!b||b.disabled)return;const id=b.dataset.id,p=S.profiles.find(x=>x.id===id);$("adminErr").textContent="";let error;
   if(b.dataset.act==="admin")({error}=await sb.from("profiles").update({is_admin:!p.is_admin}).eq("id",id));
+  else if(b.dataset.act==="orga")({error}=await sb.from("profiles").update({is_organizer:!p.is_organizer}).eq("id",id));
   else if(b.dataset.act==="reg")({error}=await sb.from("profiles").update({can_register:p.can_register===false}).eq("id",id));
   else if(b.dataset.act==="block")({error}=await sb.from("profiles").update({blocked:!p.blocked}).eq("id",id));
   else if(b.dataset.act==="pw"){$("pw-"+id).classList.toggle("hide");$("pw-"+id).querySelector("input").focus();return;}
   else if(b.dataset.act==="pwgo"){const v=$("pw-"+id).querySelector("input").value;if(v.length<6){$("adminErr").textContent="Mot de passe trop court (6 caractères minimum).";return;}
     ({error}=await sb.rpc("admin_reset_password",{target:id,new_password:v}));if(!error){$("adminErr").innerHTML=`<span class="okmsg">Mot de passe de ${esc(p.pseudo)} réinitialisé. Transmets-le-lui.</span>`;$("pw-"+id).classList.add("hide");return;}}
-  else if(b.dataset.act==="del"){if(b.dataset.c!=="1"){b.dataset.c="1";b.textContent="Confirmer la suppression";return;}
-    ({error}=await sb.rpc("admin_delete_user",{target:id}));}
+  else if(b.dataset.act==="del"){if(b.dataset.c!=="1"){b.dataset.c="1";b.textContent="Confirmer la suppression";return;}({error}=await sb.rpc("admin_delete_user",{target:id}));}
   if(error)$("adminErr").textContent="Action refusée : "+error.message;else loadAdmin();
 });
-async function setSetting(k){const next={[k]:!S.settings[k]};const {error}=await sb.from("settings").update(next).eq("id",1);
-  if(error){$("adminErr").textContent="Réglage non enregistré : "+error.message;return;}S.settings={...S.settings,...next};loadAdmin();renderTabs();}
-$("swOpen").addEventListener("click",()=>setSetting("open"));
-$("swVis").addEventListener("click",()=>setSetting("visible"));
 
 /* ---------- fiche d'une carte ---------- */
 function openFiche(n){if(!BY.has(n))return;S.fiche=n;renderFiche();const dl=$("fiche");if(!dl.open)dl.showModal();}
 function renderFiche(){
-  const n=S.fiche,c=BY.get(n),d=DATA.get(n),el=EL[c[2]];
-  const inD=S.decks.findIndex(x=>x.includes(n));
+  const n=S.fiche,c=BY.get(n),d=DATA.get(n),el=EL[c[2]],t=rule();
   let acts="";
-  if(S.tab==="form"&&S.session){
-    if(inD>=0)acts=`<button class="btn ghost" data-fa="rm" data-d="${inD}">Retirer du deck ${inD+1}</button>`;
-    else acts=[0,1].filter(i=>S.decks[i].length<DECK_SIZE).map(i=>`<button class="btn" data-fa="add" data-d="${i}">Ajouter au deck ${i+1}</button>`).join("")||`<span class="note" style="margin:0">Tes deux decks sont complets.</span>`;
+  if(S.view==="entry"&&t.open&&!S.profile?.blocked&&S.profile?.can_register!==false){
+    const lbl=i=>S.decks.length>1?` au deck ${i+1}`:"";
+    if(t.banned_cards?.includes(n))acts=`<span class="state off">Carte bannie dans ce tournoi.</span>`;
+    else if(t.required_rarity&&c[3]!==t.required_rarity)acts=`<span class="state off">Rareté non autorisée dans ce tournoi.</span>`;
+    else{acts=S.decks.map((_,i)=>canAdd(n,i)?`<button class="btn" data-fa="add" data-d="${i}">Ajouter${lbl(i)}</button>`:"").join("");
+      S.decks.forEach((dk,i)=>{const k=dk.lastIndexOf(n);if(k>=0&&!locked(i,k))acts+=`<button class="btn ghost" data-fa="rm" data-d="${i}">Retirer${S.decks.length>1?` du deck ${i+1}`:""}</button>`;});}
   }
   const extra=a=>[a.pr<100?`précision ${a.pr} %`:"",a.us?`usage limité ${a.us}`:"",a.cd?`recharge ${a.cd}`:""].filter(Boolean).join(", ");
   const list=(arr,mk)=>arr.length?`<ul>${arr.map(mk).join("")}</ul>`:`<p class="note" style="margin:0">Aucun.</p>`;
@@ -499,20 +712,20 @@ function renderFiche(){
   <div style="--el:${el[1]}"><button class="sm close" data-fa="close">Fermer</button>
     <h2 id="ficheTitle">${esc(c[1])}</h2>
     <div class="meta"><span><img src="${elIcon(c[2])}" alt="">${el[0]}</span><span style="color:${RAR[c[3]][1]}">${RAR[c[3]][0]}</span><span>N° ${n}</span></div>
-    ${d?`<div class="stats"><div><b>${d.hp}</b>PV</div><div><b>${d.sp}</b>Spamton par tour</div></div><div class="acts">${acts}</div>
-    <h3>Capacités</h3>${list(d.ab,a=>`<li><h4>${a.el.map(e=>`<img src="${elIcon(e)}" alt="">`).join("")}${esc(a.n)} <small>${esc(extra(a))}</small></h4><p>${esc(a.e)}</p></li>`)}
+    ${d?`<div class="stats"><div><b>${d.hp}</b>PV</div><div><b>${d.sp}</b>Spamton par tour</div></div>`:""}
+    <div class="acts">${acts}</div>
+    ${d?`<h3>Capacités</h3>${list(d.ab,a=>`<li><h4>${a.el.map(e=>`<img src="${elIcon(e)}" alt="">`).join("")}${esc(a.n)} <small>${esc(extra(a))}</small></h4><p>${esc(a.e)}</p></li>`)}
     <h3>Passifs</h3>${list(d.sk,k=>`<li><h4>${esc(k.n)}</h4><p>${esc(k.e)}</p></li>`)}
-    <h3>Talents au choix</h3>${list(d.ta,t=>`<li><h4>${esc(t.n)}</h4><p>${esc(t.e)}</p></li>`)}`
-    :`<p class="note">Détails indisponibles : les données de spamgame.com ne sont pas chargées.</p>`}
-    ${d?"":`<div class="acts">${acts}</div>`}</div>`;
+    <h3>Talents au choix</h3>${list(d.ta,x=>`<li><h4>${esc(x.n)}</h4><p>${esc(x.e)}</p></li>`)}`
+    :`<p class="note">Détails indisponibles : les données de spamgame.com ne sont pas chargées.</p>`}</div>`;
 }
 $("fiche").addEventListener("click",e=>{
   if(e.target===$("fiche"))return $("fiche").close();
   const b=e.target.closest("[data-fa]");if(!b)return;
   if(b.dataset.fa==="close")return $("fiche").close();
   const d=+b.dataset.d,n=S.fiche;
-  if(b.dataset.fa==="rm")S.decks[d]=S.decks[d].filter(x=>x!==n);
-  if(b.dataset.fa==="add"&&!S.decks[1-d].includes(n)&&S.decks[d].length<DECK_SIZE)S.decks[d].push(n);
+  if(b.dataset.fa==="rm"){const k=S.decks[d].lastIndexOf(n);if(k>=0)S.decks[d].splice(k,1);}
+  if(b.dataset.fa==="add"&&canAdd(n,d))S.decks[d].push(n);
   S.active=d;$("saveMsg").textContent="";renderDecks();$("fiche").close();
 });
 
@@ -524,7 +737,7 @@ fetch(CARDS_JSON).then(r=>r.ok?r.json():null).then(j=>{
     const sk=(x.skills||[]).map(k=>({n:k.name,e:k.effect||""})),ta=(x.talents||[]).map(t=>({n:t.name,e:t.effect||""}));
     DATA.set(x.number,{t:SPAM+(a.tiny||a.small||""),s:SPAM+(a.small||a.tiny||""),hp:x.hp,sp:x.spamton,ab,sk,ta,
       search:[...ab.map(y=>y.n+" "+y.e),...sk.map(k=>k.n+" "+k.e)].join(" ").toLowerCase()});}
-  if(S.tab==="form")renderDecks();if(S.tab==="decks")renderRegs();if($("fiche").open)renderFiche();
+  if(S.view==="entry")renderDecks();if(S.view==="decks")renderRegs();if($("fiche").open)renderFiche();
 }).catch(()=>{});
 
 /* ---------- démarrage ---------- */
@@ -533,6 +746,7 @@ sb.auth.onAuthStateChange((ev,session)=>{
   if(ev==="SIGNED_IN"&&S.session&&session&&S.session.user.id===session.user.id){S.session=session;return;}
   setTimeout(()=>onSession(session),0);
 });
+renderChrome();
 }
 </script>
 </body>

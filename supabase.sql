@@ -170,3 +170,318 @@ create policy "inscriptions creation" on public.registrations for insert to auth
 create policy "inscriptions modif" on public.registrations for update to authenticated
   using (user_id = auth.uid())
   with check (user_id = auth.uid() and public.can_register() and (select open from public.settings where id = 1));
+
+
+-- =====================================================================
+-- V2 : plusieurs tournois, rôle organisateur, règles par tournoi.
+-- À coller UNE fois dans Supabase > SQL Editor > New query > Run.
+-- Peut être relancé sans danger.
+-- =====================================================================
+
+-- ---------- Rôle organisateur ----------
+alter table public.profiles add column if not exists is_organizer boolean not null default false;
+
+create or replace function public.is_organizer()
+returns boolean language sql stable security definer set search_path = public as $$
+  select coalesce((select (is_organizer or is_admin) and not blocked from public.profiles where id = auth.uid()), false)
+$$;
+grant execute on function public.is_organizer() to authenticated;
+
+-- ---------- Catalogue des cartes (pour que la base vérifie raretés et bans) ----------
+create table if not exists public.cards (
+  number  int primary key,
+  name    text not null,
+  element text not null,
+  rarity  text not null
+);
+insert into public.cards (number, name, element, rarity) values
+  (1,'Esprit Feu','fire','common'),
+  (2,'Esprit Eau','water','common'),
+  (3,'Esprit Nature','nature','common'),
+  (4,'Esprit Terre','earth','common'),
+  (5,'Esprit Ombre','shadow','common'),
+  (6,'Esprit Lumière','light','common'),
+  (7,'Hibernatus','water','common'),
+  (8,'Croqueur de Fruits Verdoyant','earth','common'),
+  (9,'Félin Errant','shadow','common'),
+  (10,'Lueur d''Espoir','light','common'),
+  (11,'Artisan des Heures','light','common'),
+  (12,'Amber','fire','rare'),
+  (13,'Blaze','fire','rare'),
+  (14,'Hippocampe Nimbé','water','rare'),
+  (15,'Princesse Meridia','nature','rare'),
+  (16,'Naissance d''Aldrin','nature','rare'),
+  (17,'Raffteru','earth','rare'),
+  (18,'Maîtresse des Teintes','earth','rare'),
+  (19,'Nakyel','shadow','rare'),
+  (20,'Éclat du Renard Blanc','shadow','rare'),
+  (21,'Léo','light','rare'),
+  (22,'Astry','light','rare'),
+  (23,'Roi des Flammes Ardentes','fire','epic'),
+  (24,'Sylvan, Protecteur de la Verdure','nature','common'),
+  (25,'Dragonnet des Lumières','light','epic'),
+  (26,'Souverain des Flammes','fire','legendary'),
+  (27,'Léviathan des Cieux','water','legendary'),
+  (28,'Aldrin & Gorakar','nature','legendary'),
+  (29,'Veilleur Nocturne','shadow','legendary'),
+  (30,'Sorcière Pyrokinétique','fire','common'),
+  (31,'Loutre Intrépide','water','common'),
+  (32,'Lisa, la Dragonnière','nature','common'),
+  (33,'Le Transporteur Sauvage','earth','common'),
+  (34,'Guerrier des Neiges','earth','common'),
+  (35,'Protecteur des ruines','earth','common'),
+  (36,'Shado, Fléau abyssal','shadow','common'),
+  (37,'Maître Thronebéur','light','common'),
+  (38,'Logidrake, l''Ignatius','fire','rare'),
+  (39,'Scorch, les Lézards Ignés','water','rare'),
+  (40,'Soigneuse Astrale des Bois','nature','rare'),
+  (41,'Girafe Florale','nature','rare'),
+  (42,'Gardien Vert','light','rare'),
+  (43,'Luminaire Abyssal','water','epic'),
+  (44,'Baleine Farceuse','water','common'),
+  (45,'Panthère imaginaire','nature','epic'),
+  (46,'Bleu-mange-cailloux','earth','epic'),
+  (47,'Régent des Abysses','earth','epic'),
+  (48,'Faerylia','shadow','epic'),
+  (49,'Ignea','fire','legendary'),
+  (50,'Frost & Glacier','water','legendary'),
+  (51,'Zayd','earth','legendary'),
+  (52,'Mélodie des Divinités','light','legendary'),
+  (53,'Pyro','fire','common'),
+  (54,'Blancheur Aquatique','water','common'),
+  (55,'Neilla','water','common'),
+  (56,'Murmures du Corail Noir','water','common'),
+  (57,'Lame de la forêt','nature','common'),
+  (58,'L''Épine d''Amour','earth','common'),
+  (59,'Lums','light','common'),
+  (60,'Aidan','fire','common'),
+  (61,'Prisonnière de la Machine','fire','common'),
+  (62,'Keria','fire','rare'),
+  (63,'Fleurmarine','water','common'),
+  (64,'Esprit de la Faune','nature','common'),
+  (65,'Tisseuse de Mots','nature','common'),
+  (66,'Wyrm des Dunes Cornu','earth','common'),
+  (67,'Spectre Canin','shadow','common'),
+  (68,'Dévoreur de faune','shadow','common'),
+  (69,'Wibs l''Enflammé','fire','common'),
+  (70,'Souverain des Chutes d''Éther','water','rare'),
+  (71,'Cerf des Couleurs Funèbres','nature','rare'),
+  (72,'Cornu mythologique','earth','rare'),
+  (73,'Souris des blés','earth','rare'),
+  (74,'Squall, Émissaire des cauchemars','shadow','rare'),
+  (75,'Poulpe Parleur','water','epic'),
+  (76,'Sbire des Flammes','fire','common'),
+  (77,'Le Héraut des Cendres','fire','common'),
+  (78,'L''Inventeur','fire','common'),
+  (79,'L''Œil des montagnes','water','common'),
+  (80,'Lapin-Plume','nature','common'),
+  (81,'Sanglier Doré','earth','common'),
+  (82,'Zombie Floral','nature','common'),
+  (83,'Rob l''Aventurier','earth','common'),
+  (84,'Moxilys, la Fredonneuse','shadow','common'),
+  (85,'Épine Médusine','shadow','common'),
+  (86,'Dragon Ciel','light','common'),
+  (87,'Commando Gerz','earth','rare'),
+  (88,'Lames en peine','shadow','rare'),
+  (89,'Ameru','light','rare'),
+  (90,'Vladislaus','fire','epic'),
+  (91,'Gabriel','nature','epic'),
+  (92,'Codex des Maux Ancestraux','shadow','epic'),
+  (93,'Codex des Sorts Lumineux','light','epic'),
+  (94,'Ashtarae Lycaria','shadow','legendary'),
+  (95,'Ephial','light','legendary'),
+  (96,'Catimimi','fire','common'),
+  (97,'Dragosaure Céleste','nature','common'),
+  (98,'Catixy','shadow','common'),
+  (99,'Crapaud des Étoiles','light','common'),
+  (100,'Fleur de Vie','light','common'),
+  (101,'Apprenti Évocateur','water','common'),
+  (102,'Chouette Polychrome','nature','common'),
+  (103,'Maître Amphibian','earth','common'),
+  (104,'Aleera Mange-Cauchemars','shadow','common'),
+  (105,'Oisillons de Midas','light','common'),
+  (106,'Rongeur Nuageux','light','common'),
+  (107,'Apprentie de la Mort','fire','rare'),
+  (108,'Voyageur des Crêtes','water','rare'),
+  (109,'Chimère Brasse-chair','water','rare'),
+  (110,'Vivy','shadow','common'),
+  (111,'Gazpoison Flottant','shadow','rare'),
+  (112,'Shinobi Éclairant','light','rare'),
+  (113,'Roi Feu','fire','epic'),
+  (114,'Roi Eau','water','epic'),
+  (115,'Roi Nature','nature','epic'),
+  (116,'Roi Terre','earth','epic'),
+  (117,'Roi Ombre','shadow','epic'),
+  (118,'Roi Lumière','light','epic'),
+  (119,'Verdelune','nature','legendary'),
+  (120,'Héraldesse Serpentine','earth','legendary'),
+  (121,'Dragon de la Cité Infernale','fire','common'),
+  (122,'Le compagnon des esprits','water','common'),
+  (123,'Godlur','earth','common'),
+  (124,'Yotaru Gardefeuille','nature','common'),
+  (125,'Paguroniyx','shadow','common'),
+  (126,'Aristocrate Nébulaire','light','common'),
+  (127,'Manchot des Laves','fire','common'),
+  (128,'Haut-bois des Glaces','water','common'),
+  (129,'Koala Fleuri','nature','common'),
+  (130,'Sage de la Pierre Sacrée','earth','common'),
+  (131,'Bernard, Le Fluide Visqueux','shadow','common'),
+  (132,'Glouton des Lueurs','light','common'),
+  (133,'Pyropoule','fire','common'),
+  (134,'Fleur de Givre','water','common'),
+  (135,'Maîtresse de la Girafe Pourpre','nature','common'),
+  (136,'Crabe Joyau-Monde','earth','common'),
+  (137,'Misty','shadow','common'),
+  (138,'Coursier de l''Aube','light','common'),
+  (139,'Pyrocoq','fire','rare'),
+  (140,'Sarah, Mélodie Marine','water','rare'),
+  (141,'Arbre des Mystères','nature','rare'),
+  (142,'Guerrier Tatou','earth','rare'),
+  (143,'Chef Croac-Croac','shadow','rare'),
+  (144,'Zafren','light','rare'),
+  (145,'Keria l''ensorcelée','fire','epic'),
+  (146,'Serpent de Cristal Arctique','water','epic'),
+  (147,'Fanure','nature','epic'),
+  (148,'Trésorière','earth','epic'),
+  (149,'Kagura','shadow','epic'),
+  (150,'Chenille Mielleuse','light','epic'),
+  (265,'Aeltheria, Mère Primordiale','divine','divine')
+on conflict (number) do update set name = excluded.name, element = excluded.element, rarity = excluded.rarity;
+
+-- ---------- Tournois ----------
+create table if not exists public.tournaments (
+  id               uuid primary key default gen_random_uuid(),
+  name             text not null check (char_length(name) between 3 and 60),
+  description      text not null default '' check (char_length(description) <= 500),
+  organizer_id     uuid not null references public.profiles(id) on delete cascade,
+  deck_count       int  not null default 2 check (deck_count in (1, 2)),
+  allow_duplicates boolean not null default false,
+  required_card    int  references public.cards(number),
+  required_rarity  text check (required_rarity in ('common','rare','epic','legendary','divine')),
+  banned_cards     int[] not null default '{}',
+  open             boolean not null default true,
+  visible          boolean not null default false,
+  created_at       timestamptz not null default now()
+);
+
+create or replace function public.check_tournament()
+returns trigger language plpgsql security definer set search_path = public as $$
+declare r text;
+begin
+  new.banned_cards := coalesce(new.banned_cards, '{}');
+  if exists (select 1 from unnest(new.banned_cards) x where x not in (select number from public.cards)) then
+    raise exception 'Carte bannie inconnue';
+  end if;
+  if new.required_card is not null then
+    if new.required_card = any(new.banned_cards) then
+      raise exception 'La carte imposée ne peut pas être bannie';
+    end if;
+    if new.required_rarity is not null then
+      select rarity into r from public.cards where number = new.required_card;
+      if r is distinct from new.required_rarity then
+        raise exception 'La carte imposée doit être de la rareté imposée';
+      end if;
+    end if;
+  end if;
+  return new;
+end $$;
+drop trigger if exists tournaments_check on public.tournaments;
+create trigger tournaments_check before insert or update on public.tournaments
+  for each row execute function public.check_tournament();
+
+-- ---------- Inscriptions aux tournois ----------
+create table if not exists public.entries (
+  tournament_id uuid not null references public.tournaments(id) on delete cascade,
+  user_id       uuid not null references public.profiles(id) on delete cascade,
+  deck1         int[] not null,
+  deck2         int[],
+  created_at    timestamptz not null default now(),
+  updated_at    timestamptz not null default now(),
+  primary key (tournament_id, user_id)
+);
+
+-- Vérifie chaque inscription selon les règles de son tournoi.
+create or replace function public.check_entry()
+returns trigger language plpgsql security definer set search_path = public as $$
+declare t public.tournaments; d int[];
+begin
+  select * into t from public.tournaments where id = new.tournament_id;
+  if not found then raise exception 'Tournoi introuvable'; end if;
+  if t.deck_count = 1 then new.deck2 := null;
+  elsif new.deck2 is null then raise exception 'Ce tournoi demande deux decks'; end if;
+  for i in 1 .. t.deck_count loop
+    d := case i when 1 then new.deck1 else new.deck2 end;
+    if cardinality(d) <> 4 then raise exception 'Chaque deck doit contenir 4 cartes'; end if;
+    if exists (select 1 from unnest(d) x where x not in (select number from public.cards)) then
+      raise exception 'Un deck contient une carte inconnue';
+    end if;
+    if d && t.banned_cards then raise exception 'Un deck contient une carte bannie'; end if;
+    if t.required_rarity is not null and exists (
+      select 1 from unnest(d) x join public.cards c on c.number = x where c.rarity <> t.required_rarity) then
+      raise exception 'Toutes les cartes doivent être de la rareté imposée';
+    end if;
+    if t.required_card is not null and not (t.required_card = any(d)) then
+      raise exception 'La carte imposée doit être dans chaque deck';
+    end if;
+    if not t.allow_duplicates and public.distinct_len(d) <> 4 then
+      raise exception 'Une même carte ne peut pas apparaître deux fois dans un deck';
+    end if;
+  end loop;
+  if t.deck_count = 2 and not t.allow_duplicates and exists (
+    select 1 from unnest(new.deck1) x where x = any(new.deck2) and x is distinct from t.required_card) then
+    raise exception 'Une carte ne peut pas être dans les deux decks';
+  end if;
+  new.updated_at := now();
+  return new;
+end $$;
+drop trigger if exists entries_check on public.entries;
+create trigger entries_check before insert or update on public.entries
+  for each row execute function public.check_entry();
+
+-- ---------- Règles d'accès ----------
+alter table public.cards       enable row level security;
+alter table public.tournaments enable row level security;
+alter table public.entries     enable row level security;
+
+drop policy if exists "cartes lecture" on public.cards;
+create policy "cartes lecture" on public.cards for select to anon, authenticated using (true);
+
+drop policy if exists "tournois lecture"     on public.tournaments;
+drop policy if exists "tournois creation"    on public.tournaments;
+drop policy if exists "tournois modif"       on public.tournaments;
+drop policy if exists "tournois suppression" on public.tournaments;
+create policy "tournois lecture" on public.tournaments for select to anon, authenticated using (true);
+create policy "tournois creation" on public.tournaments for insert to authenticated
+  with check (organizer_id = auth.uid() and public.is_organizer());
+create policy "tournois modif" on public.tournaments for update to authenticated
+  using ((organizer_id = auth.uid() and public.is_organizer()) or public.is_admin())
+  with check ((organizer_id = auth.uid() and public.is_organizer()) or public.is_admin());
+create policy "tournois suppression" on public.tournaments for delete to authenticated
+  using ((organizer_id = auth.uid() and public.is_organizer()) or public.is_admin());
+
+drop policy if exists "entrees lecture"     on public.entries;
+drop policy if exists "entrees creation"    on public.entries;
+drop policy if exists "entrees modif"       on public.entries;
+drop policy if exists "entrees suppression" on public.entries;
+create policy "entrees lecture" on public.entries for select to authenticated
+  using (user_id = auth.uid() or public.is_admin() or exists (
+    select 1 from public.tournaments t where t.id = tournament_id and (t.visible or t.organizer_id = auth.uid())));
+create policy "entrees creation" on public.entries for insert to authenticated
+  with check (user_id = auth.uid() and public.can_register() and exists (
+    select 1 from public.tournaments t where t.id = tournament_id and t.open));
+create policy "entrees modif" on public.entries for update to authenticated
+  using (user_id = auth.uid())
+  with check (user_id = auth.uid() and public.can_register() and exists (
+    select 1 from public.tournaments t where t.id = tournament_id and t.open));
+create policy "entrees suppression" on public.entries for delete to authenticated
+  using (user_id = auth.uid() or public.is_admin() or exists (
+    select 1 from public.tournaments t where t.id = tournament_id and t.organizer_id = auth.uid()));
+
+grant select on public.cards to anon, authenticated;
+grant select on public.tournaments to anon, authenticated;
+grant insert, update, delete on public.tournaments to authenticated;
+grant select, insert, update, delete on public.entries to authenticated;
+
+-- Les anciennes tables « registrations » et « settings » (tournoi unique) ne sont plus utilisées.
+-- Une fois la V2 vérifiée, tu peux les supprimer :
+--   drop table if exists public.registrations; drop table if exists public.settings;
