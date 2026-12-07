@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tournoi SPAM — Inscription</title>
+<meta name="description" content="Inscription au tournoi SPAM : crée ton compte, compose deux decks de 4 cartes sans carte commune.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f6f4,#0e1413);--card:light-dark(#fff,#18201e);--ink:light-dark(#14201d,#e8efec);--mut:light-dark(#5d6b67,#9aaba6);--line:light-dark(#dde3e0,#2a3532);--felt:#0e3b36;--felt2:#145049;--acc:#ff5a3c;--ok:#1f9d55;--bad:#d83a2b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.1;text-wrap:balance;margin:0}
+button,input{font:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+.hide{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.top{background:var(--felt);color:#fff;background-image:radial-gradient(circle at 80% -20%,var(--felt2),transparent 60%)}
+.top .wrap{padding-top:28px}
+.topline{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.top h1{font-size:clamp(28px,4.5vw,44px);font-weight:800}
+.me{display:flex;align-items:center;gap:10px;font-size:15px}
+.me button{min-height:36px;border:1px solid #ffffff55;background:transparent;color:#fff;border-radius:8px;padding:4px 12px}
+.status{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 20px}
+.pill{font-size:13px;padding:4px 10px;border-radius:99px;background:#ffffff1f;color:#fff}
+.pill.on{background:#1f9d55}.pill.off{background:#d83a2b}
+.tabs{display:flex;gap:4px;flex-wrap:wrap}
+.tabs button{border:0;background:transparent;color:#ffffffc0;padding:12px 18px;border-radius:12px 12px 0 0;font-weight:500;min-height:44px}
+.tabs button[aria-selected=true]{background:var(--bg);color:var(--ink)}
+main{padding:24px 0 64px}
+.note{margin:16px 0;padding:12px 14px;border-radius:10px;background:var(--card);border:1px solid var(--line);color:var(--mut);font-size:15px}
+.note.warn{border-color:var(--acc);color:var(--ink)}
+.field{display:grid;gap:6px;max-width:420px;margin-bottom:18px}
+.field label{font-weight:500}.field small{color:var(--mut);font-size:14px}
+input[type=text],input[type=search],input[type=password]{min-height:44px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:16px;width:100%}
+.btn{min-height:44px;padding:10px 20px;border-radius:10px;border:0;background:var(--acc);color:#fff;font-weight:700}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.errs{color:var(--bad);font-size:15px;margin:0;padding-left:18px}
+.okmsg{color:var(--ok);font-weight:500}
+.auth{max-width:460px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+.auth h2{font-size:24px;margin-bottom:16px}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="topline">
+      <h1>Tournoi SPAM</h1>
+      <div class="me hide" id="me"><span id="meName"></span><button id="logout">Déconnexion</button></div>
+    </div>
+    <div class="status" id="status"><span class="pill">Chargement…</span></div>
+    <nav class="tabs" role="tablist" id="tabs"></nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section id="v-login" class="hide">
+  <form class="auth" id="loginForm">
+    <h2>Connexion</h2>
+    <div class="field"><label for="lp">Pseudo</label><input id="lp" type="text" autocomplete="username" required></div>
+    <div class="field"><label for="lw">Mot de passe</label><input id="lw" type="password" autocomplete="current-password" required></div>
+    <button class="btn" type="submit">Se connecter</button>
+    <ul class="errs" id="loginErr"></ul>
+    <p class="note">Pas encore de compte ? Va dans l'onglet « Créer un compte ».</p>
+  </form>
+</section>
+
+<section id="v-signup" class="hide">
+  <form class="auth" id="signupForm">
+    <h2>Créer un compte</h2>
+    <div class="field"><label for="sp">Pseudo</label><input id="sp" type="text" autocomplete="username" maxlength="20" required><small>3 à 20 caractères : lettres, chiffres, _ ou -.</small></div>
+    <div class="field"><label for="sw">Mot de passe</label><input id="sw" type="password" autocomplete="new-password" required><small>6 caractères minimum.</small></div>
+    <div class="field"><label for="sw2">Confirmer le mot de passe</label><input id="sw2" type="password" autocomplete="new-password" required></div>
+    <button class="btn" type="submit">Créer mon compte</button>
+    <ul class="errs" id="signupErr"></ul>
+    <p class="note">Aucune adresse e-mail n'est demandée : garde bien ton mot de passe. En cas d'oubli, un admin peut le réinitialiser.</p>
+  </form>
+</section>
+
+<style>
+.decks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media(max-width:700px){.decks{grid-template-columns:minmax(0,1fr)}}
+.deck{background:var(--felt);border-radius:16px;padding:14px;color:#fff;border:3px solid transparent;cursor:pointer}
+.deck.active{border-color:var(--acc)}
+.deck h3{font-size:18px;display:flex;justify-content:space-between;gap:8px;margin-bottom:10px}
+.deck h3 small{font-weight:400;font-size:13px;opacity:.8}
+.slots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.slot{aspect-ratio:3/4;border-radius:10px;border:2px dashed #ffffff55;display:flex;align-items:center;justify-content:center;font-size:13px;color:#ffffff99;text-align:center;padding:4px}
+.slot.full{border:0;padding:0}.slot .c{width:100%;height:100%}
+.c{position:relative;border-radius:10px;background:var(--el);color:#fff;padding:8px 6px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;font-size:13px;line-height:1.2;text-align:left}
+.c b{font-weight:700;overflow-wrap:anywhere}.c i{font-style:normal;font-size:12px;opacity:.9}
+.c .x{position:absolute;top:4px;right:4px;width:24px;height:24px;border-radius:50%;border:0;background:#0006;color:#fff;font-size:14px;line-height:1}
+.actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:20px 0}
+.picker{margin-top:28px}.picker h2{font-size:22px;margin-bottom:4px}.picker p{margin:0 0 12px;color:var(--mut);font-size:15px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;align-items:center}.filters input{max-width:280px}
+.chip{min-height:40px;padding:6px 14px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:14px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:10px}
+.grid button.c{border:0;min-height:96px;cursor:pointer;transition:transform .12s}
+.grid button.c:hover:not(:disabled){transform:translateY(-2px)}
+.grid button.c:disabled{cursor:not-allowed;filter:grayscale(.85);opacity:.45}
+.grid button.c.sel{outline:3px solid var(--acc);outline-offset:2px}
+.tag{position:absolute;bottom:6px;right:6px;font-size:11px;background:#0008;padding:2px 6px;border-radius:6px}
+</style>
+<section id="v-form" class="hide">
+  <div id="formNote"></div>
+  <div class="decks">
+    <div class="deck active" data-deck="0" tabindex="0" role="button" aria-label="Choisir le deck 1"><h3>Deck 1 <small id="cnt0">0/4</small></h3><div class="slots" id="slots0"></div></div>
+    <div class="deck" data-deck="1" tabindex="0" role="button" aria-label="Choisir le deck 2"><h3>Deck 2 <small id="cnt1">0/4</small></h3><div class="slots" id="slots1"></div></div>
+  </div>
+  <div class="actions">
+    <button class="btn" id="submit">Valider mon inscription</button>
+    <button class="btn ghost" id="reset">Vider les decks</button>
+    <span id="saveMsg"></span>
+  </div>
+  <ul class="errs" id="errs"></ul>
+  <div class="picker">
+    <h2>Choisis tes cartes</h2>
+    <p>Clique sur un deck pour le sélectionner, puis sur les cartes à y ajouter. Une carte posée dans un deck ne peut pas aller dans l'autre.</p>
+    <div class="filters" id="filters"><input type="search" id="q" placeholder="Chercher une carte" aria-label="Chercher une carte"></div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<style>
+.list{display:grid;gap:12px}
+.reg{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.reg header{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline;margin-bottom:10px}
+.reg h3{font-size:19px}.reg time{color:var(--mut);font-size:13px}
+.rd{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:700px){.rd{grid-template-columns:minmax(0,1fr)}}
+.rd>div>span{font-size:13px;color:var(--mut)}
+.mini{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:4px}
+.mini .c{min-height:58px;font-size:12px;padding:6px}
+.sm{min-height:36px;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:14px}
+.sm.danger{color:var(--bad);border-color:var(--bad)}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+.toolbar .count{color:var(--mut)}
+</style>
+<section id="v-decks" class="hide">
+  <div class="toolbar">
+    <input type="search" id="rq" placeholder="Chercher un pseudo ou une carte" aria-label="Chercher un pseudo ou une carte" style="max-width:320px">
+    <span class="count" id="rcount"></span>
+    <button class="sm" id="reload">Actualiser</button>
+    <button class="sm hide" id="copy">Copier la liste</button>
+  </div>
+  <div class="list" id="regs"></div>
+</section>
+
+<style>
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px}
+.panel h2{font-size:20px;margin-bottom:12px}
+.tg{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.tg:first-of-type{border-top:0}.tg p{margin:0}.tg p small{display:block;color:var(--mut);font-size:14px}
+.sw{width:56px;height:32px;border-radius:99px;border:0;background:var(--line);position:relative;flex:none}
+.sw::after{content:"";position:absolute;top:4px;left:4px;width:24px;height:24px;border-radius:50%;background:#fff;transition:left .15s}
+.sw[aria-checked=true]{background:var(--ok)}.sw[aria-checked=true]::after{left:28px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-size:13px;color:var(--mut);font-weight:500}
+td .rowbtns{display:flex;gap:6px;flex-wrap:wrap}
+.badge{font-size:12px;padding:2px 8px;border-radius:99px;background:var(--line)}
+.badge.ad{background:var(--felt);color:#fff}.badge.bl{background:var(--bad);color:#fff}.badge.ok{background:var(--ok);color:#fff}
+.reset{display:flex;gap:6px;margin-top:6px}.reset input{min-height:36px;padding:6px 10px;max-width:180px}
+</style>
+<section id="v-admin" class="hide">
+  <div class="panel">
+    <h2>Réglages du tournoi</h2>
+    <div class="tg"><p>Inscriptions ouvertes<small>Fermées, plus personne ne peut s'inscrire ni modifier ses decks.</small></p><button class="sw" id="swOpen" role="switch" aria-checked="true" aria-label="Inscriptions ouvertes"></button></div>
+    <div class="tg"><p>Decks visibles par les participants<small>Activé, tous les joueurs connectés voient l'onglet « Decks inscrits ».</small></p><button class="sw" id="swVis" role="switch" aria-checked="false" aria-label="Decks visibles"></button></div>
+  </div>
+  <div class="panel">
+    <h2>Gestion des comptes</h2>
+    <div class="toolbar"><input type="search" id="aq" placeholder="Chercher un pseudo" aria-label="Chercher un pseudo" style="max-width:280px"><span class="count" id="acount"></span></div>
+    <div class="scroll"><table><thead><tr><th>Pseudo</th><th>Statut</th><th>Inscrit</th><th>Créé le</th><th>Actions</th></tr></thead><tbody id="accounts"></tbody></table></div>
+    <p class="errs" id="adminErr"></p>
+  </div>
+</section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script>
+{
+const SUPABASE_URL="https://hpssxdadlockuhrykcnu.supabase.co";
+const SUPABASE_KEY="sb_publishable_hvS9_cE0u_-X4xvWg-mSBg_29FHGEJT";
+const EMAIL_DOMAIN="joueurs.tournoi-spam.fr"; // adresse technique invisible, jamais utilisée pour envoyer un mail
+const DECK_SIZE=4;
+const CARDS=[[1,"Esprit Feu","fire","common"],[2,"Esprit Eau","water","common"],[3,"Esprit Nature","nature","common"],[4,"Esprit Terre","earth","common"],[5,"Esprit Ombre","shadow","common"],[6,"Esprit Lumière","light","common"],[7,"Hibernatus","water","common"],[8,"Croqueur de Fruits Verdoyant","earth","common"],[9,"Félin Errant","shadow","common"],[10,"Lueur d'Espoir","light","common"],[11,"Artisan des Heures","light","common"],[12,"Amber","fire","rare"],[13,"Blaze","fire","rare"],[14,"Hippocampe Nimbé","water","rare"],[15,"Princesse Meridia","nature","rare"],[16,"Naissance d'Aldrin","nature","rare"],[17,"Raffteru","earth","rare"],[18,"Maîtresse des Teintes","earth","rare"],[19,"Nakyel","shadow","rare"],[20,"Éclat du Renard Blanc","shadow","rare"],[21,"Léo","light","rare"],[22,"Astry","light","rare"],[23,"Roi des Flammes Ardentes","fire","epic"],[24,"Sylvan, Protecteur de la Verdure","nature","common"],[25,"Dragonnet des Lumières","light","epic"],[26,"Souverain des Flammes","fire","legendary"],[27,"Léviathan des Cieux","water","legendary"],[28,"Aldrin & Gorakar","nature","legendary"],[29,"Veilleur Nocturne","shadow","legendary"],[30,"Sorcière Pyrokinétique","fire","common"],[31,"Loutre Intrépide","water","common"],[32,"Lisa, la Dragonnière","nature","common"],[33,"Le Transporteur Sauvage","earth","common"],[34,"Guerrier des Neiges","earth","common"],[35,"Protecteur des ruines","earth","common"],[36,"Shado, Fléau abyssal","shadow","common"],[37,"Maître Thronebéur","light","common"],[38,"Logidrake, l'Ignatius","fire","rare"],[39,"Scorch, les Lézards Ignés","water","rare"],[40,"Soigneuse Astrale des Bois","nature","rare"],[41,"Girafe Florale","nature","rare"],[42,"Gardien Vert","light","rare"],[43,"Luminaire Abyssal","water","epic"],[44,"Baleine Farceuse","water","common"],[45,"Panthère imaginaire","nature","epic"],[46,"Bleu-mange-cailloux","earth","epic"],[47,"Régent des Abysses","earth","epic"],[48,"Faerylia","shadow","epic"],[49,"Ignea","fire","legendary"],[50,"Frost & Glacier","water","legendary"],[51,"Zayd","earth","legendary"],[52,"Mélodie des Divinités","light","legendary"],[53,"Pyro","fire","common"],[54,"Blancheur Aquatique","water","common"],[55,"Neilla","water","common"],[56,"Murmures du Corail Noir","water","common"],[57,"Lame de la forêt","nature","common"],[58,"L'Épine d'Amour","earth","common"],[59,"Lums","light","common"],[60,"Aidan","fire","common"],[61,"Prisonnière de la Machine","fire","common"],[62,"Keria","fire","rare"],[63,"Fleurmarine","water","common"],[64,"Esprit de la Faune","nature","common"],[65,"Tisseuse de Mots","nature","common"],[66,"Wyrm des Dunes Cornu","earth","common"],[67,"Spectre Canin","shadow","common"],[68,"Dévoreur de faune","shadow","common"],[69,"Wibs l'Enflammé","fire","common"],[70,"Souverain des Chutes d'Éther","water","rare"],[71,"Cerf des Couleurs Funèbres","nature","rare"],[72,"Cornu mythologique","earth","rare"],[73,"Souris des blés","earth","rare"],[74,"Squall, Émissaire des cauchemars","shadow","rare"],[75,"Poulpe Parleur","water","epic"],[76,"Sbire des Flammes","fire","common"],[77,"Le Héraut des Cendres","fire","common"],[78,"L'Inventeur","fire","common"],[79,"L'Œil des montagnes","water","common"],[80,"Lapin-Plume","nature","common"],[81,"Sanglier Doré","earth","common"],[82,"Zombie Floral","nature","common"],[83,"Rob l'Aventurier","earth","common"],[84,"Moxilys, la Fredonneuse","shadow","common"],[85,"Épine Médusine","shadow","common"],[86,"Dragon Ciel","light","common"],[87,"Commando Gerz","earth","rare"],[88,"Lames en peine","shadow","rare"],[89,"Ameru","light","rare"],[90,"Vladislaus","fire","epic"],[91,"Gabriel","nature","epic"],[92,"Codex des Maux Ancestraux","shadow","epic"],[93,"Codex des Sorts Lumineux","light","epic"],[94,"Ashtarae Lycaria","shadow","legendary"],[95,"Ephial","light","legendary"],[96,"Catimimi","fire","common"],[97,"Dragosaure Céleste","nature","common"],[98,"Catixy","shadow","common"],[99,"Crapaud des Étoiles","light","common"],[100,"Fleur de Vie","light","common"],[101,"Apprenti Évocateur","water","common"],[102,"Chouette Polychrome","nature","common"],[103,"Maître Amphibian","earth","common"],[104,"Aleera Mange-Cauchemars","shadow","common"],[105,"Oisillons de Midas","light","common"],[106,"Rongeur Nuageux","light","common"],[107,"Apprentie de la Mort","fire","rare"],[108,"Voyageur des Crêtes","water","rare"],[109,"Chimère Brasse-chair","water","rare"],[110,"Vivy","shadow","common"],[111,"Gazpoison Flottant","shadow","rare"],[112,"Shinobi Éclairant","light","rare"],[113,"Roi Feu","fire","epic"],[114,"Roi Eau","water","epic"],[115,"Roi Nature","nature","epic"],[116,"Roi Terre","earth","epic"],[117,"Roi Ombre","shadow","epic"],[118,"Roi Lumière","light","epic"],[119,"Verdelune","nature","legendary"],[120,"Héraldesse Serpentine","earth","legendary"],[121,"Dragon de la Cité Infernale","fire","common"],[122,"Le compagnon des esprits","water","common"],[123,"Godlur","earth","common"],[124,"Yotaru Gardefeuille","nature","common"],[125,"Paguroniyx","shadow","common"],[126,"Aristocrate Nébulaire","light","common"],[127,"Manchot des Laves","fire","common"],[128,"Haut-bois des Glaces","water","common"],[129,"Koala Fleuri","nature","common"],[130,"Sage de la Pierre Sacrée","earth","common"],[131,"Bernard, Le Fluide Visqueux","shadow","common"],[132,"Glouton des Lueurs","light","common"],[133,"Pyropoule","fire","common"],[134,"Fleur de Givre","water","common"],[135,"Maîtresse de la Girafe Pourpre","nature","common"],[136,"Crabe Joyau-Monde","earth","common"],[137,"Misty","shadow","common"],[138,"Coursier de l'Aube","light","common"],[139,"Pyrocoq","fire","rare"],[140,"Sarah, Mélodie Marine","water","rare"],[141,"Arbre des Mystères","nature","rare"],[142,"Guerrier Tatou","earth","rare"],[143,"Chef Croac-Croac","shadow","rare"],[144,"Zafren","light","rare"],[145,"Keria l'ensorcelée","fire","epic"],[146,"Serpent de Cristal Arctique","water","epic"],[147,"Fanure","nature","epic"],[148,"Trésorière","earth","epic"],[149,"Kagura","shadow","epic"],[150,"Chenille Mielleuse","light","epic"],[265,"Aeltheria, Mère Primordiale","divine","divine"]];
+const EL={fire:["Feu","#d9482b"],water:["Eau","#2a76c9"],nature:["Nature","#2f9a4c"],earth:["Terre","#9a6634"],light:["Lumière","#c7920d"],shadow:["Ombre","#6a4aa3"],divine:["Divin","#b0457e"]};
+const RAR={common:"Commune",rare:"Rare",epic:"Épique",legendary:"Légendaire",divine:"Divine"};
+const BY=new Map(CARDS.map(c=>[c[0],c]));
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+const PSEUDO_RE=/^[A-Za-z0-9][A-Za-z0-9_-]{2,19}$/;
+const toEmail=p=>p.trim().toLowerCase()+"@"+EMAIL_DOMAIN;
+const fmt=d=>d?new Date(d).toLocaleString("fr-FR",{dateStyle:"short",timeStyle:"short"}):"";
+
+const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const S={tab:"login",session:null,profile:null,settings:{open:true,visible:false},decks:[[],[]],active:0,el:"",q:"",rq:"",aq:"",regs:[],profiles:[],mine:null};
+const admin=()=>!!(S.profile?.is_admin&&!S.profile?.blocked);
+
+/* ---------- onglets ---------- */
+function tabsFor(){
+  if(!S.session)return [["login","Connexion"],["signup","Créer un compte"]];
+  const t=[["form","Mon inscription"]];
+  if(admin()||S.settings.visible)t.push(["decks","Decks inscrits"]);
+  if(admin())t.push(["admin","Administration"]);
+  return t;
+}
+function renderTabs(){
+  const t=tabsFor();if(!t.some(x=>x[0]===S.tab))S.tab=t[0][0];
+  $("tabs").innerHTML=t.map(([k,l])=>`<button role="tab" data-tab="${k}" aria-selected="${S.tab===k}">${l}</button>`).join("");
+  for(const v of ["login","signup","form","decks","admin"])$("v-"+v).classList.toggle("hide",v!==S.tab);
+  $("me").classList.toggle("hide",!S.session);$("meName").textContent=S.profile?S.profile.pseudo+(admin()?" · admin":""):"";
+  const n=S.regsCount;
+  $("status").innerHTML=`<span class="pill ${S.settings.open?"on":"off"}">Inscriptions ${S.settings.open?"ouvertes":"fermées"}</span>`+
+    (S.session?`<span class="pill">Decks ${S.settings.visible?"visibles":"masqués"}</span>`:"")+
+    (S.profile?.blocked?`<span class="pill off">Compte bloqué</span>`:"");
+}
+function show(t){S.tab=t;renderTabs();if(t==="form")renderForm();if(t==="decks")loadRegs();if(t==="admin")loadAdmin();}
+$("tabs").addEventListener("click",e=>{const b=e.target.closest("[data-tab]");if(b)show(b.dataset.tab);});
+
+/* ---------- comptes ---------- */
+const errList=(el,arr)=>{$(el).innerHTML=arr.map(x=>`<li>${esc(x)}</li>`).join("");};
+function authMsg(e){const m=String(e?.message||e||"");
+  if(/Invalid login/i.test(m))return "Pseudo ou mot de passe incorrect.";
+  if(/already registered|already exists|duplicate/i.test(m))return "Ce pseudo est déjà pris.";
+  if(/Password should be/i.test(m))return "Mot de passe trop court (6 caractères minimum).";
+  if(/Email not confirmed/i.test(m))return "Compte non activé : l'organisateur doit désactiver la confirmation par e-mail dans Supabase.";
+  if(/rate limit/i.test(m))return "Trop de tentatives, réessaie dans quelques minutes.";
+  return "Erreur : "+m;}
+$("signupForm").addEventListener("submit",async e=>{
+  e.preventDefault();const p=$("sp").value.trim(),w=$("sw").value,w2=$("sw2").value,er=[];
+  if(!PSEUDO_RE.test(p))er.push("Pseudo invalide : 3 à 20 caractères, lettres, chiffres, _ ou -, sans espace ni accent.");
+  if(w.length<6)er.push("Mot de passe trop court (6 caractères minimum).");
+  if(w!==w2)er.push("Les deux mots de passe ne correspondent pas.");
+  if(er.length)return errList("signupErr",er);
+  const {data:free}=await sb.rpc("pseudo_available",{p});if(free===false)return errList("signupErr",["Ce pseudo est déjà pris."]);
+  const {data,error}=await sb.auth.signUp({email:toEmail(p),password:w,options:{data:{pseudo:p}}});
+  if(error)return errList("signupErr",[authMsg(error)]);
+  if(!data.session)return errList("signupErr",["Compte créé mais pas encore actif : l'organisateur doit désactiver la confirmation par e-mail dans Supabase."]);
+  errList("signupErr",[]);$("signupForm").reset();
+});
+$("loginForm").addEventListener("submit",async e=>{
+  e.preventDefault();const p=$("lp").value.trim();
+  const {error}=await sb.auth.signInWithPassword({email:toEmail(p),password:$("lw").value});
+  if(error)return errList("loginErr",[authMsg(error)]);errList("loginErr",[]);$("loginForm").reset();
+});
+$("logout").addEventListener("click",()=>sb.auth.signOut());
+
+async function loadSettings(){const {data}=await sb.from("settings").select("open,visible").eq("id",1).maybeSingle();if(data)S.settings=data;}
+async function onSession(session){
+  S.session=session;S.profile=null;S.mine=null;
+  if(session){
+    const {data}=await sb.from("profiles").select("*").eq("id",session.user.id).maybeSingle();S.profile=data;
+    const {data:r}=await sb.from("registrations").select("*").eq("user_id",session.user.id).maybeSingle();S.mine=r;
+    S.decks=r?[[...r.deck1],[...r.deck2]]:[[],[]];
+    if(S.tab==="login"||S.tab==="signup")S.tab="form";
+  }else S.tab="login";
+  await loadSettings();renderTabs();if(S.tab==="form")renderForm();
+}
+
+/* ---------- formulaire de decks ---------- */
+function cardHTML(n,extra=""){const c=BY.get(n);if(!c)return "";return `<b>${esc(c[1])}</b><i>${EL[c[2]][0]} · ${RAR[c[3]]}</i>${extra}`;}
+function renderForm(){
+  let h="";
+  if(S.profile?.blocked)h=`<div class="note warn">Ton compte est bloqué par un admin : tu ne peux pas t'inscrire.</div>`;
+  else if(!S.settings.open)h=`<div class="note warn">Les inscriptions sont fermées.${S.mine?" Ton inscription reste enregistrée.":""}</div>`;
+  else if(S.mine)h=`<div class="note">Tu es inscrit (dernière modification le ${esc(fmt(S.mine.updated_at))}). Tu peux encore modifier tes decks et revalider.</div>`;
+  $("formNote").innerHTML=h;$("submit").textContent=S.mine?"Mettre à jour mon inscription":"Valider mon inscription";
+  $("submit").disabled=!S.settings.open||!!S.profile?.blocked;renderDecks();
+}
+function renderDecks(){
+  for(const d of [0,1]){const cards=S.decks[d];
+    $("slots"+d).innerHTML=Array.from({length:DECK_SIZE},(_,i)=>{const n=cards[i];if(n==null)return `<div class="slot">Carte ${i+1}</div>`;
+      const c=BY.get(n);return `<div class="slot full"><div class="c" style="--el:${EL[c[2]][1]}">${cardHTML(n,`<button class="x" data-rm="${d}:${n}" aria-label="Retirer ${esc(c[1])}">×</button>`)}</div></div>`;}).join("");
+    $("cnt"+d).textContent=cards.length+"/"+DECK_SIZE;document.querySelector(`.deck[data-deck="${d}"]`).classList.toggle("active",S.active===d);}
+  renderGrid();
+}
+function renderGrid(){
+  const q=S.q.trim().toLowerCase(),other=S.decks[1-S.active],mine=S.decks[S.active],full=mine.length>=DECK_SIZE;
+  $("grid").innerHTML=CARDS.filter(c=>(!S.el||c[2]===S.el)&&(!q||c[1].toLowerCase().includes(q))).map(c=>{
+    const inO=other.includes(c[0]),inM=mine.includes(c[0]),dis=inO||(!inM&&full);
+    const tag=inO?`<span class="tag">Deck ${2-S.active}</span>`:inM?`<span class="tag">Deck ${S.active+1}</span>`:"";
+    return `<button class="c${inM?" sel":""}" style="--el:${EL[c[2]][1]}" data-card="${c[0]}" ${dis?"disabled":""} aria-pressed="${inM}">${cardHTML(c[0],tag)}</button>`;}).join("")||`<p class="note">Aucune carte ne correspond.</p>`;
+  document.querySelectorAll("#filters .chip").forEach(b=>b.setAttribute("aria-pressed",b.dataset.el===S.el));
+}
+$("filters").insertAdjacentHTML("beforeend",[["","Tous"],...Object.entries(EL).map(([k,v])=>[k,v[0]])].map(([k,l])=>`<button class="chip" data-el="${k}" aria-pressed="false">${l}</button>`).join(""));
+function toggleCard(n){const mine=S.decks[S.active];
+  if(mine.includes(n))S.decks[S.active]=mine.filter(x=>x!==n);
+  else{if(S.decks[1-S.active].includes(n)||mine.length>=DECK_SIZE)return;mine.push(n);if(mine.length===DECK_SIZE&&S.decks[1-S.active].length<DECK_SIZE)S.active=1-S.active;}
+  $("saveMsg").textContent="";renderDecks();}
+async function submit(){
+  const e=[];S.decks.forEach((d,i)=>{if(d.length!==DECK_SIZE)e.push(`Le deck ${i+1} doit contenir ${DECK_SIZE} cartes (il en a ${d.length}).`);});
+  const dup=S.decks[0].filter(n=>S.decks[1].includes(n));if(dup.length)e.push("Ces cartes sont dans les deux decks : "+dup.map(n=>BY.get(n)[1]).join(", ")+".");
+  if(!S.settings.open)e.push("Les inscriptions sont fermées.");
+  errList("errs",e);if(e.length)return;
+  $("submit").disabled=true;$("saveMsg").textContent="Enregistrement…";
+  const {data,error}=await sb.from("registrations").upsert({user_id:S.session.user.id,deck1:S.decks[0],deck2:S.decks[1]},{onConflict:"user_id"}).select().maybeSingle();
+  $("submit").disabled=false;
+  if(error){$("saveMsg").textContent="";return errList("errs",[/row-level security/i.test(error.message)?"Inscription refusée : inscriptions fermées ou compte bloqué.":"L'enregistrement a échoué : "+error.message]);}
+  S.mine=data;$("saveMsg").innerHTML=`<span class="okmsg">Inscription enregistrée ✓</span>`;renderForm();
+}
+document.querySelector(".decks").addEventListener("click",e=>{const rm=e.target.closest("[data-rm]");if(rm){const[d,n]=rm.dataset.rm.split(":").map(Number);S.decks[d]=S.decks[d].filter(x=>x!==n);S.active=d;renderDecks();return;}
+  const d=e.target.closest(".deck");if(d){S.active=+d.dataset.deck;renderDecks();}});
+document.querySelector(".decks").addEventListener("keydown",e=>{const d=e.target.closest(".deck");if(d&&(e.key==="Enter"||e.key===" ")){e.preventDefault();S.active=+d.dataset.deck;renderDecks();}});
+$("grid").addEventListener("click",e=>{const b=e.target.closest("[data-card]");if(b&&!b.disabled)toggleCard(+b.dataset.card);});
+$("filters").addEventListener("click",e=>{const b=e.target.closest("[data-el]");if(b){S.el=b.dataset.el;renderGrid();}});
+$("q").addEventListener("input",e=>{S.q=e.target.value;renderGrid();});
+$("submit").addEventListener("click",submit);
+$("reset").addEventListener("click",()=>{S.decks=[[],[]];S.active=0;errList("errs",[]);renderDecks();});
+
+/* ---------- decks inscrits ---------- */
+async function loadRegs(){
+  $("regs").innerHTML=`<p class="note">Chargement…</p>`;
+  const [{data:regs,error},{data:profs}]=await Promise.all([sb.from("registrations").select("*"),sb.from("profiles").select("id,pseudo")]);
+  if(error){$("regs").innerHTML=`<p class="note">Impossible de charger les inscriptions.</p>`;return;}
+  const names=new Map((profs||[]).map(p=>[p.id,p.pseudo]));S.regs=(regs||[]).map(r=>({...r,pseudo:names.get(r.user_id)||"?"}));renderRegs();
+}
+function renderRegs(){
+  const q=S.rq.trim().toLowerCase();
+  const list=S.regs.filter(r=>!q||r.pseudo.toLowerCase().includes(q)||[...r.deck1,...r.deck2].some(n=>(BY.get(n)?.[1]||"").toLowerCase().includes(q))).sort((a,b)=>a.pseudo.localeCompare(b.pseudo,"fr"));
+  $("rcount").textContent=`${S.regs.length} inscrit${S.regs.length>1?"s":""}`;$("copy").classList.toggle("hide",!admin());
+  const mini=a=>`<div class="mini">${a.map(n=>{const c=BY.get(n);return `<div class="c" style="--el:${c?EL[c[2]][1]:"#666"}"><b>${esc(c?c[1]:"Carte inconnue")}</b></div>`;}).join("")}</div>`;
+  $("regs").innerHTML=list.length?list.map(r=>`<article class="reg"><header><h3>${esc(r.pseudo)}${r.user_id===S.session.user.id?" (toi)":""}</h3><time>${esc(fmt(r.updated_at))}</time>${admin()?`<button class="sm danger" data-delreg="${esc(r.user_id)}">Supprimer l'inscription</button>`:""}</header>
+    <div class="rd"><div><span>Deck 1</span>${mini(r.deck1)}</div><div><span>Deck 2</span>${mini(r.deck2)}</div></div></article>`).join(""):`<p class="note">Aucune inscription pour l'instant.</p>`;
+}
+$("rq").addEventListener("input",e=>{S.rq=e.target.value;renderRegs();});
+$("reload").addEventListener("click",loadRegs);
+$("copy").addEventListener("click",()=>{const t=S.regs.map(r=>`${r.pseudo} — Deck 1 : ${r.deck1.map(n=>BY.get(n)?.[1]).join(", ")} | Deck 2 : ${r.deck2.map(n=>BY.get(n)?.[1]).join(", ")}`).join("\n");
+  navigator.clipboard?.writeText(t).then(()=>{$("copy").textContent="Copié ✓";setTimeout(()=>$("copy").textContent="Copier la liste",1500);});});
+$("regs").addEventListener("click",async e=>{const b=e.target.closest("[data-delreg]");if(!b)return;
+  if(b.dataset.c!=="1"){b.dataset.c="1";b.textContent="Confirmer ?";return;}
+  const {error}=await sb.from("registrations").delete().eq("user_id",b.dataset.delreg);if(error)b.textContent="Échec";else loadRegs();});
+
+/* ---------- administration ---------- */
+async function loadAdmin(){
+  await loadSettings();$("swOpen").setAttribute("aria-checked",S.settings.open);$("swVis").setAttribute("aria-checked",S.settings.visible);
+  const [{data:profs},{data:regs}]=await Promise.all([sb.from("profiles").select("*").order("created_at"),sb.from("registrations").select("user_id")]);
+  const ins=new Set((regs||[]).map(r=>r.user_id));S.profiles=(profs||[]).map(p=>({...p,inscrit:ins.has(p.id)}));renderAccounts();
+}
+function renderAccounts(){
+  const q=S.aq.trim().toLowerCase(),me=S.session.user.id;const list=S.profiles.filter(p=>!q||p.pseudo.toLowerCase().includes(q));
+  $("acount").textContent=`${S.profiles.length} compte${S.profiles.length>1?"s":""} · ${S.profiles.filter(p=>p.inscrit).length} inscrit(s)`;
+  $("accounts").innerHTML=list.map(p=>{const self=p.id===me;
+    const st=(p.is_admin?`<span class="badge ad">Admin</span> `:"")+(p.blocked?`<span class="badge bl">Bloqué</span>`:(!p.is_admin?`<span class="badge">Joueur</span>`:""));
+    return `<tr><td><b>${esc(p.pseudo)}</b>${self?" (toi)":""}</td><td>${st}</td><td>${p.inscrit?'<span class="badge ok">Oui</span>':"Non"}</td><td>${esc(fmt(p.created_at))}</td>
+    <td><div class="rowbtns">${self?"":`<button class="sm" data-act="admin" data-id="${p.id}">${p.is_admin?"Retirer admin":"Rendre admin"}</button>
+      <button class="sm" data-act="block" data-id="${p.id}">${p.blocked?"Débloquer":"Bloquer"}</button>
+      <button class="sm" data-act="pw" data-id="${p.id}">Mot de passe</button>
+      <button class="sm danger" data-act="del" data-id="${p.id}">Supprimer</button>`}</div>
+      <div class="reset hide" id="pw-${p.id}"><input type="text" placeholder="Nouveau mot de passe" aria-label="Nouveau mot de passe pour ${esc(p.pseudo)}"><button class="sm" data-act="pwgo" data-id="${p.id}">Valider</button></div></td></tr>`;}).join("");
+}
+$("aq").addEventListener("input",e=>{S.aq=e.target.value;renderAccounts();});
+$("accounts").addEventListener("click",async e=>{
+  const b=e.target.closest("[data-act]");if(!b)return;const id=b.dataset.id,p=S.profiles.find(x=>x.id===id);$("adminErr").textContent="";let error;
+  if(b.dataset.act==="admin")({error}=await sb.from("profiles").update({is_admin:!p.is_admin}).eq("id",id));
+  else if(b.dataset.act==="block")({error}=await sb.from("profiles").update({blocked:!p.blocked}).eq("id",id));
+  else if(b.dataset.act==="pw"){$("pw-"+id).classList.toggle("hide");$("pw-"+id).querySelector("input").focus();return;}
+  else if(b.dataset.act==="pwgo"){const v=$("pw-"+id).querySelector("input").value;if(v.length<6){$("adminErr").textContent="Mot de passe trop court (6 caractères minimum).";return;}
+    ({error}=await sb.rpc("admin_reset_password",{target:id,new_password:v}));if(!error){$("adminErr").innerHTML=`<span class="okmsg">Mot de passe de ${esc(p.pseudo)} réinitialisé. Transmets-le-lui.</span>`;$("pw-"+id).classList.add("hide");return;}}
+  else if(b.dataset.act==="del"){if(b.dataset.c!=="1"){b.dataset.c="1";b.textContent="Confirmer la suppression";return;}
+    ({error}=await sb.rpc("admin_delete_user",{target:id}));}
+  if(error)$("adminErr").textContent="Action refusée : "+error.message;else loadAdmin();
+});
+async function setSetting(k){const next={[k]:!S.settings[k]};const {error}=await sb.from("settings").update(next).eq("id",1);
+  if(error){$("adminErr").textContent="Réglage non enregistré : "+error.message;return;}S.settings={...S.settings,...next};loadAdmin();renderTabs();}
+$("swOpen").addEventListener("click",()=>setSetting("open"));
+$("swVis").addEventListener("click",()=>setSetting("visible"));
+
+/* ---------- démarrage ---------- */
+sb.auth.onAuthStateChange((ev,session)=>{
+  if(ev==="TOKEN_REFRESHED"||ev==="USER_UPDATED"){S.session=session;return;}
+  if(ev==="SIGNED_IN"&&S.session&&session&&S.session.user.id===session.user.id){S.session=session;return;}
+  setTimeout(()=>onSession(session),0);
+});
+}
+</script>
+</body>
+</html>
