@@ -47,8 +47,8 @@ body::after{opacity:.06;mix-blend-mode:overlay;
 .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:12px;padding-bottom:12px}
 .brand{display:flex;align-items:center;gap:16px}
 .brand h1 img{display:block;height:clamp(40px,6vw,54px);width:auto}
-.brand span{font-family:"Lilita One";font-size:24px;line-height:1}
-.brand span small{display:block;font-family:"Barlow Semi Condensed";font-size:14px;color:var(--mut);margin-top:3px}
+.brand span{font-family:"Lilita One",system-ui,sans-serif;font-size:24px;line-height:1}
+.brand span small{display:block;font-family:"Barlow Semi Condensed",system-ui,sans-serif;font-size:14px;color:var(--mut);margin-top:3px}
 .me{display:flex;align-items:center;gap:14px;color:var(--mut)}
 .me b{color:var(--ink);font-weight:600}
 .hero{padding:22px 0 0;margin-bottom:26px}
@@ -61,13 +61,14 @@ body::after{opacity:.06;mix-blend-mode:overlay;
 /* onglets : barre de menu soulignée */
 .tabs{display:flex;gap:4px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;border-bottom:2px solid var(--line)}
 .tabs button{flex:none}
-.tabs button{background:none;border:0;border-bottom:4px solid transparent;margin-bottom:-2px;padding:10px 16px 8px;font-family:"Lilita One";font-size:20px;color:var(--mut);min-height:46px}
+.tabs.more{mask-image:linear-gradient(90deg,#000 80%,transparent);-webkit-mask-image:linear-gradient(90deg,#000 80%,transparent)}
+.tabs button{background:none;border:0;border-bottom:4px solid transparent;margin-bottom:-2px;padding:10px 16px 8px;font-family:"Lilita One",system-ui,sans-serif;font-size:20px;color:var(--mut);min-height:46px}
 .tabs button:hover{color:var(--ink)}
 .tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--cyan)}
 main{padding:0 0 72px}
 
 /* commandes */
-.btn{min-height:48px;padding:10px 26px;border:0;background:var(--cyan);color:#0c0816;font-family:"Lilita One";font-size:19px;clip-path:polygon(var(--cut) 0,100% 0,100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,0 100%,0 var(--cut))}
+.btn{min-height:48px;padding:10px 26px;border:0;background:var(--cyan);color:#0c0816;font-family:"Lilita One",system-ui,sans-serif;font-size:19px;clip-path:polygon(var(--cut) 0,100% 0,100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,0 100%,0 var(--cut))}
 .btn:hover:not(:disabled){background:#9ef6ff}
 .btn.ghost{background:var(--raise);color:var(--ink)}
 .btn.ghost:hover{background:var(--line)}
@@ -96,7 +97,7 @@ input::placeholder{color:#7d719a}
 .c .art{position:absolute;inset:0;background:color-mix(in srgb,var(--el) 30%,#0c0816) center 30%/cover no-repeat}
 .c .eli{position:absolute;top:4px;left:4px;width:24px;height:24px}
 .c .gem{position:absolute;top:7px;right:7px;width:11px;height:11px;transform:rotate(45deg);background:var(--r);border:1px solid #0c0816}
-.c b{position:absolute;left:0;right:0;bottom:0;padding:20px 6px 6px;font-family:"Lilita One";font-weight:400;font-size:14px;line-height:1.05;background:linear-gradient(transparent,#0c0816 70%);overflow-wrap:break-word;hyphens:auto}
+.c b{position:absolute;left:0;right:0;bottom:0;padding:20px 6px 6px;font-family:"Lilita One",system-ui,sans-serif;font-weight:400;font-size:14px;line-height:1.05;background:linear-gradient(transparent,#0c0816 70%);overflow-wrap:break-word;hyphens:auto}
 .c .x{position:absolute;top:3px;right:3px;width:26px;height:26px;border:0;background:#0c0816d9;color:#fff;font-size:17px;line-height:1;z-index:2}
 .c .x:hover{background:var(--bad)}
 .tag{position:absolute;top:32px;left:4px;font-size:12px;font-weight:700;background:var(--mag);color:#fff;padding:1px 6px}
@@ -112,10 +113,10 @@ input::placeholder{color:#7d719a}
 .deck{padding:16px 14px 14px;background:#120c20;cursor:pointer;box-shadow:inset 0 4px 0 var(--line);transition:box-shadow .15s}
 .deck.active{box-shadow:inset 0 4px 0 var(--cyan)}
 .deck h3{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:14px;font-size:26px}
-.deck h3 small{font-family:"Barlow Semi Condensed";font-size:16px;color:var(--mut)}
+.deck h3 small{font-family:"Barlow Semi Condensed",system-ui,sans-serif;font-size:16px;color:var(--mut)}
 .deck.active h3 small{color:var(--cyan)}
 .slots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
-.slot{aspect-ratio:5/7;border-radius:8px;border:2px dashed #ffffff2e;display:flex;align-items:center;justify-content:center;font-family:"Lilita One";font-size:26px;color:#ffffff2e}
+.slot{aspect-ratio:5/7;border-radius:8px;border:2px dashed #ffffff2e;display:flex;align-items:center;justify-content:center;font-family:"Lilita One",system-ui,sans-serif;font-size:26px;color:#ffffff2e}
 .slot .c{height:100%;cursor:zoom-in}
 .slot .gem{display:none}
 .slot.full{border:0}
@@ -138,7 +139,7 @@ input::placeholder{color:#7d719a}
 .grid .c:hover:not(:disabled){border-color:#fff}
 .grid .c:disabled{cursor:not-allowed;filter:grayscale(.9) brightness(.5)}
 .grid .c.sel{outline:3px solid var(--cyan);outline-offset:3px}
-.info{position:absolute;right:-6px;top:-6px;width:28px;height:28px;border:2px solid var(--night);border-radius:50%;background:var(--raise);color:var(--ink);font:16px/1 "Lilita One";z-index:3}
+.info{position:absolute;right:-6px;top:-6px;width:28px;height:28px;border:2px solid var(--night);border-radius:50%;background:var(--raise);color:var(--ink);font:16px/1 "Lilita One",system-ui,sans-serif;z-index:3}
 .info:hover{background:var(--cyan);color:#0c0816}
 
 /* decks inscrits */
@@ -181,13 +182,13 @@ dialog#fiche::backdrop{background:#0c0816d0}
 .fiche .meta{color:var(--mut);margin:6px 0 14px;display:flex;gap:8px 16px;flex-wrap:wrap;align-items:center}
 .fiche .meta img{width:22px;height:22px;vertical-align:-5px;margin-right:4px}
 .fiche .stats{display:flex;gap:26px;margin-bottom:16px}
-.fiche .stats div{color:var(--mut)}.fiche .stats b{display:block;font:26px/1 "Lilita One";color:var(--ink)}
+.fiche .stats div{color:var(--mut)}.fiche .stats b{display:block;font:26px/1 "Lilita One",system-ui,sans-serif;color:var(--ink)}
 .fiche h3{font-size:20px;margin:18px 0 8px;color:var(--mut)}
 .fiche ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
 .fiche li{background:var(--night);padding:10px 14px;border-left:4px solid var(--el)}
-.fiche li h4{margin:0;font:400 19px "Lilita One";display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.fiche li h4{margin:0;font:400 19px "Lilita One",system-ui,sans-serif;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .fiche li h4 img{width:22px;height:22px}
-.fiche li h4 small{font:600 15px "Barlow Semi Condensed";color:var(--mut)}
+.fiche li h4 small{font:600 15px "Barlow Semi Condensed",system-ui,sans-serif;color:var(--mut)}
 .fiche li p{margin:4px 0 0;white-space:pre-line;color:#ded6ef}
 .fiche .acts{display:flex;gap:10px;flex-wrap:wrap;margin:4px 0 8px}.fiche .acts:empty{display:none}
 .fiche .close{position:sticky;top:0;float:right;margin:-10px -10px 0 0}
@@ -197,11 +198,17 @@ dialog#fiche::backdrop{background:#0c0816d0}
 .tour{display:grid;grid-template-columns:92px minmax(0,1fr);gap:0 20px}
 .tour .when{align-self:start;background:var(--night);text-align:center;padding:10px 6px 12px}
 .tour .when .wd{display:block;color:var(--mut);font-weight:600;font-size:15px}
-.tour .when .d{display:block;font:44px/1 "Lilita One";margin:4px 0 2px}
+.tour .when .d{display:block;font:44px/1 "Lilita One",system-ui,sans-serif;margin:4px 0 2px}
 .tour .when .m{display:block;font-weight:600;font-size:16px}
-.tour .when .h{display:block;margin-top:6px;color:var(--cyan);font:20px/1 "Lilita One"}
+.tour .when .h{display:block;margin-top:6px;color:var(--cyan);font:20px/1 "Lilita One",system-ui,sans-serif}
 .tour.past .when .d,.tour.past .when .h{color:var(--mut)}
 .tour .body{min-width:0}
+.champline{margin:0 0 8px;color:var(--mut)}.champline b{color:var(--cyan);font-size:18px}
+.state.done{color:var(--mut)}
+.act{min-height:40px;padding:6px 14px;border:0;background:none;color:var(--cyan);font-weight:600;font-size:16px;box-shadow:inset 0 -2px 0 rgba(95,240,255,.25)}
+.act:hover{background:var(--raise);box-shadow:inset 0 -2px 0 var(--cyan)}
+.qlbl{font:16px "Lilita One",system-ui,sans-serif;color:var(--mut);margin-right:4px}
+.qsw{display:inline-flex;align-items:center;gap:10px;color:var(--ink);font-weight:600;cursor:pointer;margin-right:12px}
 .tour .datefull{color:var(--cyan);font-weight:600;margin:0 0 6px}
 .tour.past .datefull{color:var(--mut)}
 @media(max-width:560px){.tour{grid-template-columns:minmax(0,1fr)}.tour .when{display:flex;gap:10px;align-items:baseline;justify-content:flex-start;padding:8px 12px;margin-bottom:10px}.tour .when .d{font-size:28px;margin:0}.tour .when .h{margin:0}}
@@ -219,6 +226,7 @@ dialog#fiche::backdrop{background:#0c0816d0}
 .banned{color:var(--mut);font-size:15px;margin:-4px 0 12px}
 .tour .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .state{font-weight:600}.state.on{color:var(--ok)}.state.off{color:var(--bad)}.state.me{color:var(--cyan)}
+h2 .sub{display:block;font:600 18px/1.3 "Barlow Semi Condensed",system-ui,sans-serif;color:var(--cyan);margin-top:4px}
 .backbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
 .backbar h2{font-size:30px;margin-right:auto}
 .empty{color:var(--mut);padding:24px 0}
@@ -231,7 +239,7 @@ textarea:focus{border-bottom-color:var(--cyan);outline:none}
 select{min-height:44px;padding:8px 10px;border:0;border-bottom:2px solid var(--line);background:#0c0816;color:var(--ink);font:inherit;width:100%;border-radius:0}
 select:focus{border-bottom-color:var(--cyan);outline:none}
 .seg{display:inline-flex;gap:4px}
-.seg button{min-height:42px;padding:6px 18px;border:0;background:var(--night);color:var(--mut);font-family:"Lilita One";font-size:18px}
+.seg button{min-height:42px;padding:6px 18px;border:0;background:var(--night);color:var(--mut);font-family:"Lilita One",system-ui,sans-serif;font-size:18px}
 .seg button[aria-pressed=true]{background:var(--ink);color:#0c0816}
 .rule{padding:14px 0;border-top:1px solid var(--line)}
 .rule .tg{padding:0;border:0}
@@ -256,15 +264,18 @@ select:focus{border-bottom-color:var(--cyan);outline:none}
 .seq div.ban{border-top-color:var(--bad)}.seq div.pick{border-top-color:var(--ok)}
 .seq div.now{outline:2px solid var(--cyan);outline-offset:-2px}
 .seq div span{display:block;color:var(--mut);font-size:13px}
-.seq div b{font-weight:600}
+.seq div b{font-weight:600;overflow-wrap:anywhere;hyphens:auto}
 @media(max-width:760px){.seq{grid-template-columns:repeat(4,minmax(0,1fr))}}
-.turn{font-family:"Lilita One";font-size:24px;margin:0 0 6px}
+.turn{font-family:"Lilita One",system-ui,sans-serif;font-size:24px;margin:0 0 6px}
 .turn.mine{color:var(--cyan)}
 .sides{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-bottom:22px}
 @media(max-width:760px){.sides{grid-template-columns:minmax(0,1fr)}}
 .side{background:var(--plum);padding:14px}
 .side h3{font-size:22px;margin-bottom:10px}
 .side .lbl{font-weight:600;color:var(--mut);margin:8px 0 4px}
+.side .mini .slot{font-size:0}
+.mbar{position:sticky;top:0;z-index:4;display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;background:rgba(19,14,31,.94);backdrop-filter:blur(6px);padding:10px 0;margin-bottom:6px}
+#turn2{font:20px "Lilita One",system-ui,sans-serif;color:var(--mut)}#turn2.mine{color:var(--cyan)}
 .side .mini{grid-template-columns:repeat(4,minmax(0,96px));min-height:20px}
 .confirm{position:sticky;bottom:0;z-index:5;display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:#0c0816;padding:12px 16px;margin-top:12px;border-top:2px solid var(--cyan)}
 .tag.pick{background:var(--ok);color:#0c0816}
@@ -275,8 +286,8 @@ select:focus{border-bottom-color:var(--cyan);outline:none}
 .c.just{animation:flipIn .55s cubic-bezier(.2,.9,.3,1.2)}
 .side{transition:box-shadow .3s}
 .side.active{animation:turnGlow 2.4s ease-in-out infinite}
-.side.active h3::after{content:"À son tour";margin-left:10px;font:600 14px "Barlow Semi Condensed";color:var(--cyan);vertical-align:middle}
-.side.active.you h3::after{content:"À toi de jouer"}
+.side h3 small{font:600 14px "Barlow Semi Condensed",system-ui,sans-serif;color:var(--mut);background:var(--night);padding:2px 8px;margin-left:8px;vertical-align:4px}
+.side.active h3 small.turn-b{color:#0c0816;background:var(--cyan)}
 .c.isban b{z-index:2;color:var(--mut)}
 .c.isban .art{filter:grayscale(1) brightness(.45)}
 .c.isban::after{content:"";position:absolute;inset:-10% 46%;background:var(--bad);transform:rotate(38deg);box-shadow:0 0 10px rgba(255,84,112,.6);z-index:1}
@@ -287,7 +298,7 @@ select:focus{border-bottom-color:var(--cyan);outline:none}
 .vitrine{display:flex;align-items:center;gap:22px;background:linear-gradient(100deg,rgba(95,240,255,.12),transparent 70%),var(--plum);padding:16px 22px;margin:0 0 20px;border-left:4px solid var(--cyan)}
 .vitrine .c{width:120px;flex:none;box-shadow:0 0 28px rgba(95,240,255,.35);cursor:zoom-in}
 .vitrine p{margin:0;color:var(--mut);font-weight:600}
-.vitrine strong{display:block;font:44px/1 "Lilita One";color:var(--ink);margin:4px 0 6px}
+.vitrine strong{display:block;font:44px/1 "Lilita One",system-ui,sans-serif;color:var(--ink);margin:4px 0 6px}
 @media(max-width:520px){.vitrine .c{width:84px}.vitrine strong{font-size:30px}}
 /* statistiques */
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
@@ -297,10 +308,13 @@ select:focus{border-bottom-color:var(--cyan);outline:none}
 .rank .pos{color:var(--mut);font-weight:700;text-align:right}
 .rank .c{width:44px;border-width:2px;cursor:zoom-in}.rank .c b,.rank .c .gem{display:none}.rank .c .eli{width:16px;height:16px;top:2px;left:2px}
 .rank .nm{font-weight:600;line-height:1.15}
-.rank .ct{font:22px "Lilita One";color:var(--cyan)}
-.rank .ct small{font:600 13px "Barlow Semi Condensed";color:var(--mut);margin-left:3px}
+.rank .ct{font:22px "Lilita One",system-ui,sans-serif;color:var(--cyan)}
+.rank .ct small{font:600 13px "Barlow Semi Condensed",system-ui,sans-serif;color:var(--mut);margin-left:3px}
 .statline{color:var(--mut);margin:0 0 16px}
-.sound{display:inline-flex;align-items:center;gap:6px}
+.sound{display:inline-flex;align-items:center;gap:8px}
+.sound::before{content:"";width:10px;height:10px;background:var(--mut);transform:rotate(45deg)}
+.sound[aria-pressed=true]::before{background:var(--cyan);box-shadow:0 0 8px var(--cyan)}
+.sound[aria-pressed=false]{color:var(--mut);text-decoration:line-through}
 /* bracket */
 .bracket{display:flex;gap:28px;overflow-x:auto;padding:4px 2px 16px}
 .round{display:flex;flex-direction:column;justify-content:space-around;gap:14px;min-width:200px}
@@ -313,7 +327,7 @@ select:focus{border-bottom-color:var(--cyan);outline:none}
 .bm .win{color:var(--cyan);box-shadow:inset 3px 0 0 var(--cyan)}
 .bm .lose{color:var(--mut);text-decoration:line-through}
 .bm .tbd{color:var(--mut);font-weight:400;font-style:italic}
-.champ{font:28px "Lilita One";color:var(--cyan);margin:0 0 16px}
+.champ{font:28px "Lilita One",system-ui,sans-serif;color:var(--cyan);margin:0 0 16px}
 .freebox{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
 @media(max-width:900px){.freebox{grid-template-columns:minmax(0,1fr)}}
 .found{display:flex;flex-direction:column;gap:2px;margin-top:6px}
@@ -334,7 +348,7 @@ body.dock-on .top .wrap,body.dock-on main.wrap{max-width:1180px}
 .chans button{text-align:left;border:0;background:none;color:var(--mut);padding:8px 10px;font-weight:600;font-size:16px;display:flex;justify-content:space-between;gap:8px}
 .chans button:hover{color:var(--ink);background:var(--raise)}
 .chans .hint{color:var(--mut);font-size:14px;padding:4px 2px;margin:0}
-.dot{min-width:20px;height:20px;padding:0 6px;background:var(--mag);color:#fff;font:600 12px "Barlow Semi Condensed";display:inline-flex;align-items:center;justify-content:center}
+.dot{min-width:20px;height:20px;padding:0 6px;background:var(--mag);color:#fff;font:600 12px "Barlow Semi Condensed",system-ui,sans-serif;display:inline-flex;align-items:center;justify-content:center}
 .pane{flex:1;min-height:0;display:flex;flex-direction:column;border-top:1px solid var(--line)}
 .pane.hide{display:none}
 .pane-h{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line)}
@@ -348,14 +362,21 @@ body.dock-on .top .wrap,body.dock-on main.wrap{max-width:1180px}
 .send{display:flex;gap:8px;padding:10px 14px;border-top:1px solid var(--line)}
 .send textarea{min-height:46px;height:46px;flex:1}
 .send .btn{padding:10px 14px;font-size:17px}
-.dock-tab{position:fixed;right:0;top:50%;transform:translateY(-50%);z-index:39;writing-mode:vertical-rl;border:0;background:var(--cyan);color:#0c0816;font:20px "Lilita One";padding:18px 10px;display:flex;align-items:center;gap:8px}
+@media(max-width:900px){main{padding-bottom:72px}}
+.dock.guest .dock-modes,.dock.guest .send{display:none}
+.send-guest{display:none;margin:0;padding:12px 14px;border-top:1px solid var(--line);color:var(--mut)}
+.dock.guest .send-guest{display:block}
+#v-free .guestonly{display:none}#v-free.guest .guestonly{display:block}#v-free.guest .useronly{display:none}
+.sm-btn{min-height:36px;padding:5px 14px;font-size:16px;--cut:6px}
+@media(max-width:600px){.me .lbl{display:none}.me{gap:8px;width:100%;justify-content:flex-end}.me>span{margin-right:auto}}
+.dock-tab{position:fixed;right:0;top:50%;transform:translateY(-50%);z-index:39;writing-mode:vertical-rl;border:0;background:var(--cyan);color:#0c0816;font:20px "Lilita One",system-ui,sans-serif;padding:18px 10px;display:flex;align-items:center;gap:8px}
 .dock-tab .dot{writing-mode:horizontal-tb}
 @media(max-width:1100px){:root{--dock:320px}}
 @media(max-width:900px){
   body.dock-on .top,body.dock-on main{margin-right:0}
   .dock{width:100%;border-left:0}
   .dock-tab{top:auto;bottom:16px;right:16px;transform:none;writing-mode:horizontal-tb;padding:12px 18px;--cut:8px;clip-path:polygon(var(--cut) 0,100% 0,100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,0 100%,0 var(--cut))}}
-.tabs button .dot{margin-left:6px;min-width:20px;height:20px;padding:0 6px;background:var(--mag);color:#fff;font:600 12px "Barlow Semi Condensed";display:inline-flex;align-items:center;justify-content:center;vertical-align:3px}
+.tabs button .dot{margin-left:6px;min-width:20px;height:20px;padding:0 6px;background:var(--mag);color:#fff;font:600 12px "Barlow Semi Condensed",system-ui,sans-serif;display:inline-flex;align-items:center;justify-content:center;vertical-align:3px}
 .invites{margin-top:10px}
 .invites .head{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
 .invites .head input{max-width:220px}
@@ -370,7 +391,8 @@ body.dock-on .top .wrap,body.dock-on main.wrap{max-width:1180px}
 <header class="top">
   <div class="wrap">
     <div class="brand"><h1><img src="https://spamgame.com/img/LogoSPAM.png" alt="SPAM" onerror="this.replaceWith('SPAM')"></h1><span>Tournois<small>Communautaires, non officiels</small></span></div>
-    <div class="me hide" id="me"><span>Connecté : <b id="meName"></b></span><button class="sm sound" id="soundBtn" aria-pressed="true">Son activé</button><button class="sm" id="logout">Déconnexion</button></div>
+    <div class="me hide" id="guest"><button class="sm" data-auth="login">Se connecter</button><button class="btn sm-btn" data-auth="signup">Créer un compte</button></div>
+    <div class="me hide" id="me"><span><span class="lbl">Connecté : </span><b id="meName"></b></span><button class="sm sound" id="soundBtn" aria-pressed="true" aria-label="Son des notifications">Son</button><button class="sm" id="logout">Déconnexion</button></div>
   </div>
 </header>
 
@@ -387,7 +409,7 @@ body.dock-on .top .wrap,body.dock-on main.wrap{max-width:1180px}
     <div class="field"><label for="lw">Mot de passe</label><input id="lw" type="password" autocomplete="current-password" required></div>
     <button class="btn" type="submit">Se connecter</button>
     <ul class="errs" id="loginErr"></ul>
-    <p class="note">Pas encore de compte ? Va dans l'onglet <b>Créer un compte</b>.</p>
+    <p class="note">Pas encore de compte ? <button type="button" class="act" data-auth="signup">Créer un compte</button></p>
   </form>
 </section>
 
@@ -398,6 +420,7 @@ body.dock-on .top .wrap,body.dock-on main.wrap{max-width:1180px}
     <div class="field"><label for="sw">Mot de passe</label><input id="sw" type="password" autocomplete="new-password" required><small>6 caractères minimum.</small></div>
     <div class="field"><label for="sw2">Confirmer le mot de passe</label><input id="sw2" type="password" autocomplete="new-password" required></div>
     <button class="btn" type="submit">Créer mon compte</button>
+    <p class="note">Déjà un compte ? <button type="button" class="act" data-auth="login">Se connecter</button></p>
     <ul class="errs" id="signupErr"></ul>
     <p class="note">Aucune adresse e-mail n'est demandée : garde bien ton mot de passe. En cas d'oubli, un admin peut le réinitialiser.</p>
   </form>
@@ -498,10 +521,11 @@ body.dock-on .top .wrap,body.dock-on main.wrap{max-width:1180px}
 
 <section id="v-free" class="hide">
   <div class="freebox">
-    <div class="panel"><h2>Lancer un défi</h2>
+    <div class="panel guestonly"><h2>Défie les autres joueurs</h2><p style="color:var(--mut);margin:0 0 14px">Crée un compte pour lancer des drafts libres contre n'importe quel joueur, sans attendre un tournoi. En attendant, tu peux regarder les défis en cours.</p><button class="btn" data-auth="signup">Créer un compte</button> <button class="act" data-auth="login">J'ai déjà un compte</button></div>
+    <div class="panel useronly"><h2>Lancer un défi</h2>
       <p style="color:var(--mut);margin:0 0 12px">Choisis un joueur : une salle de draft s'ouvre pour vous deux et il reçoit un message privé. Ordre en serpent A, B, B, A puis A, B, B, A, avec toutes les cartes du jeu.</p>
       <input type="search" id="fq" placeholder="Chercher un joueur" aria-label="Chercher un joueur à défier"><div class="found" id="ffound"></div><p class="errs" id="ferr"></p></div>
-    <div class="panel"><h2>Mes défis</h2><div class="matches" id="fmine"></div></div>
+    <div class="panel useronly"><h2>Mes défis</h2><div class="matches" id="fmine"></div></div>
   </div>
   <div class="panel"><h2>Défis en cours sur le site</h2><div class="matches" id="fall"></div></div>
 </section>
@@ -512,8 +536,8 @@ body.dock-on .top .wrap,body.dock-on main.wrap{max-width:1180px}
   <div class="seq" id="seq"></div>
   <div class="sides" id="sides"></div>
   <div class="picker">
-    <h2>Cartes disponibles</h2>
-    <div class="filters"><input type="search" id="mq" placeholder="Carte, capacité ou passif" aria-label="Chercher une carte"></div>
+    <div class="mbar"><h2>Cartes disponibles</h2><span id="turn2"></span></div>
+    <div class="filters" id="mfilters"><input type="search" id="mq" placeholder="Carte, capacité ou passif" aria-label="Chercher une carte"></div>
     <div class="grid" id="mgrid"></div>
   </div>
   <div class="confirm hide" id="mconfirm"><span id="mconfirmTxt"></span><button class="btn" id="mgo"></button><button class="btn ghost" id="mcancel">Annuler</button><span class="errs" id="merr"></span></div>
@@ -533,6 +557,7 @@ body.dock-on .top .wrap,body.dock-on main.wrap{max-width:1180px}
   <div class="seg dock-modes" id="chatModes"><button type="button" data-m="public" aria-pressed="true">Général</button><button type="button" data-m="dm" aria-pressed="false">Privés</button><button type="button" data-m="tour" aria-pressed="false">Tournois</button></div>
   <div class="chans" id="chans"></div>
   <div class="pane" id="pane"><div class="pane-h"><button class="sm hide" id="dmBack">Conversations</button><h3 id="paneTitle">Général</h3></div><div class="msgs" id="msgs" aria-live="polite"></div>
+    <p class="send-guest">Connecte-toi pour écrire. <button class="act" data-auth="login">Se connecter</button></p>
     <form class="send" id="sendForm"><textarea id="msgIn" maxlength="1000" placeholder="Écris un message" aria-label="Message"></textarea><button class="btn" type="submit">Envoyer</button></form></div>
 </aside>
 <button class="dock-tab hide" id="dockOpen" aria-label="Ouvrir le chat">Chat<span class="dot hide" id="dockDot"></span></button>
@@ -588,13 +613,14 @@ function writeDateFR(iso){if(!iso){$("tDay").value="";$("tTime").value="";return
 const isPast=t=>!!t.starts_at&&new Date(t.starts_at).getTime()<Date.now()-6*3600e3;
 
 const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
-const S={tab:"login",view:"login",back:"list",session:null,profile:null,tours:[],names:new Map(),myEntries:new Map(),cur:null,
+const S={tab:"list",view:"list",back:"list",session:null,profile:null,tours:[],names:new Map(),myEntries:new Map(),cur:null,
   decks:[[],[]],active:0,el:"",q:"",rq:"",aq:"",regs:[],profiles:[],fiche:null,editId:null,
   form:{decks:2,draft:false,dup:false,reqOn:false,rarOn:false,banOn:false,ban:[],pub:true,inv:new Set(),invQ:""},myInvites:new Set(),
   match:null,matches:[],freeNew:0,fq:"",bracket:null,draftEntries:[],pending:null,mq:"",chat:{mode:"public",ch:"public",dms:[],unread:new Map(),dmQ:""}};
 const admin=()=>!!(S.profile?.is_admin&&!S.profile?.blocked);
 const orga=()=>!!((S.profile?.is_organizer||S.profile?.is_admin)&&!S.profile?.blocked);
-const canManage=t=>admin()||(orga()&&t?.organizer_id===S.session?.user.id);
+const myId=()=>S.session?.user?.id||null;
+const canManage=t=>admin()||(orga()&&t?.organizer_id===myId());
 const errList=(el,arr)=>{$(el).innerHTML=arr.map(x=>`<li>${esc(x)}</li>`).join("");};
 
 /* ---------- carte ---------- */
@@ -623,29 +649,32 @@ const bannedLine=t=>t.banned_cards?.length?`Cartes bannies : ${t.banned_cards.ma
 
 /* ---------- navigation ---------- */
 function tabsFor(){
-  if(!S.session)return [["login","Connexion"],["signup","Créer un compte"]];
-  const t=[["list","Tournois à venir"],["past","Tournois passés"],["free","Draft"+(S.freeNew?` <span class="dot">${S.freeNew}</span>`:"")]];t.push(["stats","Statistiques"]);if(orga())t.push(["orga","Organiser"]);if(admin())t.push(["admin","Administration"]);return t;
+  const t=[["list","Tournois à venir"],["past","Tournois passés"],["free","Draft"+(S.freeNew?` <span class="dot">${S.freeNew}</span>`:"")]];t.push(["stats","Statistiques"]);if(!S.session)return t;if(orga())t.push(["orga","Organiser"]);if(admin())t.push(["admin","Administration"]);return t;
 }
 function renderChrome(){
-  const t=tabsFor();if(!t.some(x=>x[0]===S.tab)){S.tab=t[0][0];S.view=S.tab;}
-  $("tabs").innerHTML=t.map(([k,l])=>`<button role="tab" data-tab="${k}" aria-selected="${S.tab===k}">${l}</button>`).join("");
+  const t=tabsFor();if(!t.some(x=>x[0]===S.tab)&&!["login","signup"].includes(S.view)){S.tab=t[0][0];S.view=S.tab;}
+  requestAnimationFrame(tabFade);$("tabs").innerHTML=t.map(([k,l])=>`<button role="tab" data-tab="${k}" aria-selected="${S.tab===k}">${l}</button>`).join("");
+  $("tabs").querySelector("[aria-selected=true]")?.scrollIntoView({inline:"nearest",block:"nearest"});
   for(const v of ["login","signup","list","entry","decks","orga","admin","draft","match","bracket","free","stats"])$("v-"+v).classList.toggle("hide",v!==S.view);
-  $("me").classList.toggle("hide",!S.session);
+  $("me").classList.toggle("hide",!S.session);$("guest").classList.toggle("hide",!!S.session||S.boot!==true);
   $("meName").textContent=S.profile?S.profile.pseudo+(admin()?" (admin)":orga()?" (organisateur)":""):"";
   let st="";const t2=S.cur&&["entry","decks","draft","bracket"].includes(S.view)||(S.view==="match"&&S.match?.tournament_id)?S.cur:null;
   if(t2)st=`<span class="${t2.open?"on":"off"}">Inscriptions ${t2.open?"ouvertes":"fermées"}</span>`+(t2.deck_count>0?`<span class="cy">Decks ${t2.visible?"visibles":"masqués"}</span>`:"");
-  else if(S.session){const o=S.tours.filter(x=>x.open).length;st=`<span class="cy">${plural(o,"tournoi")} ouvert${o>1?"s":""} aux inscriptions</span>`;}
+  else{const o=S.tours.filter(x=>x.open).length;st=`<span class="cy">${plural(o,"tournoi")} ouvert${o>1?"s":""} aux inscriptions</span>`;}
   if(S.profile?.blocked)st+=`<span class="off">Compte bloqué</span>`;
   else if(S.profile&&S.profile.can_register===false)st+=`<span class="off">Inscription non autorisée</span>`;
   $("status").innerHTML=st;
   renderDock();
 }
+function tabFade(){const e=$("tabs");e.classList.toggle("more",e.scrollLeft+e.clientWidth<e.scrollWidth-4);}
+$("tabs").addEventListener("scroll",tabFade);addEventListener("resize",tabFade);
 function go(view,tab){S.view=view;if(tab==="list"&&S.tab==="past")tab="past";if(tab)S.tab=tab;renderChrome();
   if(view==="list")renderList();if(view==="entry")renderEntry();if(view==="decks")loadRegs();if(view==="orga")renderOrga();if(view==="admin")loadAdmin();
   if(view==="draft")loadDraft();if(view==="match")renderMatch();if(view==="bracket")renderBracket();if(view==="stats")loadStats();if(view==="free"){S.freeNew=0;renderChrome();loadFree();}
   if(view!=="match")stopMatch();
   window.scrollTo({top:0});}
 $("tabs").addEventListener("click",e=>{const b=e.target.closest("[data-tab]");if(!b)return;const k=b.dataset.tab;S.tab=k;go(k==="past"?"list":k);if(k==="list"||k==="past"||k==="orga")loadTours();});
+document.addEventListener("click",e=>{const a=e.target.closest("[data-auth]");if(!a)return;S.tab="";go(a.dataset.auth);});
 document.addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(!b)return;const v=b.dataset.go==="back"?S.back:b.dataset.go;go(v,v==="orga"?"orga":"list");});
 
 /* ---------- comptes ---------- */
@@ -679,16 +708,17 @@ async function onSession(session){
   if(session){
     const {data}=await sb.from("profiles").select("*").eq("id",session.user.id).maybeSingle();S.profile=data;
     await loadTours();S.tab="list";S.view="list";startChat();
-  }else{S.tab="login";S.view="login";stopChat();stopMatch();}
+  }else{const wasIn=S.boot;S.myInvites=new Set();stopMatch();if(wasIn||!["login","signup"].includes(S.view)){S.tab="list";S.view="list";}await loadTours();startChat();}
+  S.boot=true;
   renderChrome();if(S.view==="list")renderList();
 }
 async function loadTours(){
-  if(!S.session)return;
+  const none=Promise.resolve({data:[]}),me0=myId();
   const [{data:t},{data:p},{data:me},{data:inv}]=await Promise.all([
     sb.from("tournaments").select("*").order("created_at",{ascending:false}),
     sb.from("profiles").select("id,pseudo"),
-    sb.from("entries").select("*").eq("user_id",S.session.user.id),
-    sb.from("tournament_invites").select("tournament_id").eq("user_id",S.session.user.id)]);
+    me0?sb.from("entries").select("*").eq("user_id",me0):none,
+    me0?sb.from("tournament_invites").select("tournament_id").eq("user_id",me0):none]);
   S.myInvites=new Set((inv||[]).map(x=>x.tournament_id));
   S.tours=t||[];S.names=new Map((p||[]).map(x=>[x.id,x.pseudo]));S.myEntries=new Map((me||[]).map(x=>[x.tournament_id,x]));
   if(S.cur)S.cur=S.tours.find(x=>x.id===S.cur.id)||null;
@@ -704,19 +734,20 @@ function renderList(){
   const card=t=>{const mine=S.myEntries.get(t.id),mg=canManage(t);
     const invited=!t.invite_only||S.myInvites.has(t.id);
     const can=t.open&&invited&&!S.profile?.blocked&&S.profile?.can_register!==false;
-    const state=mine?`<span class="state me">Tu es inscrit</span>`:!invited?`<span class="state off">Sur invitation, tu ne fais pas partie des participants</span>`:`<span class="state ${t.open?"on":"off"}">Inscriptions ${t.open?"ouvertes":"fermées"}</span>`;
+    const state=isPast(t)?`<span class="state done">Terminé</span>`:mine?"":!invited?`<span class="state off">Sur invitation, tu ne fais pas partie des participants</span>`:`<span class="state ${t.open?"on":"off"}">Inscriptions ${t.open?"ouvertes":"fermées"}</span>`;
     const p=t.starts_at?dParts(t.starts_at):null;
     return `<article class="tour${isPast(t)?" past":""}"><div class="when">${p?`<span class="wd">${esc(p.wd)}</span><span class="d">${esc(p.d)}</span><span class="m">${esc(p.m)}</span><span class="h">${esc(p.h)}</span>`:`<span class="wd">Date</span><span class="d">?</span><span class="m">à définir</span>`}</div><div class="body">
       <header><h3>${esc(t.name)}</h3><span class="by">Organisé par ${esc(S.names.get(t.organizer_id)||"?")}</span>${state}</header>
-      ${t.starts_at?`<p class="datefull">${esc(dateLong(t.starts_at))}${isPast(t)?" (passé)":""}</p>`:""}
+      ${champOf(t)?`<p class="champline">Vainqueur : <b>${esc(pname(champOf(t)))}</b></p>`:""}
       ${t.description?`<p class="desc">${esc(t.description)}</p>`:""}<ul class="rules">${rulesList(t)}</ul>${t.banned_cards?.length?`<p class="banned">${esc(bannedLine(t))}</p>`:""}
-      <div class="row">${can?`<button class="btn" data-enter="${t.id}">${mine?(t.deck_count?"Modifier mon inscription":"Mon inscription"):"M'inscrire"}</button>`:mine?`<button class="btn ghost" data-enter="${t.id}">Voir mon inscription</button>`:""}
-      ${t.format==="draft"?`<button class="btn ghost" data-draft="${t.id}">Salles de draft</button>`:""}
-      ${t.visible||mg?`<button class="btn ghost" data-see="${t.id}">${t.deck_count?"Voir les decks inscrits":"Voir les inscrits"}</button>`:""}
-      ${t.bracket_enabled&&(t.bracket||mg)?`<button class="btn ghost" data-bracket="${t.id}">Bracket</button>`:""}
-      <button class="btn ghost" data-tchat="${t.id}">Chat du tournoi</button></div>
-      ${mg?`<div class="quick"><span>Inscriptions <b>${t.open?"ouvertes":"fermées"}</b></span><button class="sm" data-qt="open" data-id="${t.id}">${t.open?"Fermer les inscriptions":"Ouvrir les inscriptions"}</button>
-        ${t.deck_count?`<span>Decks des joueurs <b>${t.visible?"visibles par tous":"masqués"}</b></span><button class="sm" data-qt="visible" data-id="${t.id}">${t.visible?"Masquer les decks":"Afficher les decks à tous"}</button>`:""}</div>`:""}</div></article>`;};
+      <div class="row">${!S.session&&t.open&&!isPast(t)&&!t.invite_only?`<button class="btn" data-auth="login">Se connecter pour s'inscrire</button>`:can?`<button class="btn" data-enter="${t.id}">${mine?(t.deck_count?"Modifier mon inscription":"Mon inscription"):"M'inscrire"}</button>`:mine?`<button class="act" data-enter="${t.id}">Mon inscription</button>`:""}
+      ${t.format==="draft"&&!isPast(t)?`<button class="${can||mine?"act":"btn"}" data-draft="${t.id}">Salles de draft</button>`:""}
+      ${t.bracket_enabled&&(t.bracket||mg)?`<button class="act" data-bracket="${t.id}">Bracket</button>`:""}
+      ${t.visible||mg?`<button class="act" data-see="${t.id}">${t.deck_count?"Decks inscrits":"Inscrits"}</button>`:""}
+      ${S.session?`<button class="act" data-tchat="${t.id}">Chat du tournoi</button>`:""}</div>
+      ${mg?`<div class="quick"><span class="qlbl">Gestion</span><label class="qsw"><button class="sw" role="switch" data-qt="open" data-id="${t.id}" aria-checked="${!!t.open}"></button>Inscriptions ouvertes</label>
+        ${t.deck_count?`<label class="qsw"><button class="sw" role="switch" data-qt="visible" data-id="${t.id}" aria-checked="${!!t.visible}"></button>Decks visibles par tous</label>`:""}</div>`:""}</div></article>`;};
+const champOf=t=>t.bracket?.rounds?.at(-1)?.[0]?.w||null;
   $("tours").innerHTML=mineL.length?`<h2 class="listhead">${showPast?"Tournois auxquels tu as participé":"Tes inscriptions"}</h2>`+mineL.map(card).join("")+(others.length?`<h2 class="listhead">${showPast?"Autres tournois passés":"Autres tournois"}</h2>`+others.map(card).join(""):""):others.map(card).join("");
 }
 $("tours").addEventListener("click",e=>{
@@ -753,17 +784,18 @@ const locked=(d,i)=>{const t=rule();return t.required_card&&S.decks[d][i]===t.re
 function renderEntry(){
   const t=S.cur;if(!t)return go("list","list");
   const mine=S.myEntries.get(t.id);
-  $("entryTitle").textContent=t.name+(t.starts_at?" — "+dateLong(t.starts_at):"");$("entryRules").innerHTML=rulesList(t);$("entryBanned").textContent=bannedLine(t);
+  $("entryTitle").innerHTML=esc(t.name)+(t.starts_at?`<small class="sub">${esc(dateLong(t.starts_at))}</small>`:"");$("entryRules").innerHTML=rulesList(t);$("entryBanned").textContent=bannedLine(t);
   const blocked=S.profile?.blocked,noReg=S.profile?.can_register===false||(t.invite_only&&!S.myInvites.has(t.id));
   let h="";
   if(blocked)h=`<div class="note warn">Ton compte est bloqué par un admin : tu ne peux pas t'inscrire.</div>`;
   else if(t.invite_only&&!S.myInvites.has(t.id))h=`<div class="note warn">Ce tournoi est sur invitation et tu ne fais pas partie des participants. Contacte l'organisateur.</div>`;
   else if(noReg)h=`<div class="note warn">Ton compte n'est pas autorisé à s'inscrire pour le moment. Contacte un organisateur.</div>`;
   else if(!t.open)h=`<div class="note warn">Les inscriptions à ce tournoi sont fermées.${mine?" Ton inscription reste enregistrée.":""}</div>`;
-  else if(mine)h=`<div class="note">Tu es inscrit (dernière modification le <b>${esc(fmt(mine.updated_at))}</b>). Tu peux encore modifier et revalider.</div>`;
+  else if(mine)h=t.deck_count?`<div class="note">Tu es inscrit (dernière modification le <b>${esc(fmt(mine.updated_at))}</b>). Tu peux encore modifier et revalider.</div>`:`<div class="note">Tu es inscrit depuis le <b>${esc(fmt(mine.updated_at))}</b>.${t.format==="draft"?" Les salles de draft s'ouvrent depuis la liste des tournois.":""}</div>`;
   $("formNote").innerHTML=h;
   const editable=t.open&&!blocked&&!noReg;
-  $("submit").textContent=mine?"Mettre à jour mon inscription":"Valider mon inscription";$("submit").disabled=!editable;$("reset").disabled=!editable;
+  $("submit").textContent=mine?"Mettre à jour mon inscription":"Valider mon inscription";$("submit").disabled=!editable;
+  $("submit").classList.toggle("hide",!!mine&&!t.deck_count);$("reset").disabled=!editable;
   $("leave").classList.toggle("hide",!mine||!t.open);
   const nd=t.deck_count;
   $("deckTable").classList.toggle("hide",!nd);$("picker").classList.toggle("hide",!nd);$("reset").classList.toggle("hide",!nd);
@@ -821,7 +853,7 @@ function validate(){const t=rule(),e=[];
 async function submit(){
   const e=validate();errList("errs",e);if(e.length)return;
   const t=rule();$("submit").disabled=true;$("saveMsg").textContent="Enregistrement…";
-  const {data,error}=await sb.from("entries").upsert({tournament_id:t.id,user_id:S.session.user.id,deck1:S.decks[0]||null,deck2:S.decks[1]||null,deck3:S.decks[2]||null},{onConflict:"tournament_id,user_id"}).select().maybeSingle();
+  const {data,error}=await sb.from("entries").upsert({tournament_id:t.id,user_id:myId(),deck1:S.decks[0]||null,deck2:S.decks[1]||null,deck3:S.decks[2]||null},{onConflict:"tournament_id,user_id"}).select().maybeSingle();
   $("submit").disabled=false;
   if(error){$("saveMsg").textContent="";return errList("errs",[/row-level security/i.test(error.message)?"Inscription refusée : inscriptions fermées, compte bloqué ou non autorisé.":error.message]);}
   S.myEntries.set(t.id,data);$("saveMsg").innerHTML=`<span class="okmsg">Inscription enregistrée ✓</span>`;renderEntry();
@@ -830,7 +862,7 @@ $("submit").addEventListener("click",submit);
 $("reset").addEventListener("click",()=>{const t=rule();S.decks=S.decks.map(()=>t.required_card?[t.required_card]:[]);S.active=0;errList("errs",[]);renderDecks();});
 $("leave").addEventListener("click",async e=>{const b=e.currentTarget;if(b.dataset.c!=="1"){b.dataset.c="1";b.textContent="Confirmer la désinscription";return;}
   b.dataset.c="";b.textContent="Me désinscrire";const t=rule();
-  const {error}=await sb.from("entries").delete().eq("tournament_id",t.id).eq("user_id",S.session.user.id);
+  const {error}=await sb.from("entries").delete().eq("tournament_id",t.id).eq("user_id",myId());
   if(error)return errList("errs",[error.message]);S.myEntries.delete(t.id);openEntry(t.id);$("saveMsg").innerHTML=`<span class="okmsg">Désinscription enregistrée</span>`;});
 $("decksBox").addEventListener("click",e=>{const rm=e.target.closest("[data-rm]");if(rm){e.stopPropagation();const[d,i]=rm.dataset.rm.split(":").map(Number);S.decks[d].splice(i,1);S.active=d;renderDecks();return;}
   const d=e.target.closest(".deck");if(d){S.active=+d.dataset.deck;const card=e.target.closest(".c[data-n]");renderDecks();if(card)openFiche(+card.dataset.n);}});
@@ -851,7 +883,7 @@ function renderRegs(){
   const list=S.regs.filter(r=>!q||r.pseudo.toLowerCase().includes(q)||r.decks.flat().some(n=>cname(n).toLowerCase().includes(q))).sort((a,b)=>a.pseudo.localeCompare(b.pseudo,"fr"));
   $("rcount").textContent=plural(S.regs.length,"inscrit");$("copy").classList.toggle("hide",!mg);
   const mini=a=>`<div class="mini">${a.map(n=>`<div class="c" data-n="${n}" style="${cardStyle(n)}" title="${esc(cardTitle(n))}">${cardInner(n)}</div>`).join("")}</div>`;
-  $("regs").innerHTML=list.length?list.map(r=>`<article class="reg"><header><h3>${esc(r.pseudo)}${r.user_id===S.session.user.id?" (toi)":""}</h3><time>${esc(fmt(r.updated_at))}</time>${mg?`<button class="sm danger" data-delreg="${esc(r.user_id)}">Supprimer l'inscription</button>`:""}</header>
+  $("regs").innerHTML=list.length?list.map(r=>`<article class="reg"><header><h3>${esc(r.pseudo)}${r.user_id===myId()?" (toi)":""}</h3><time>${esc(fmt(r.updated_at))}</time>${mg?`<button class="sm danger" data-delreg="${esc(r.user_id)}">Supprimer l'inscription</button>`:""}</header>
     ${r.decks.length?`<div class="rd" style="grid-template-columns:${r.decks.length===1?"minmax(0,560px)":`repeat(${Math.min(r.decks.length,2)},minmax(0,1fr))`}">${r.decks.map((d,i)=>`<div><span>${r.decks.length>1?"Deck "+(i+1):"Deck"}</span>${mini(d)}</div>`).join("")}</div>`:`<p class="empty" style="padding:0">Inscrit, sans deck.</p>`}</article>`).join("")
     :`<p class="empty">Aucune inscription pour l'instant.</p>`;
 }
@@ -883,7 +915,7 @@ function syncForm(){const f=S.form;
   $("tBanAdd").innerHTML=cardOpts("","Ajouter une carte à bannir");
   $("tBanList").innerHTML=f.ban.map(n=>`<button type="button" data-unban="${n}" aria-label="Retirer ${esc(cname(n))} des cartes bannies">${esc(cname(n))}</button>`).join("");
   $("tBracket").setAttribute("aria-checked",!!f.bracket);$("tPubOn").setAttribute("aria-checked",f.pub);$("tInvBox").classList.toggle("hide",f.pub);
-  const me=S.session?.user.id,q=f.invQ.trim().toLowerCase();
+  const me=myId(),q=f.invQ.trim().toLowerCase();
   const players=[...S.names].filter(([id])=>id!==me).sort((a,b)=>a[1].localeCompare(b[1],"fr"));
   $("tInvList").innerHTML=players.filter(([,n])=>!q||n.toLowerCase().includes(q)).map(([id,n])=>`<label><input type="checkbox" data-inv="${id}" ${f.inv.has(id)?"checked":""}>${esc(n)}</label>`).join("")||`<p class="empty" style="padding:8px">Aucun joueur trouvé.</p>`;
   $("tInvCount").textContent=`${plural(f.inv.size,"participant")} coché${f.inv.size>1?"s":""}`;
@@ -925,7 +957,7 @@ $("tForm").addEventListener("submit",async e=>{
   if(!f.pub&&!f.inv.size)er.push("Coche au moins un participant, ou rends l'inscription ouverte à tous.");
   if(er.length)return errList("tErr",er);
   const row={bracket_enabled:!!f.bracket,starts_at:startsAt,invite_only:!f.pub,format:f.draft&&!f.decks?"draft":"standard",name,description:$("tDesc").value.trim(),deck_count:f.decks,allow_duplicates:!!f.decks&&f.dup,required_card:req,required_rarity:rar,banned_cards:ban};
-  const q=S.editId?sb.from("tournaments").update(row).eq("id",S.editId).select().single():sb.from("tournaments").insert({...row,organizer_id:S.session.user.id,open:true,visible:false}).select().single();
+  const q=S.editId?sb.from("tournaments").update(row).eq("id",S.editId).select().single():sb.from("tournaments").insert({...row,organizer_id:myId(),open:true,visible:false}).select().single();
   const {data:saved,error}=await q;if(error)return errList("tErr",[error.message]);
   const del=await sb.from("tournament_invites").delete().eq("tournament_id",saved.id);
   if(del.error)return errList("tErr",["Tournoi enregistré, mais la liste des participants n'a pas pu être mise à jour : "+del.error.message]);
@@ -935,11 +967,11 @@ $("tForm").addEventListener("submit",async e=>{
 });
 async function renderOrga(){
   syncForm();
-  const list=S.tours.filter(t=>admin()||t.organizer_id===S.session.user.id);
+  const list=S.tours.filter(t=>admin()||t.organizer_id===myId());
   $("myToursTitle").textContent=admin()?"Tous les tournois":"Mes tournois";
   let counts=new Map();
   if(list.length){const {data}=await sb.from("entries").select("tournament_id").in("tournament_id",list.map(t=>t.id));(data||[]).forEach(r=>counts.set(r.tournament_id,(counts.get(r.tournament_id)||0)+1));}
-  $("myTours").innerHTML=list.length?list.map(t=>`<tr><td><b>${esc(t.name)}</b><br><small style="color:${t.starts_at?"var(--mut)":"var(--bad)"}">${t.starts_at?esc(dateLong(t.starts_at)):"Date à définir"}</small>${t.invite_only?`<br><small style="color:var(--cyan)">Sur invitation</small>`:""}${admin()&&t.organizer_id!==S.session.user.id?`<br><small style="color:var(--mut)">par ${esc(S.names.get(t.organizer_id)||"?")}</small>`:""}</td>
+  $("myTours").innerHTML=list.length?list.map(t=>`<tr><td><b>${esc(t.name)}</b><br><small style="color:${t.starts_at?"var(--mut)":"var(--bad)"}">${t.starts_at?esc(dateLong(t.starts_at)):"Date à définir"}</small>${t.invite_only?`<br><small style="color:var(--cyan)">Sur invitation</small>`:""}${admin()&&t.organizer_id!==myId()?`<br><small style="color:var(--mut)">par ${esc(S.names.get(t.organizer_id)||"?")}</small>`:""}</td>
     <td><button class="sw" role="switch" data-tog="open" data-id="${t.id}" aria-checked="${t.open}" aria-label="Inscriptions ouvertes pour ${esc(t.name)}"></button></td>
     <td>${t.deck_count?`<button class="sw" role="switch" data-tog="visible" data-id="${t.id}" aria-checked="${t.visible}" aria-label="Decks visibles pour ${esc(t.name)}"></button>`:`<span style="color:var(--mut)">${t.format==="draft"?"Draft":"Sans deck"}</span>`}</td>
     <td>${counts.get(t.id)||0}</td>
@@ -963,8 +995,8 @@ async function loadAdmin(){
   S.profiles=(profs||[]).map(p=>({...p,nb:cnt.get(p.id)||0}));renderAccounts();
 }
 function renderAccounts(){
-  const q=S.aq.trim().toLowerCase(),me=S.session.user.id;const list=S.profiles.filter(p=>!q||p.pseudo.toLowerCase().includes(q));
-  $("acount").textContent=`${plural(S.profiles.length,"compte")}, ${plural(S.profiles.filter(p=>p.is_organizer).length,"organisateur")}, ${S.profiles.filter(p=>p.can_register===false).length} non autorisé(s)`;
+  const q=S.aq.trim().toLowerCase(),me=myId();const list=S.profiles.filter(p=>!q||p.pseudo.toLowerCase().includes(q));
+  $("acount").textContent=`${plural(S.profiles.length,"compte")}, ${plural(S.profiles.filter(p=>p.is_organizer).length,"organisateur")}, ${(n=>`${n} non autorisé${n>1?"s":""}`)(S.profiles.filter(p=>p.can_register===false).length)} à s'inscrire`;
   $("accounts").innerHTML=list.map(p=>{const self=p.id===me;
     const st=p.blocked?`<span class="badge bl">Bloqué</span>`:p.is_admin?`<span class="badge ad">Admin</span>`:`<span class="badge">Joueur</span>`;
     return `<tr><td><b>${esc(p.pseudo)}</b>${self?" (toi)":""}</td><td>${st}</td>
@@ -1000,9 +1032,10 @@ async function loadDraft(){
   S.matches=m||[];S.draftEntries=(e||[]).map(x=>x.user_id).sort((a,b)=>pname(a).localeCompare(pname(b),"fr"));renderDraft();
 }
 function renderDraft(){
-  const t=S.cur,me=S.session.user.id,mg=canManage(t),reg=S.draftEntries.includes(me);
+  const t=S.cur,me=myId(),mg=canManage(t),reg=!!me&&S.draftEntries.includes(me);
   const opts=(ex)=>S.draftEntries.filter(id=>id!==ex).map(id=>`<option value="${id}">${esc(pname(id))}</option>`).join("");
-  if(S.draftEntries.length<2)$("newMatch").innerHTML=`<p class="note" style="margin:0">Il faut au moins deux inscrits pour ouvrir une salle.</p>`;
+  if(!me)$("newMatch").innerHTML=`<p class="note" style="margin:0">Connecte-toi pour ouvrir une salle de draft. Tu peux regarder les salles existantes.</p>`;
+  else if(S.draftEntries.length<2)$("newMatch").innerHTML=`<p class="note" style="margin:0">Il faut au moins deux inscrits pour ouvrir une salle.</p>`;
   else if(mg)$("newMatch").innerHTML=`<div class="field"><label for="ma">Joueur 1</label><select id="ma">${opts()}</select></div><div class="field"><label for="mb">Joueur 2</label><select id="mb">${opts()}</select></div><button class="btn" id="mnew">Ouvrir la salle</button>`;
   else if(reg)$("newMatch").innerHTML=`<div class="field"><label for="mb">Ton adversaire</label><select id="mb">${opts(me)}</select></div><button class="btn" id="mnew">Ouvrir la salle</button>`;
   else $("newMatch").innerHTML=`<p class="note" style="margin:0">Inscris-toi au tournoi pour ouvrir une salle de draft.</p>`;
@@ -1014,7 +1047,7 @@ function renderDraft(){
     :`<p class="empty">Aucune salle ouverte pour l'instant.</p>`;
 }
 $("newMatch").addEventListener("click",async e=>{if(!e.target.closest("#mnew"))return;
-  const me=S.session.user.id,a=$("ma")?.value||me,b=$("mb").value;
+  const me=myId(),a=$("ma")?.value||me,b=$("mb").value;
   if(!a||!b||a===b)return errList("draftErr",["Choisis deux joueurs différents."]);
   const {data,error}=await sb.from("matches").insert({tournament_id:S.cur.id,player_a:a,player_b:b}).select().single();
   if(error)return errList("draftErr",[error.message]);openRoom(data);});
@@ -1025,7 +1058,7 @@ $("matches").addEventListener("click",async e=>{
 $("draftReload").addEventListener("click",loadDraft);
 
 let matchSub=null,matchPoll=null;
-function openRoom(m){if(!m)return;S.match=m;if(!m.tournament_id)S.roomFrom="free";else S.roomFrom="draft";S.pending=null;S.mq="";$("mq").value="";go("match","list");
+function openRoom(m){if(!m)return;S.match=m;if(!m.tournament_id)S.roomFrom="free";else S.roomFrom="draft";S.pending=null;S.mq="";S.mel="";$("mq").value="";go("match","list");
   stopMatch();
   matchSub=sb.channel("match-"+m.id).on("postgres_changes",{event:"UPDATE",schema:"public",table:"matches",filter:`id=eq.${m.id}`},p=>{S.match=p.new;renderMatch();}).subscribe();
   matchPoll=setInterval(refreshMatch,6000);}
@@ -1035,7 +1068,7 @@ async function refreshMatch(){if(!S.match)return;const {data}=await sb.from("mat
 function matchState(m){const A=m.first_player,B=A===m.player_a?m.player_b:m.player_a,n=m.steps.length;
   const cur=n<8?SEQ[n]:null;return {A,B,n,act:cur?.[0],turn:cur?(cur[1]===0?A:B):null};}
 function renderMatch(){
-  const m=S.match;if(!m)return;const t=m.tournament_id?(S.tours.find(x=>x.id===m.tournament_id)||S.cur||{}):{},me=S.session.user.id,{A,B,n,act,turn}=matchState(m);
+  const m=S.match;if(!m)return;const t=m.tournament_id?(S.tours.find(x=>x.id===m.tournament_id)||S.cur||{}):{},me=myId(),{A,B,n,act,turn}=matchState(m);
   $("matchTitle").textContent=`${pname(m.player_a)} contre ${pname(m.player_b)}`;
   // animation du dernier coup et son quand le tour passe à moi
   const seen=S.seenSteps?.[m.id];S.seenSteps={...(S.seenSteps||{}),[m.id]:n};
@@ -1046,11 +1079,13 @@ function renderMatch(){
   t1.textContent=n>=8?"Draft terminé.":turn===me?`À toi de ${act==="ban"?"bannir":"choisir"} une carte.`:`${pname(turn)} doit ${act==="ban"?"bannir":"choisir"} une carte.`;
   $("seq").innerHTML=SEQ.map(([a,side],i)=>{const st=m.steps[i],who=side===0?A:B;
     return `<div class="${a}${i===n?" now":""}${fresh&&i===n-1?" fresh":""}"><span>${i+1}. ${a==="ban"?"Ban":"Pick"} de ${esc(pname(who))}</span>${st?`<b>${esc(cname(st.card))}</b>`:""}</div>`;}).join("");
-  const side=id=>{const mine=m.steps.filter(s=>s.by===id);const row=(arr,lbl)=>`<p class="lbl">${lbl}</p><div class="mini">${arr.length?arr.map(s=>`<div class="c${s.action==="ban"?" isban":""}${fx(s)}" data-n="${s.card}" style="${cardStyle(s.card)}">${cardInner(s.card)}</div>`).join(""):""}</div>`;
-    return `<div class="side${n<8&&turn===id?" active":""}${id===me?" you":""}"><h3>${esc(pname(id))}${id===A?" (commence)":""}${id===me?" (toi)":""}</h3>${row(mine.filter(s=>s.action==="pick"),"Cartes choisies")}${row(mine.filter(s=>s.action==="ban"),"Cartes bannies")}</div>`;};
+  const side=id=>{const mine=m.steps.filter(s=>s.by===id);const row=(arr,lbl)=>`<p class="lbl">${lbl}</p><div class="mini">${arr.map(s=>`<div class="c${s.action==="ban"?" isban":""}${fx(s)}" data-n="${s.card}" style="${cardStyle(s.card)}">${cardInner(s.card)}</div>`).join("")}${"<div class=\"slot\"></div>".repeat(Math.max(0,2-arr.length))}</div>`;
+    return `<div class="side${n<8&&turn===id?" active":""}${id===me?" you":""}"><h3>${esc(pname(id))}${id===me?"<small>Toi</small>":""}${id===A?"<small>Commence</small>":""}${n<8&&turn===id?`<small class="turn-b">${id===me?"À toi":"Son tour"}</small>`:""}</h3>${row(mine.filter(s=>s.action==="pick"),"Cartes choisies")}${row(mine.filter(s=>s.action==="ban"),"Cartes bannies")}</div>`;};
   $("sides").innerHTML=side(A)+side(B);
   const used=new Map(m.steps.map(s=>[s.card,s]));const q=S.mq.trim().toLowerCase();const myTurn=turn===me;
-  const pool=CARDS.filter(c=>(!t.required_rarity||c[3]===t.required_rarity)&&!t.banned_cards?.includes(c[0])&&(!q||c[1].toLowerCase().includes(q)||(DATA.get(c[0])?.search||"").includes(q)));
+  $("turn2").textContent=n>=8?"Draft terminé":myTurn?`À toi de ${act==="ban"?"bannir":"choisir"}`:`Au tour de ${pname(turn)}`;$("turn2").className=myTurn&&n<8?"mine":"";
+  $("mfilters").querySelectorAll("[data-mel]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.mel===(S.mel||"")));
+  const pool=CARDS.filter(c=>!used.has(c[0])&&(!S.mel||c[2]===S.mel)&&(!t.required_rarity||c[3]===t.required_rarity)&&!t.banned_cards?.includes(c[0])&&(!q||c[1].toLowerCase().includes(q)||(DATA.get(c[0])?.search||"").includes(q)));
   $("mgrid").innerHTML=pool.map(c=>{const n2=c[0],u=used.get(n2);
     const tag=u?`<span class="tag ${u.action==="ban"?"ban":"pick"}">${u.action==="ban"?"Bannie":"Choisie"} par ${esc(pname(u.by))}</span>`:S.pending===n2?`<span class="tag lock">Sélection</span>`:"";
     return `<div class="cell"><button class="c${S.pending===n2?" sel":""}${u?(u.action==="ban"?" isban":" ispick"):""}${u&&fresh&&fresh.card===n2?" just":""}" style="${cardStyle(n2)}" data-mc="${n2}" ${u||!myTurn?"disabled":""}>${cardInner(n2,{extra:tag})}</button><button class="info" data-info="${n2}" aria-label="Fiche de ${esc(c[1])}">?</button></div>`;}).join("");
@@ -1062,6 +1097,8 @@ $("mgrid").addEventListener("click",e=>{const i=e.target.closest("[data-info]");
   const b=e.target.closest("[data-mc]");if(!b||b.disabled)return;S.pending=+b.dataset.mc;errList("merr",[]);renderMatch();});
 $("sides").addEventListener("click",e=>{const c=e.target.closest(".c[data-n]");if(c)openFiche(+c.dataset.n);});
 $("mq").addEventListener("input",e=>{S.mq=e.target.value;renderMatch();});
+$("mfilters").insertAdjacentHTML("beforeend",`<button class="chip all" data-mel="" aria-pressed="true">Tous</button>`+Object.entries(EL).map(([k,v])=>`<button class="chip" data-mel="${k}" aria-pressed="false"><img src="${elIcon(k)}" alt="" onerror="this.remove()">${v[0]}</button>`).join(""));
+$("mfilters").addEventListener("click",e=>{const b=e.target.closest("[data-mel]");if(!b)return;S.mel=b.dataset.mel;renderMatch();});
 $("mcancel").addEventListener("click",()=>{S.pending=null;renderMatch();});
 $("mgo").addEventListener("click",async()=>{const card=S.pending;if(!card)return;$("mgo").disabled=true;
   const {error}=await sb.rpc("draft_move",{match:S.match.id,card});$("mgo").disabled=false;
@@ -1090,11 +1127,11 @@ async function renderBracket(){
   const total=br.rounds.length,champ=br.rounds[total-1][0].w;
   const row=(m,side,r,i)=>{const id=m[side],other=m[side==="a"?"b":"a"];
     if(!id)return `<span class="tbd">${r===0?"Exempt":"À venir"}</span>`;
-    const cls=m.w?(m.w===id?"win":"lose"):"";const me=S.session.user.id;
+    const cls=m.w?(m.w===id?"win":"lose"):"";const me=myId();
     const next=br.rounds[r+1]?.[Math.floor(i/2)];const can=m.a&&m.b&&(mg||([m.a,m.b].includes(me)&&!next?.w));
     return `<button class="${cls}" ${can?`data-bw="${r}:${i}:${id}"`:"disabled"} ${can?`title="Désigner ${esc(pname(id))} vainqueur"`:""}>${esc(pname(id))}${m.w===id?"<small>Vainqueur</small>":""}</button>`;};
   const cc=champ?await champCard(t,champ):null;
-  $("bracketBox").innerHTML=(!champ&&!mg&&br.rounds.some((rd,r)=>rd.some((m,i)=>m.a&&m.b&&!m.w&&[m.a,m.b].includes(S.session.user.id)))?`<p class="note">Ton match est prêt : après la partie, clique sur le nom du vainqueur pour le saisir.</p>`:"")+(champ?`<div class="vitrine">${cc?`<div class="c" data-n="${cc}" style="${cardStyle(cc)}" title="${esc(cardTitle(cc))}">${cardInner(cc,{big:true})}</div>`:""}<div><p>Vainqueur du tournoi</p><strong>${esc(pname(champ))}</strong>${cc?`<p>Avec ${esc(cname(cc))}</p>`:""}</div></div>`:mg?`<p class="note">Clique sur le nom du gagnant de chaque match pour le faire avancer. Un nouveau clic sur le même nom annule.</p>`:"")+
+  $("bracketBox").innerHTML=(!champ&&!mg&&br.rounds.some((rd,r)=>rd.some((m,i)=>m.a&&m.b&&!m.w&&[m.a,m.b].includes(myId())))?`<p class="note">Ton match est prêt : après la partie, clique sur le nom du vainqueur pour le saisir.</p>`:"")+(champ?`<div class="vitrine">${cc?`<div class="c" data-n="${cc}" style="${cardStyle(cc)}" title="${esc(cardTitle(cc))}">${cardInner(cc,{big:true})}</div>`:""}<div><p>Vainqueur du tournoi</p><strong>${esc(pname(champ))}</strong>${cc?`<p>Avec ${esc(cname(cc))}</p>`:""}</div></div>`:mg?`<p class="note">Clique sur le nom du gagnant de chaque match pour le faire avancer. Un nouveau clic sur le même nom annule.</p>`:"")+
     `<div class="bracket">${br.rounds.map((rd,r)=>`<div class="round"><h3>${roundName(r,total)}</h3>${rd.map((m,i)=>`<div class="bm">${row(m,"a",r,i)}${row(m,"b",r,i)}</div>`).join("")}</div>`).join("")}</div>`;
 }
 $("bGen").addEventListener("click",async e=>{const b=e.currentTarget,t=S.cur;const n=+b.dataset.n;
@@ -1135,7 +1172,7 @@ $("v-stats").addEventListener("click",e=>{const c=e.target.closest(".c[data-n]")
 
 /* ---------- sons discrets (synthétisés, désactivables) ---------- */
 let soundOn=true,actx=null;try{soundOn=localStorage.getItem("spamSound")!=="off";}catch(e){}
-function syncSound(){const b=$("soundBtn");b.setAttribute("aria-pressed",soundOn);b.textContent=soundOn?"Son activé":"Son coupé";}
+function syncSound(){const b=$("soundBtn");b.setAttribute("aria-pressed",soundOn);b.title=soundOn?"Son activé : clique pour le couper":"Son coupé : clique pour l'activer";}
 $("soundBtn").addEventListener("click",()=>{soundOn=!soundOn;try{localStorage.setItem("spamSound",soundOn?"on":"off");}catch(e){}syncSound();if(soundOn)ding("turn");});
 syncSound();
 function ding(kind){if(!soundOn)return;try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();if(actx.state==="suspended")actx.resume();
@@ -1146,12 +1183,14 @@ function ding(kind){if(!soundOn)return;try{actx=actx||new (window.AudioContext||
 
 /* ---------- onglet Draft : défis libres ---------- */
 async function loadFree(){
-  const me=S.session.user.id;
+  const me=myId();$("v-free").classList.toggle("guest",!me);
+  if(!me){const {data:all}=await sb.from("matches").select("*").is("tournament_id",null).order("created_at",{ascending:false}).limit(40);
+    S.freeMine=[];S.freeAll=(all||[]).filter(m=>m.steps.length<8).slice(0,15);return renderFree();}
   const [{data:mine},{data:all}]=await Promise.all([
     sb.from("matches").select("*").is("tournament_id",null).or(`player_a.eq.${me},player_b.eq.${me}`).order("created_at",{ascending:false}).limit(30),
     sb.from("matches").select("*").is("tournament_id",null).order("created_at",{ascending:false}).limit(40)]);
   S.freeMine=mine||[];S.freeAll=(all||[]).filter(m=>m.steps.length<8&&![m.player_a,m.player_b].includes(me)).slice(0,15);renderFree();}
-function freeRow(m,mine){const me=S.session.user.id,n=m.steps.length,{turn}=matchState(m);
+function freeRow(m,mine){const me=myId(),n=m.steps.length,{turn}=matchState(m);
   const opp=mine?(m.player_a===me?m.player_b:m.player_a):null;
   const st=n>=8?"Draft terminé":turn===me?`<b style="color:var(--cyan)">À toi de jouer</b> (étape ${n+1} sur 8)`:n?`Étape ${n+1} sur 8`:"Pas encore commencé";
   return `<div class="mrow"><h3>${mine?"Contre "+esc(pname(opp)):`${esc(pname(m.player_a))} contre ${esc(pname(m.player_b))}`}</h3><span class="st">${st}</span>
@@ -1159,11 +1198,11 @@ function freeRow(m,mine){const me=S.session.user.id,n=m.steps.length,{turn}=matc
 function renderFree(){
   $("fmine").innerHTML=S.freeMine?.length?S.freeMine.map(m=>freeRow(m,true)).join(""):`<p class="empty">Aucun défi pour l'instant. Défie un joueur à gauche.</p>`;
   $("fall").innerHTML=S.freeAll?.length?S.freeAll.map(m=>freeRow(m,false)).join(""):`<p class="empty">Aucun autre défi en cours.</p>`;}
-function renderFound(){const q=S.fq.trim().toLowerCase(),me=S.session.user.id;
+function renderFound(){const q=S.fq.trim().toLowerCase(),me=myId();
   const f=q?[...S.names].filter(([id,n])=>id!==me&&n.toLowerCase().includes(q)).slice(0,8):[];
   $("ffound").innerHTML=q?(f.length?f.map(([id,n])=>`<button data-chal="${id}">${esc(n)}<span style="color:var(--cyan)">Défier</span></button>`).join(""):`<p class="empty" style="padding:6px 0">Aucun joueur trouvé.</p>`):"";}
 $("fq").addEventListener("input",e=>{S.fq=e.target.value;renderFound();});
-$("ffound").addEventListener("click",async e=>{const b=e.target.closest("[data-chal]");if(!b)return;const me=S.session.user.id,opp=b.dataset.chal;errList("ferr",[]);
+$("ffound").addEventListener("click",async e=>{const b=e.target.closest("[data-chal]");if(!b)return;const me=myId(),opp=b.dataset.chal;errList("ferr",[]);
   const {data,error}=await sb.from("matches").insert({tournament_id:null,player_a:me,player_b:opp}).select().single();
   if(error)return errList("ferr",[error.message]);
   await sb.from("messages").insert({channel:dmCh(opp),body:`Je te défie en draft ! Ouvre l'onglet Draft pour rejoindre la salle.`});
@@ -1174,18 +1213,18 @@ document.addEventListener("click",async e=>{
   const {error}=await sb.from("matches").delete().eq("id",d.dataset.fdel);if(error)errList("ferr",[error.message]);loadFree();});
 let matchNew=null;
 function startMatchWatch(){if(matchNew)sb.removeChannel(matchNew);
-  matchNew=sb.channel("new-matches").on("postgres_changes",{event:"INSERT",schema:"public",table:"matches"},p=>{const m=p.new,me=S.session?.user.id;
+  matchNew=sb.channel("new-matches").on("postgres_changes",{event:"INSERT",schema:"public",table:"matches"},p=>{const m=p.new,me=myId();
     if(!me||m.created_by===me||![m.player_a,m.player_b].includes(me))return;
     if(S.view==="free")loadFree();else if(!m.tournament_id){S.freeNew++;renderChrome();}
     if(!m.tournament_id)ding("defi");
     if(m.tournament_id&&S.view==="draft")loadDraft();}).subscribe();}
 
 /* ---------- chat (panneau fixe à droite) ---------- */
-const dmCh=other=>"dm:"+[S.session.user.id,other].sort().join(":");
-const dmOther=ch=>ch.split(":").slice(1).find(x=>x!==S.session.user.id);
+const dmCh=other=>"dm:"+[myId(),other].sort().join(":");
+const dmOther=ch=>ch.split(":").slice(1).find(x=>x!==myId());
 const chTitle=ch=>ch==="public"?"Général":ch.startsWith("t:")?(S.tours.find(t=>"t:"+t.id===ch)?.name||"Tournoi"):pname(dmOther(ch));
 let dockOpen=(()=>{try{return localStorage.getItem("dock")!=="0"&&innerWidth>900}catch(e){return innerWidth>900}})();
-function renderDock(){const on=!!S.session;
+function renderDock(){const on=S.boot===true;$("dock").classList.toggle("guest",!S.session);
   $("dock").classList.toggle("hide",!on||!dockOpen);$("dockOpen").classList.toggle("hide",!on||dockOpen);
   document.body.classList.toggle("dock-on",on&&dockOpen);
   const un=[...S.chat.unread.values()].reduce((a,b)=>a+b,0);$("dockDot").textContent=un;$("dockDot").classList.toggle("hide",!un);}
@@ -1199,15 +1238,15 @@ function startChat(){stopChat();
 function stopChat(){if(chatSub){sb.removeChannel(chatSub);chatSub=null;}}
 function onMsg(m){
   if(dockOpen&&m.channel===S.chat.ch){if(!S.chatMsgs?.some(x=>x.id===m.id)){S.chatMsgs.push(m);renderMsgs(true);}return;}
-  if(m.sender===S.session?.user.id)return;
+  if(m.sender===myId())return;
   S.chat.unread.set(m.channel,(S.chat.unread.get(m.channel)||0)+1);
   if(m.channel.startsWith("dm:")&&!S.chat.dms.includes(m.channel))S.chat.dms.unshift(m.channel);
   renderDock();if(dockOpen){renderChans();modeDots();}}
 function modeDots(){const c=S.chat;$("chatModes").querySelectorAll("button").forEach(b=>{const n=[...c.unread].filter(([ch])=>b.dataset.m==="public"?ch==="public":b.dataset.m==="dm"?ch.startsWith("dm:"):ch.startsWith("t:")).reduce((a,[,v])=>a+v,0);
     b.setAttribute("aria-pressed",b.dataset.m===c.mode);b.innerHTML=({public:"Général",dm:"Privés",tour:"Tournois"})[b.dataset.m]+(n?` <span class="dot">${n}</span>`:"");});}
 async function openChat(){
-  if(!S.session)return;const c=S.chat;modeDots();
-  if(c.mode==="public")c.ch="public";const n=[...c.unread].filter(([ch])=>b.dataset.m==="public"?ch==="public":b.dataset.m==="dm"?ch.startsWith("dm:"):ch.startsWith("t:")).reduce((a,[,v])=>a+v,0);
+const c=S.chat;modeDots();
+  if(!S.session)c.mode="public";if(c.mode==="public")c.ch="public";
 
   if(c.mode==="tour"&&!c.ch.startsWith("t:"))c.ch=S.tours[0]?"t:"+S.tours[0].id:"";
   if(c.mode==="dm"){const {data}=await sb.from("messages").select("channel,created_at").like("channel","dm:%").order("created_at",{ascending:false}).limit(400);
@@ -1219,7 +1258,7 @@ function renderChans(){const c=S.chat,dot=ch=>c.unread.get(ch)?`<span class="dot
   if(c.mode==="public"){$("chans").innerHTML="";return;}
   if(c.mode==="tour"){$("chans").innerHTML=S.tours.length?`<select id="tourCh" aria-label="Salon du tournoi">${S.tours.map(t=>`<option value="t:${t.id}" ${c.ch==="t:"+t.id?"selected":""}>${esc(t.name)}${c.unread.get("t:"+t.id)?` (${c.unread.get("t:"+t.id)})`:""}</option>`).join("")}</select>`:`<p class="hint">Aucun tournoi.</p>`;return;}
   if(inDm){$("chans").innerHTML="";return;}
-  const q=c.dmQ.trim().toLowerCase(),me=S.session.user.id;
+  const q=c.dmQ.trim().toLowerCase(),me=myId();
   const found=q?[...S.names].filter(([id,n])=>id!==me&&n.toLowerCase().includes(q)).slice(0,8):[];
   $("chans").innerHTML=`<input type="search" id="dmQ" placeholder="Chercher un joueur à contacter" aria-label="Chercher un joueur à contacter" value="${esc(c.dmQ)}">`+
     (q?(found.length?found.map(([id,n])=>`<button data-ch="${dmCh(id)}">${esc(n)}</button>`).join(""):`<p class="hint">Aucun joueur trouvé.</p>`):
@@ -1235,15 +1274,15 @@ async function loadMsgs(){const ch=S.chat.ch;$("paneTitle").textContent=ch?chTit
   S.chat.unread.delete(ch);renderDock();
   const {data}=await sb.from("messages").select("*").eq("channel",ch).order("created_at",{ascending:false}).limit(100);
   if(S.chat.ch!==ch)return;S.chatMsgs=(data||[]).reverse();renderMsgs(true);modeDots();}
-function canDelMsg(m){const me=S.session.user.id;if(m.sender===me||admin())return true;
+function canDelMsg(m){const me=myId();if(m.sender===me||admin())return true;
   if(m.channel.startsWith("t:")){const t=S.tours.find(x=>"t:"+x.id===m.channel);return !!t&&t.organizer_id===me;}return false;}
-function renderMsgs(scroll){const me=S.session.user.id,box=$("msgs");
+function renderMsgs(scroll){const me=myId(),box=$("msgs");
   box.innerHTML=S.chatMsgs.length?S.chatMsgs.map(m=>`<div class="msg"><span class="who${m.sender===me?" me":""}">${esc(pname(m.sender))}</span><time>${esc(fmt(m.created_at))}</time>${canDelMsg(m)?`<button class="del" data-mdel="${m.id}">Supprimer</button>`:""}<p>${esc(m.body)}</p></div>`).join("")
     :`<p class="empty" style="padding:8px 0">Aucun message pour l'instant. Lance la conversation.</p>`;
   if(scroll)box.scrollTop=box.scrollHeight;}
 $("msgs").addEventListener("click",async e=>{const b=e.target.closest("[data-mdel]");if(!b)return;
   const {error}=await sb.from("messages").delete().eq("id",b.dataset.mdel);if(!error){S.chatMsgs=S.chatMsgs.filter(m=>String(m.id)!==b.dataset.mdel);renderMsgs();}});
-$("sendForm").addEventListener("submit",async e=>{e.preventDefault();const body=$("msgIn").value.trim();if(!body||!S.chat.ch)return;
+$("sendForm").addEventListener("submit",async e=>{e.preventDefault();if(!S.session)return;const body=$("msgIn").value.trim();if(!body||!S.chat.ch)return;
   $("msgIn").value="";const {data,error}=await sb.from("messages").insert({channel:S.chat.ch,body}).select().single();
   if(error){$("msgIn").value=body;$("msgs").insertAdjacentHTML("beforeend",`<p class="errs">Message non envoyé : ${esc(/row-level/i.test(error.message)?"compte bloqué ou salon non autorisé.":error.message)}</p>`);return;}
   if(!S.chatMsgs.some(m=>m.id===data.id)){S.chatMsgs.push(data);renderMsgs(true);}
@@ -1299,7 +1338,7 @@ fetch(CARDS_JSON).then(r=>r.ok?r.json():null).then(j=>{
 /* ---------- démarrage ---------- */
 sb.auth.onAuthStateChange((ev,session)=>{
   if(ev==="TOKEN_REFRESHED"||ev==="USER_UPDATED"){S.session=session;return;}
-  if(ev==="SIGNED_IN"&&S.session&&session&&S.session.user.id===session.user.id){S.session=session;return;}
+  if(ev==="SIGNED_IN"&&S.session&&session&&myId()===session.user.id){S.session=session;return;}
   setTimeout(()=>onSession(session),0);
 });
 renderChrome();
