@@ -1157,7 +1157,7 @@ async function renderBracket(){
   const t=S.cur;if(!t)return go("list","list");const mg=canManage(t);errList("bErr",[]);
   $("bracketTitle").textContent="Bracket : "+t.name;
   const {data:e}=await sb.from("entries").select("user_id").eq("tournament_id",t.id);const ids=(e||[]).map(x=>x.user_id);
-  const g=$("bGen");g.classList.toggle("hide",!mg);g.dataset.c="";g.textContent=t.bracket?"Régénérer le bracket":`Générer le bracket (${plural(ids.length,"inscrit")})`;g.dataset.n=ids.length;
+  const g=$("bGen");g.classList.toggle("hide",!mg||(isPast(t)&&!!t.bracket));g.dataset.c="";g.textContent=t.bracket?"Régénérer le bracket":`Générer le bracket (${plural(ids.length,"inscrit")})`;g.dataset.n=ids.length;
   const br=t.bracket;
   if(!br){$("bracketBox").innerHTML=`<p class="empty">${mg?"Le bracket n'est pas encore généré. Ferme les inscriptions, puis clique sur « Générer le bracket » : les joueurs sont placés au hasard, avec des exemptions si leur nombre n'est pas une puissance de 2.":"Le bracket n'est pas encore généré par l'organisateur."}</p>`;return;}
   const total=br.rounds.length,champ=br.rounds[total-1][0].w;
