@@ -452,7 +452,7 @@ td .dc{margin:2px 0 0}
   <div class="wrap">
     <a class="brand" href="./" id="home" aria-label="Retour aux tournois à venir"><h1><img src="https://spamgame.com/img/LogoSPAM.png" alt="SPAM" onerror="this.replaceWith('SPAM')"></h1><span>Tournois<small>Communautaires, non officiels</small></span></a>
     <div class="me hide" id="guest"><button class="sm" data-auth="login">Se connecter</button><button class="btn sm-btn" data-auth="signup">Créer un compte</button><button class="sm chathead" data-chatopen aria-label="Ouvrir le chat">Chat<span class="dot hide cdot"></span></button></div>
-    <div class="me hide" id="me"><span><span class="lbl">Connecté : </span><button type="button" class="mebtn" id="meName" title="Mon profil : Discord et mot de passe"></button></span><button class="sm sound" id="soundBtn" aria-pressed="true" aria-label="Son des notifications">Son</button><button class="sm chathead" data-chatopen aria-label="Ouvrir le chat">Chat<span class="dot hide cdot"></span></button><button class="sm" id="logout">Déconnexion</button></div>
+    <div class="me hide" id="me"><span><span class="lbl">Connecté : </span><button type="button" class="mebtn" id="meName" title="Mon profil : Discord, code ami et mot de passe"></button></span><button class="sm sound" id="soundBtn" aria-pressed="true" aria-label="Son des notifications">Son</button><button class="sm chathead" data-chatopen aria-label="Ouvrir le chat">Chat<span class="dot hide cdot"></span></button><button class="sm" id="logout">Déconnexion</button></div>
   </div>
 </header>
 
@@ -477,7 +477,8 @@ td .dc{margin:2px 0 0}
   <form class="auth" id="signupForm">
     <h2>Créer un compte</h2>
     <div class="field"><label for="sp">Pseudo</label><input id="sp" type="text" autocomplete="username" maxlength="20" required><small>3 à 20 caractères : lettres, chiffres, _ ou -.</small></div>
-    <div class="field"><label for="sd">Pseudo Discord <span class="opt">(facultatif)</span></label><input id="sd" type="text" maxlength="40" autocomplete="off" placeholder="exemple : arnaud ou Arnaud#1234"><small>Visible par les joueurs connectés, pour vous retrouver sur Discord.</small></div>
+    <div class="field"><label for="sd">Pseudo Discord <span class="opt">(facultatif)</span></label><input id="sd" type="text" maxlength="40" autocomplete="off" placeholder="exemple : arnaud ou Arnaud#1234"><small>Visible par les joueurs connectés, pour te retrouver sur Discord.</small></div>
+    <div class="field"><label for="sf">Code ami <span class="opt">(facultatif)</span></label><input id="sf" type="text" maxlength="40" autocomplete="off" placeholder="Ton code ami dans SPAM"><small>Visible par les joueurs connectés, pour t'ajouter en jeu.</small></div>
     <div class="field"><label for="sw">Mot de passe</label><input id="sw" type="password" autocomplete="new-password" required><small>6 caractères minimum.</small></div>
     <div class="field"><label for="sw2">Confirmer le mot de passe</label><input id="sw2" type="password" autocomplete="new-password" required></div>
     <button class="btn" type="submit">Créer mon compte</button>
@@ -612,7 +613,7 @@ td .dc{margin:2px 0 0}
 <section id="v-admin" class="hide">
   <div class="panel">
     <h2>Gestion des comptes</h2>
-    <div class="toolbar"><input type="search" id="aq" placeholder="Chercher un pseudo" aria-label="Chercher un pseudo" style="max-width:280px"><span class="count" id="acount"></span></div>
+    <div class="toolbar"><input type="search" id="aq" placeholder="Pseudo, Discord ou code ami" aria-label="Chercher un compte par pseudo, Discord ou code ami" style="max-width:280px"><span class="count" id="acount"></span></div>
     <div class="scroll"><table class="stack"><thead><tr><th>Pseudo</th><th>Statut</th><th>Organisateur</th><th>Peut s'inscrire</th><th>Tournois</th><th>Créé le</th><th>Actions</th></tr></thead><tbody id="accounts"></tbody></table></div>
     <p class="errs" id="adminErr"></p>
   </div>
@@ -630,8 +631,9 @@ td .dc{margin:2px 0 0}
 <dialog id="profil" aria-labelledby="profilTitle"><form class="pform" id="profilForm" method="dialog">
   <div class="phead"><h2 id="profilTitle">Mon profil</h2><button class="sm" type="button" id="profilClose">Fermer</button></div>
   <div class="field"><label for="pd">Pseudo Discord <span class="opt">(facultatif)</span></label><input id="pd" type="text" maxlength="40" autocomplete="off" placeholder="exemple : arnaud ou Arnaud#1234"><small>Visible par les joueurs connectés. Laisse vide pour le retirer.</small></div>
+  <div class="field"><label for="pf">Code ami <span class="opt">(facultatif)</span></label><input id="pf" type="text" maxlength="40" autocomplete="off" placeholder="Ton code ami dans SPAM"><small>Visible par les joueurs connectés. Laisse vide pour le retirer.</small></div>
   <ul class="errs" id="profilErr"></ul>
-  <div class="row"><button class="btn" type="submit" id="profilSave">Enregistrer le Discord</button></div>
+  <div class="row"><button class="btn" type="submit" id="profilSave">Enregistrer</button></div>
 </form>
 <form class="pform pw" id="pwForm">
   <h3>Changer de mot de passe</h3>
@@ -702,7 +704,8 @@ const admin=()=>!!(S.profile?.is_admin&&!S.profile?.blocked);
 const orga=()=>!!((S.profile?.is_organizer||S.profile?.is_admin)&&!S.profile?.blocked);
 const myId=()=>S.session?.user?.id||null;
 const discordOf=id=>S.discord?.get(id)||"";
-const discordTag=id=>discordOf(id)?`<span class="dc" title="Pseudo Discord">Discord : ${esc(discordOf(id))}</span>`:"";
+const fcodeOf=id=>S.fcode?.get(id)||"";
+const discordTag=id=>(discordOf(id)?`<span class="dc" title="Pseudo Discord">Discord : ${esc(discordOf(id))}</span>`:"")+(fcodeOf(id)?`<span class="dc" title="Code ami">Code ami : ${esc(fcodeOf(id))}</span>`:"");
 const canManage=t=>admin()||(orga()&&t?.organizer_id===myId());
 const errList=(el,arr)=>{$(el).innerHTML=arr.map(x=>`<li>${esc(x)}</li>`).join("");};
 
@@ -780,7 +783,7 @@ $("signupForm").addEventListener("submit",async e=>{
   if(w!==w2)er.push("Les deux mots de passe ne correspondent pas.");
   if(er.length)return errList("signupErr",er);
   const {data:free}=await sb.rpc("pseudo_available",{p});if(free===false)return errList("signupErr",["Ce pseudo est déjà pris."]);
-  const {data,error}=await sb.auth.signUp({email:toEmail(p),password:w,options:{data:{pseudo:p,discord:$("sd").value.trim()}}});
+  const {data,error}=await sb.auth.signUp({email:toEmail(p),password:w,options:{data:{pseudo:p,discord:$("sd").value.trim(),friend_code:$("sf").value.trim()}}});
   if(error)return errList("signupErr",[authMsg(error)]);
   if(!data.session)return errList("signupErr",["Compte créé mais pas encore actif : la confirmation par e-mail doit être désactivée dans Supabase."]);
   errList("signupErr",[]);$("signupForm").reset();
@@ -809,7 +812,9 @@ async function loadTours(){
     me0?sb.from("tournament_invites").select("tournament_id").eq("user_id",me0):none]);
   S.myInvites=new Set((inv||[]).map(x=>x.tournament_id));
   S.tours=t||[];S.names=new Map((p||[]).map(x=>[x.id,x.pseudo]));
-  if(me0){const {data:dc,error:de}=await sb.from("profiles").select("id,discord").not("discord","is",null);S.discord=new Map(de?[]:(dc||[]).map(x=>[x.id,x.discord]));}else S.discord=new Map();S.myEntries=new Map((me||[]).map(x=>[x.tournament_id,x]));
+  S.discord=new Map();S.fcode=new Map();
+  if(me0){const {data:dc,error:de}=await sb.from("profiles").select("id,discord").not("discord","is",null);if(!de)(dc||[]).forEach(x=>S.discord.set(x.id,x.discord));
+    const {data:fc,error:fe}=await sb.from("profiles").select("id,friend_code").not("friend_code","is",null);if(!fe)(fc||[]).forEach(x=>S.fcode.set(x.id,x.friend_code));}S.myEntries=new Map((me||[]).map(x=>[x.tournament_id,x]));
   if(S.cur)S.cur=S.tours.find(x=>x.id===S.cur.id)||null;
   renderChrome();if(S.view==="list")renderList();if(S.view==="orga")renderOrga();
 }
@@ -1087,11 +1092,11 @@ async function loadAdmin(){
   S.profiles=(profs||[]).map(p=>({...p,nb:cnt.get(p.id)||0}));renderAccounts();
 }
 function renderAccounts(){
-  const q=S.aq.trim().toLowerCase(),me=myId();const list=S.profiles.filter(p=>!q||p.pseudo.toLowerCase().includes(q)||(p.discord||"").toLowerCase().includes(q));
+  const q=S.aq.trim().toLowerCase(),me=myId();const list=S.profiles.filter(p=>!q||p.pseudo.toLowerCase().includes(q)||(p.discord||"").toLowerCase().includes(q)||(p.friend_code||"").toLowerCase().includes(q));
   $("acount").textContent=`${plural(S.profiles.length,"compte")}, ${plural(S.profiles.filter(p=>p.is_organizer).length,"organisateur")}, ${(n=>`${n} non autorisé${n>1?"s":""}`)(S.profiles.filter(p=>p.can_register===false).length)} à s'inscrire`;
   $("accounts").innerHTML=list.map(p=>{const self=p.id===me;
     const st=p.blocked?`<span class="badge bl">Bloqué</span>`:p.is_admin?`<span class="badge ad">Admin</span>`:`<span class="badge">Joueur</span>`;
-    return `<tr><td><b>${esc(p.pseudo)}</b>${self?" (toi)":""}${p.discord?`<br><span class="dc">Discord : ${esc(p.discord)}</span>`:""}</td><td>${st}</td>
+    return `<tr><td><b>${esc(p.pseudo)}</b>${self?" (toi)":""}${p.discord?`<br><span class="dc">Discord : ${esc(p.discord)}</span>`:""}${p.friend_code?`<br><span class="dc">Code ami : ${esc(p.friend_code)}</span>`:""}</td><td>${st}</td>
     <td><button class="sw" role="switch" data-act="orga" data-id="${p.id}" aria-checked="${!!p.is_organizer||p.is_admin}" ${p.is_admin?"disabled":""} aria-label="${esc(p.pseudo)} organisateur"></button></td>
     <td><button class="sw" role="switch" data-act="reg" data-id="${p.id}" aria-checked="${p.can_register!==false}" aria-label="Autoriser ${esc(p.pseudo)} à s'inscrire"></button></td>
     <td>${p.nb}</td><td>${esc(fmt(p.created_at))}</td>
@@ -1292,13 +1297,17 @@ function labelRows(tb){const ths=[...tb.closest("table").querySelectorAll("thead
 ["myTours","accounts"].forEach(id=>{const tb=$(id);new MutationObserver(()=>labelRows(tb)).observe(tb,{childList:true});});
 
 /* ---------- profil : pseudo Discord ---------- */
-$("meName").addEventListener("click",()=>{$("pd").value=discordOf(myId());errList("profilErr",[]);errList("pwErr",[]);$("pwForm").reset();$("pwUser").value=S.profile?.pseudo||"";$("profil").showModal();$("pd").focus();});
+$("meName").addEventListener("click",()=>{$("pd").value=discordOf(myId());$("pf").value=fcodeOf(myId());errList("profilErr",[]);errList("pwErr",[]);$("pwForm").reset();$("pwUser").value=S.profile?.pseudo||"";$("profil").showModal();$("pd").focus();});
 $("profilClose").addEventListener("click",()=>$("profil").close());
-$("profilForm").addEventListener("submit",async e=>{e.preventDefault();const v=$("pd").value.trim();
-  if(v&&(v.length<2||v.length>40))return errList("profilErr",["Le pseudo Discord doit faire de 2 à 40 caractères."]);
-  $("profilSave").disabled=true;const {error}=await sb.rpc("set_discord",{d:v});$("profilSave").disabled=false;
-  if(error)return errList("profilErr",[error.message]);
-  if(v)S.discord.set(myId(),v);else S.discord.delete(myId());$("profilErr").innerHTML=`<li class="okmsg" style="list-style:none;margin-left:-18px">${v?"Pseudo Discord enregistré.":"Pseudo Discord retiré."}</li>`;if(S.view==="decks")renderRegs();});
+$("profilForm").addEventListener("submit",async e=>{e.preventDefault();const v=$("pd").value.trim(),c=$("pf").value.trim(),er=[];
+  if(v&&(v.length<2||v.length>40))er.push("Le pseudo Discord doit faire de 2 à 40 caractères.");
+  if(c&&(c.length<2||c.length>40))er.push("Le code ami doit faire de 2 à 40 caractères.");
+  if(er.length)return errList("profilErr",er);
+  $("profilSave").disabled=true;
+  const [r1,r2]=await Promise.all([sb.rpc("set_discord",{d:v}),sb.rpc("set_friend_code",{c})]);$("profilSave").disabled=false;
+  const err=r1.error||r2.error;if(err)return errList("profilErr",[err.message]);
+  if(v)S.discord.set(myId(),v);else S.discord.delete(myId());if(c)S.fcode.set(myId(),c);else S.fcode.delete(myId());
+  $("profilErr").innerHTML=`<li class="okmsg" style="list-style:none;margin-left:-18px">Profil enregistré.</li>`;if(S.view==="decks")renderRegs();});
 
 $("pwForm").addEventListener("submit",async e=>{e.preventDefault();const p0=$("pw0").value,p1=$("pw1").value,p2=$("pw2").value,er=[];
   if(p1.length<6)er.push("Le nouveau mot de passe doit faire au moins 6 caractères.");
