@@ -385,6 +385,7 @@ body.dock-on .top .wrap,body.dock-on main.wrap{max-width:1180px}
 .dock.guest .send-guest{display:block}
 #v-free .guestonly{display:none}#v-free.guest .guestonly{display:block}#v-free.guest .useronly{display:none}
 #guest [aria-current]{box-shadow:inset 0 -3px 0 var(--cyan)}
+@media(max-width:600px){#guest{width:100%}#guest>*{flex:1}}
 .sm-btn{min-height:36px;padding:5px 14px;font-size:16px;--cut:6px}
 @media(max-width:600px){.me .lbl{display:none}.me{gap:8px;width:100%;justify-content:flex-end}.me>span{margin-right:auto}}
 .dock-tab{position:fixed;right:0;top:50%;transform:translateY(-50%);z-index:39;writing-mode:vertical-rl;border:0;background:var(--cyan);color:#0c0816;font:20px "Lilita One",system-ui,sans-serif;padding:18px 10px;display:flex;align-items:center;gap:8px}
@@ -603,7 +604,7 @@ const elIcon=e=>SPAM+"img/elements/"+e+".webp";
   // 7 symboles placés en quinconce, tournés et de tailles légèrement différentes
   const spots=[[60,70,46,-.25],[270,40,38,.35],[390,190,44,-.1],[170,210,52,.2],[40,330,40,.45],[300,350,48,-.4],[160,410,34,.1]];
   Promise.all(keys.map(k=>new Promise(r=>{const i=new Image();i.crossOrigin="anonymous";i.onload=()=>r(i);i.onerror=()=>r(null);i.src=elIcon(k);}))).then(imgs=>{
-    if(imgs.every(i=>!i))return;x.globalAlpha=.055;
+    if(imgs.every(i=>!i))return;x.globalAlpha=.045;
     spots.forEach(([px,py,sz,rot],n)=>{const i=imgs[n];if(!i)return;
       for(const [dx,dy] of [[0,0],[S0,0],[-S0,0],[0,S0],[0,-S0]]){x.save();x.translate(px+dx,py+dy);x.rotate(rot);x.filter="grayscale(1) brightness(1.6)";x.drawImage(i,-sz/2,-sz/2,sz,sz);x.restore();}});
     try{document.body.style.setProperty("--sigils",`url(${c.toDataURL("image/png")})`);}catch(e){}
@@ -760,7 +761,7 @@ function renderList(){
     const state=isPast(t)?`<span class="state done">Terminé</span>`:mine?"":!invited?`<span class="state off">Sur invitation, tu ne fais pas partie des participants</span>`:`<span class="state ${t.open?"on":"off"}">Inscriptions ${t.open?"ouvertes":"fermées"}</span>`;
     const p=t.starts_at?dParts(t.starts_at):null;
     return `<article class="tour${isPast(t)?" past":""}"><div class="when">${p?`<span class="wd">${esc(p.wd)}</span><span class="d">${esc(p.d)}</span><span class="m">${esc(p.m)}</span><span class="h">${esc(p.h)}</span>`:`<span class="wd">Date</span><span class="d">?</span><span class="m">à définir</span>`}</div><div class="body">
-      <header><h3>${esc(t.name)}</h3><span class="by">Organisé par ${esc(S.names.get(t.organizer_id)||"?")}</span>${state}</header>
+      <header><h3>${esc(t.name)}</h3>${S.names.get(t.organizer_id)?`<span class="by">Organisé par ${esc(S.names.get(t.organizer_id))}</span>`:""}${state}</header>
       ${champOf(t)?`<p class="champline">Vainqueur : <b>${esc(pname(champOf(t)))}</b></p>`:""}
       ${t.description?`<p class="desc">${esc(t.description)}</p>`:""}<ul class="rules">${rulesList(t)}</ul>${t.banned_cards?.length?`<p class="banned">${esc(bannedLine(t))}</p>`:""}
       <div class="row">${!S.session&&t.open&&!isPast(t)&&!t.invite_only?`<button class="btn" data-auth="login">Se connecter pour s'inscrire</button>`:can?`<button class="btn" data-enter="${t.id}">${mine?(t.deck_count?"Modifier mon inscription":"Mon inscription"):"M'inscrire"}</button>`:mine?`<button class="act" data-enter="${t.id}">Mon inscription</button>`:""}
