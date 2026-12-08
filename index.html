@@ -384,6 +384,7 @@ body.dock-on .top .wrap,body.dock-on main.wrap{max-width:1180px}
 .send-guest{display:none;margin:0;padding:12px 14px;border-top:1px solid var(--line);color:var(--mut)}
 .dock.guest .send-guest{display:block}
 #v-free .guestonly{display:none}#v-free.guest .guestonly{display:block}#v-free.guest .useronly{display:none}
+#guest [aria-current]{box-shadow:inset 0 -3px 0 var(--cyan)}
 .sm-btn{min-height:36px;padding:5px 14px;font-size:16px;--cut:6px}
 @media(max-width:600px){.me .lbl{display:none}.me{gap:8px;width:100%;justify-content:flex-end}.me>span{margin-right:auto}}
 .dock-tab{position:fixed;right:0;top:50%;transform:translateY(-50%);z-index:39;writing-mode:vertical-rl;border:0;background:var(--cyan);color:#0c0816;font:20px "Lilita One",system-ui,sans-serif;padding:18px 10px;display:flex;align-items:center;gap:8px}
@@ -675,6 +676,7 @@ function renderChrome(){
   requestAnimationFrame(tabFade);$("tabs").innerHTML=t.map(([k,l])=>`<button role="tab" data-tab="${k}" aria-selected="${S.tab===k}">${l}</button>`).join("");
   $("tabs").querySelector("[aria-selected=true]")?.scrollIntoView({inline:"nearest",block:"nearest"});
   for(const v of ["login","signup","list","entry","decks","orga","admin","draft","match","bracket","free","stats"])$("v-"+v).classList.toggle("hide",v!==S.view);
+  document.querySelectorAll("#guest [data-auth]").forEach(b=>b.toggleAttribute("aria-current",b.dataset.auth===S.view));
   document.body.classList.toggle("building",S.view==="entry"&&!!S.cur?.deck_count);
   $("me").classList.toggle("hide",!S.session);$("guest").classList.toggle("hide",!!S.session||S.boot!==true);
   $("meName").textContent=S.profile?S.profile.pseudo+(admin()?" (admin)":orga()?" (organisateur)":""):"";
@@ -995,7 +997,7 @@ async function renderOrga(){
   if(list.length){const {data}=await sb.from("entries").select("tournament_id").in("tournament_id",list.map(t=>t.id));(data||[]).forEach(r=>counts.set(r.tournament_id,(counts.get(r.tournament_id)||0)+1));}
   $("myTours").innerHTML=list.length?list.map(t=>`<tr><td><b>${esc(t.name)}</b><br><small style="color:${t.starts_at?"var(--mut)":"var(--bad)"}">${t.starts_at?esc(dateLong(t.starts_at)):"Date à définir"}</small>${t.invite_only?`<br><small style="color:var(--cyan)">Sur invitation</small>`:""}${admin()&&t.organizer_id!==myId()?`<br><small style="color:var(--mut)">par ${esc(S.names.get(t.organizer_id)||"?")}</small>`:""}</td>
     <td><button class="sw" role="switch" data-tog="open" data-id="${t.id}" aria-checked="${t.open}" aria-label="Inscriptions ouvertes pour ${esc(t.name)}"></button></td>
-    <td>${t.deck_count?`<button class="sw" role="switch" data-tog="visible" data-id="${t.id}" aria-checked="${t.visible}" aria-label="Decks visibles pour ${esc(t.name)}"></button>`:`<span style="color:var(--mut)">${t.format==="draft"?"Draft":"Sans deck"}</span>`}</td>
+    <td>${t.deck_count?`<button class="sw" role="switch" data-tog="visible" data-id="${t.id}" aria-checked="${t.visible}" aria-label="Decks visibles pour ${esc(t.name)}"></button>`:`<span style="color:var(--mut)">${t.format==="draft"?"Sans deck (draft)":"Sans deck"}</span>`}</td>
     <td>${counts.get(t.id)||0}</td>
     <td><div class="rowbtns"><button class="sm" data-tact="see" data-id="${t.id}">Voir les inscrits</button>${t.bracket_enabled?`<button class="sm" data-tact="bracket" data-id="${t.id}">Bracket</button>`:""}<button class="sm" data-tact="edit" data-id="${t.id}">Modifier</button><button class="sm danger" data-tact="del" data-id="${t.id}">Supprimer</button></div></td></tr>`).join("")
     :`<tr><td colspan="5" class="empty">Tu n'as pas encore créé de tournoi.</td></tr>`;
@@ -1191,7 +1193,8 @@ async function loadStats(){
   const nm=(ms||[]).length;
   $("statline").textContent=`Calculé sur ${plural(nm,"draft")} et ${plural(decks,"deck")} visible${decks>1?"s":""}. Les decks masqués par les organisateurs ne sont pas comptés.`;
   const list=(mp,unit)=>{const a=[...mp].sort((x,y)=>y[1]-x[1]||cname(x[0]).localeCompare(cname(y[0]),"fr")).slice(0,10);
-    return a.length?a.map(([n,k],i)=>`<li><span class="pos">${i+1}</span><div class="c" data-n="${n}" style="${cardStyle(n)}" title="${esc(cardTitle(n))}">${cardInner(n)}</div><span class="nm">${esc(cname(n))}</span><span class="ct">${k}<small>${unit}${k>1?"s":""}</small></span></li>`).join("")
+    const rk=a.map(([,k])=>1+a.filter(([,x])=>x>k).length);
+    return a.length?a.map(([n,k],i)=>`<li><span class="pos">${rk[i]}</span><div class="c" data-n="${n}" style="${cardStyle(n)}" title="${esc(cardTitle(n))}">${cardInner(n)}</div><span class="nm">${esc(cname(n))}</span><span class="ct">${k}<small>${unit}${k>1?"s":""}</small></span></li>`).join("")
       :`<li style="display:block;color:var(--mut)">Pas encore de données.</li>`;};
   $("stPick").innerHTML=list(P,"pick");$("stBan").innerHTML=list(B,"ban");$("stDeck").innerHTML=list(D,"deck");}
 $("statsReload").addEventListener("click",loadStats);
@@ -1223,11 +1226,13 @@ function freeRow(m,mine){const me=myId(),n=m.steps.length,{turn}=matchState(m);
   return `<div class="mrow"><h3>${mine?"Contre "+esc(pname(opp)):`${esc(pname(m.player_a))} contre ${esc(pname(m.player_b))}`}</h3><span class="st">${st}</span>
     <button class="${mine&&n<8?"btn":"sm"}" data-froom="${m.id}">${mine&&n<8?"Jouer":"Regarder"}</button>${mine&&!n?`<button class="sm danger" data-fdel="${m.id}">Annuler</button>`:""}</div>`;}
 function renderFree(){
+  if(myId())renderFound();
   $("fmine").innerHTML=S.freeMine?.length?S.freeMine.map(m=>freeRow(m,true)).join(""):`<p class="empty">Aucun défi pour l'instant. Défie un joueur à gauche.</p>`;
   $("fall").innerHTML=S.freeAll?.length?S.freeAll.map(m=>freeRow(m,false)).join(""):`<p class="empty">Aucun autre défi en cours.</p>`;}
 function renderFound(){const q=S.fq.trim().toLowerCase(),me=myId();
-  const f=q?[...S.names].filter(([id,n])=>id!==me&&n.toLowerCase().includes(q)).slice(0,8):[];
-  $("ffound").innerHTML=q?(f.length?f.map(([id,n])=>`<button data-chal="${id}">${esc(n)}<span style="color:var(--cyan)">Défier</span></button>`).join(""):`<p class="empty" style="padding:6px 0">Aucun joueur trouvé.</p>`):"";}
+  const all=[...S.names].filter(([id,n])=>id!==me&&(!q||n.toLowerCase().includes(q))).sort((a,b)=>a[1].localeCompare(b[1],"fr"));
+  const f=all.slice(0,q?8:6);
+  $("ffound").innerHTML=(q||f.length)?(f.length?(q?"":`<p class="hint" style="margin:4px 0;color:var(--mut)">Quelques joueurs du site</p>`)+f.map(([id,n])=>`<button data-chal="${id}">${esc(n)}<span style="color:var(--cyan)">Défier</span></button>`).join(""):`<p class="empty" style="padding:6px 0">Aucun joueur trouvé.</p>`):"";}
 $("fq").addEventListener("input",e=>{S.fq=e.target.value;renderFound();});
 $("ffound").addEventListener("click",async e=>{const b=e.target.closest("[data-chal]");if(!b)return;const me=myId(),opp=b.dataset.chal;errList("ferr",[]);
   const {data,error}=await sb.from("matches").insert({tournament_id:null,player_a:me,player_b:opp}).select().single();
