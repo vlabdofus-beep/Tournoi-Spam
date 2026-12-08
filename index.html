@@ -409,6 +409,13 @@ body.dock-on .top .wrap,body.dock-on main.wrap{max-width:1180px}
 .send .btn{padding:10px 14px;font-size:17px}
 #tBoBox{display:block!important;margin-top:10px;width:100%}#tBoBox.hide{display:none!important}#tBoBox label{display:block;font-weight:600;margin-bottom:6px}#tBoBox small{display:block!important;color:var(--mut);margin-top:6px;font-size:14px}
 .chathead{display:none}
+.dc{display:inline-block;font:600 14px "Barlow Semi Condensed",system-ui,sans-serif;color:#9aa4ff;margin-left:10px;vertical-align:2px}
+td .dc{margin:2px 0 0}
+.opt{color:var(--mut);font-weight:400}
+.mebtn{background:none;border:0;padding:0;color:var(--ink);font:inherit;font-weight:700;cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px}
+#profil{border:0;padding:0;background:var(--plum);color:var(--ink);max-width:min(460px,92vw);width:100%}
+#profil::backdrop{background:rgba(5,3,10,.7)}
+#profil .pform{padding:24px;display:block}#profil h2{margin-bottom:14px}#profil .row{display:flex;gap:10px;margin-top:14px}
 @media(max-width:900px){.dock-tab{display:none!important}.chathead{display:inline-flex;gap:6px;align-items:center;background:var(--cyan);color:#0c0816}#guest .chathead{flex:none}
   .top .me .sm,.top .me .sm-btn{font-size:14px;padding:5px 10px;white-space:nowrap}
   .me .role{display:none}
@@ -445,7 +452,7 @@ body.dock-on .top .wrap,body.dock-on main.wrap{max-width:1180px}
   <div class="wrap">
     <a class="brand" href="./" id="home" aria-label="Retour aux tournois à venir"><h1><img src="https://spamgame.com/img/LogoSPAM.png" alt="SPAM" onerror="this.replaceWith('SPAM')"></h1><span>Tournois<small>Communautaires, non officiels</small></span></a>
     <div class="me hide" id="guest"><button class="sm" data-auth="login">Se connecter</button><button class="btn sm-btn" data-auth="signup">Créer un compte</button><button class="sm chathead" data-chatopen aria-label="Ouvrir le chat">Chat<span class="dot hide cdot"></span></button></div>
-    <div class="me hide" id="me"><span><span class="lbl">Connecté : </span><b id="meName"></b></span><button class="sm sound" id="soundBtn" aria-pressed="true" aria-label="Son des notifications">Son</button><button class="sm chathead" data-chatopen aria-label="Ouvrir le chat">Chat<span class="dot hide cdot"></span></button><button class="sm" id="logout">Déconnexion</button></div>
+    <div class="me hide" id="me"><span><span class="lbl">Connecté : </span><button type="button" class="mebtn" id="meName" title="Mon profil"></button></span><button class="sm sound" id="soundBtn" aria-pressed="true" aria-label="Son des notifications">Son</button><button class="sm chathead" data-chatopen aria-label="Ouvrir le chat">Chat<span class="dot hide cdot"></span></button><button class="sm" id="logout">Déconnexion</button></div>
   </div>
 </header>
 
@@ -470,6 +477,7 @@ body.dock-on .top .wrap,body.dock-on main.wrap{max-width:1180px}
   <form class="auth" id="signupForm">
     <h2>Créer un compte</h2>
     <div class="field"><label for="sp">Pseudo</label><input id="sp" type="text" autocomplete="username" maxlength="20" required><small>3 à 20 caractères : lettres, chiffres, _ ou -.</small></div>
+    <div class="field"><label for="sd">Pseudo Discord <span class="opt">(facultatif)</span></label><input id="sd" type="text" maxlength="40" autocomplete="off" placeholder="exemple : arnaud ou Arnaud#1234"><small>Visible par les joueurs connectés, pour vous retrouver sur Discord.</small></div>
     <div class="field"><label for="sw">Mot de passe</label><input id="sw" type="password" autocomplete="new-password" required><small>6 caractères minimum.</small></div>
     <div class="field"><label for="sw2">Confirmer le mot de passe</label><input id="sw2" type="password" autocomplete="new-password" required></div>
     <button class="btn" type="submit">Créer mon compte</button>
@@ -619,6 +627,12 @@ body.dock-on .top .wrap,body.dock-on main.wrap{max-width:1180px}
     <form class="send" id="sendForm"><textarea id="msgIn" maxlength="1000" placeholder="Écris un message" aria-label="Message"></textarea><button class="btn" type="submit">Envoyer</button></form></div>
 </aside>
 <button class="dock-tab hide" id="dockOpen" aria-label="Ouvrir le chat">Chat<span class="dot hide" id="dockDot"></span></button>
+<dialog id="profil" aria-labelledby="profilTitle"><form class="pform" id="profilForm" method="dialog">
+  <h2 id="profilTitle">Mon profil</h2>
+  <div class="field"><label for="pd">Pseudo Discord <span class="opt">(facultatif)</span></label><input id="pd" type="text" maxlength="40" autocomplete="off" placeholder="exemple : arnaud ou Arnaud#1234"><small>Visible par les joueurs connectés. Laisse vide pour le retirer.</small></div>
+  <ul class="errs" id="profilErr"></ul>
+  <div class="row"><button class="btn" type="submit" id="profilSave">Enregistrer</button><button class="sm" type="button" id="profilClose">Fermer</button></div>
+</form></dialog>
 <dialog id="fiche" aria-labelledby="ficheTitle"><div class="fiche" id="ficheBody"></div></dialog>
 <p class="foot">Tournois organisés par la communauté, sans lien officiel avec l'éditeur. Illustrations et données des cartes : <a href="https://spamgame.com/spamdex">spamgame.com</a>.</p>
 </main>
@@ -678,6 +692,8 @@ const S={tab:"list",view:"list",back:"list",session:null,profile:null,tours:[],n
 const admin=()=>!!(S.profile?.is_admin&&!S.profile?.blocked);
 const orga=()=>!!((S.profile?.is_organizer||S.profile?.is_admin)&&!S.profile?.blocked);
 const myId=()=>S.session?.user?.id||null;
+const discordOf=id=>S.discord?.get(id)||"";
+const discordTag=id=>discordOf(id)?`<span class="dc" title="Pseudo Discord">Discord : ${esc(discordOf(id))}</span>`:"";
 const canManage=t=>admin()||(orga()&&t?.organizer_id===myId());
 const errList=(el,arr)=>{$(el).innerHTML=arr.map(x=>`<li>${esc(x)}</li>`).join("");};
 
@@ -755,7 +771,7 @@ $("signupForm").addEventListener("submit",async e=>{
   if(w!==w2)er.push("Les deux mots de passe ne correspondent pas.");
   if(er.length)return errList("signupErr",er);
   const {data:free}=await sb.rpc("pseudo_available",{p});if(free===false)return errList("signupErr",["Ce pseudo est déjà pris."]);
-  const {data,error}=await sb.auth.signUp({email:toEmail(p),password:w,options:{data:{pseudo:p}}});
+  const {data,error}=await sb.auth.signUp({email:toEmail(p),password:w,options:{data:{pseudo:p,discord:$("sd").value.trim()}}});
   if(error)return errList("signupErr",[authMsg(error)]);
   if(!data.session)return errList("signupErr",["Compte créé mais pas encore actif : la confirmation par e-mail doit être désactivée dans Supabase."]);
   errList("signupErr",[]);$("signupForm").reset();
@@ -783,7 +799,8 @@ async function loadTours(){
     me0?sb.from("entries").select("*").eq("user_id",me0):none,
     me0?sb.from("tournament_invites").select("tournament_id").eq("user_id",me0):none]);
   S.myInvites=new Set((inv||[]).map(x=>x.tournament_id));
-  S.tours=t||[];S.names=new Map((p||[]).map(x=>[x.id,x.pseudo]));S.myEntries=new Map((me||[]).map(x=>[x.tournament_id,x]));
+  S.tours=t||[];S.names=new Map((p||[]).map(x=>[x.id,x.pseudo]));
+  if(me0){const {data:dc,error:de}=await sb.from("profiles").select("id,discord").not("discord","is",null);S.discord=new Map(de?[]:(dc||[]).map(x=>[x.id,x.discord]));}else S.discord=new Map();S.myEntries=new Map((me||[]).map(x=>[x.tournament_id,x]));
   if(S.cur)S.cur=S.tours.find(x=>x.id===S.cur.id)||null;
   renderChrome();if(S.view==="list")renderList();if(S.view==="orga")renderOrga();
 }
@@ -947,7 +964,7 @@ function renderRegs(){
   const list=S.regs.filter(r=>!q||r.pseudo.toLowerCase().includes(q)||r.decks.flat().some(n=>cname(n).toLowerCase().includes(q))).sort((a,b)=>a.pseudo.localeCompare(b.pseudo,"fr"));
   $("rcount").textContent=plural(S.regs.length,"inscrit");$("copy").classList.toggle("hide",!mg);
   const mini=a=>`<div class="mini">${a.map(n=>`<div class="c" data-n="${n}" style="${cardStyle(n)}" title="${esc(cardTitle(n))}">${cardInner(n)}</div>`).join("")}</div>`;
-  $("regs").innerHTML=list.length?list.map(r=>`<article class="reg"><header><h3>${esc(r.pseudo)}${r.user_id===myId()?" (toi)":""}</h3><time>${esc(fmt(r.updated_at))}</time>${mg?`<button class="sm danger" data-delreg="${esc(r.user_id)}">Supprimer l'inscription</button>`:""}</header>
+  $("regs").innerHTML=list.length?list.map(r=>`<article class="reg"><header><h3>${esc(r.pseudo)}${r.user_id===myId()?" (toi)":""}${discordTag(r.user_id)}</h3><time>${esc(fmt(r.updated_at))}</time>${mg?`<button class="sm danger" data-delreg="${esc(r.user_id)}">Supprimer l'inscription</button>`:""}</header>
     ${r.decks.length?`<div class="rd" style="grid-template-columns:${r.decks.length===1?"minmax(0,560px)":`repeat(${Math.min(r.decks.length,2)},minmax(0,1fr))`}">${r.decks.map((d,i)=>`<div><span>${r.decks.length>1?"Deck "+(i+1):"Deck"}</span>${mini(d)}</div>`).join("")}</div>`:`<p class="empty" style="padding:0">Inscrit, sans deck.</p>`}</article>`).join("")
     :`<p class="empty">Aucune inscription pour l'instant.</p>`;
 }
@@ -1061,11 +1078,11 @@ async function loadAdmin(){
   S.profiles=(profs||[]).map(p=>({...p,nb:cnt.get(p.id)||0}));renderAccounts();
 }
 function renderAccounts(){
-  const q=S.aq.trim().toLowerCase(),me=myId();const list=S.profiles.filter(p=>!q||p.pseudo.toLowerCase().includes(q));
+  const q=S.aq.trim().toLowerCase(),me=myId();const list=S.profiles.filter(p=>!q||p.pseudo.toLowerCase().includes(q)||(p.discord||"").toLowerCase().includes(q));
   $("acount").textContent=`${plural(S.profiles.length,"compte")}, ${plural(S.profiles.filter(p=>p.is_organizer).length,"organisateur")}, ${(n=>`${n} non autorisé${n>1?"s":""}`)(S.profiles.filter(p=>p.can_register===false).length)} à s'inscrire`;
   $("accounts").innerHTML=list.map(p=>{const self=p.id===me;
     const st=p.blocked?`<span class="badge bl">Bloqué</span>`:p.is_admin?`<span class="badge ad">Admin</span>`:`<span class="badge">Joueur</span>`;
-    return `<tr><td><b>${esc(p.pseudo)}</b>${self?" (toi)":""}</td><td>${st}</td>
+    return `<tr><td><b>${esc(p.pseudo)}</b>${self?" (toi)":""}${p.discord?`<br><span class="dc">Discord : ${esc(p.discord)}</span>`:""}</td><td>${st}</td>
     <td><button class="sw" role="switch" data-act="orga" data-id="${p.id}" aria-checked="${!!p.is_organizer||p.is_admin}" ${p.is_admin?"disabled":""} aria-label="${esc(p.pseudo)} organisateur"></button></td>
     <td><button class="sw" role="switch" data-act="reg" data-id="${p.id}" aria-checked="${p.can_register!==false}" aria-label="Autoriser ${esc(p.pseudo)} à s'inscrire"></button></td>
     <td>${p.nb}</td><td>${esc(fmt(p.created_at))}</td>
@@ -1264,6 +1281,15 @@ $("bracketBox").addEventListener("click",e=>{const c=e.target.closest(".vitrine 
 function labelRows(tb){const ths=[...tb.closest("table").querySelectorAll("thead th")].map(h=>h.textContent);
   tb.querySelectorAll("tr").forEach(tr=>[...tr.children].forEach((td,i)=>{if(ths[i]&&!td.hasAttribute("colspan"))td.dataset.l=ths[i];}));}
 ["myTours","accounts"].forEach(id=>{const tb=$(id);new MutationObserver(()=>labelRows(tb)).observe(tb,{childList:true});});
+
+/* ---------- profil : pseudo Discord ---------- */
+$("meName").addEventListener("click",()=>{$("pd").value=discordOf(myId());errList("profilErr",[]);$("profil").showModal();$("pd").focus();});
+$("profilClose").addEventListener("click",()=>$("profil").close());
+$("profilForm").addEventListener("submit",async e=>{e.preventDefault();const v=$("pd").value.trim();
+  if(v&&(v.length<2||v.length>40))return errList("profilErr",["Le pseudo Discord doit faire de 2 à 40 caractères."]);
+  $("profilSave").disabled=true;const {error}=await sb.rpc("set_discord",{d:v});$("profilSave").disabled=false;
+  if(error)return errList("profilErr",[error.message]);
+  if(v)S.discord.set(myId(),v);else S.discord.delete(myId());$("profil").close();if(S.view==="decks")renderRegs();});
 
 /* ---------- statistiques ---------- */
 async function loadStats(){
