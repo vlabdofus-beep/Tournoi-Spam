@@ -233,6 +233,7 @@ select:focus{border-bottom-color:var(--cyan);outline:none}
 /* draft */
 .matches{display:grid;gap:10px}
 .mrow{display:flex;gap:10px 16px;flex-wrap:wrap;align-items:center;background:var(--plum);padding:12px 16px}
+.panel .mrow{background:var(--night)}
 .mrow h3{font-size:21px;margin-right:auto}
 .mrow .st{color:var(--mut)}
 .newmatch{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;margin-bottom:18px}
@@ -254,6 +255,24 @@ select:focus{border-bottom-color:var(--cyan);outline:none}
 .side .mini{grid-template-columns:repeat(4,minmax(0,96px));min-height:20px}
 .confirm{position:sticky;bottom:0;z-index:5;display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:#0c0816;padding:12px 16px;margin-top:12px;border-top:2px solid var(--cyan)}
 .tag.pick{background:var(--ok);color:#0c0816}
+/* bracket */
+.bracket{display:flex;gap:28px;overflow-x:auto;padding:4px 2px 16px}
+.round{display:flex;flex-direction:column;justify-content:space-around;gap:14px;min-width:200px}
+.round h3{font-size:19px;color:var(--mut);margin-bottom:4px}
+.bm{background:var(--plum);display:flex;flex-direction:column}
+.bm button,.bm span{display:flex;justify-content:space-between;align-items:center;gap:8px;border:0;background:none;color:var(--ink);text-align:left;padding:9px 12px;font-weight:600;font-size:16px;min-height:40px}
+.bm button+button,.bm span+span,.bm button+span,.bm span+button{border-top:1px solid var(--line)}
+.bm button:hover:not(:disabled){background:var(--raise)}
+.bm button:disabled{cursor:default}
+.bm .win{color:var(--cyan);box-shadow:inset 3px 0 0 var(--cyan)}
+.bm .lose{color:var(--mut);text-decoration:line-through}
+.bm .tbd{color:var(--mut);font-weight:400;font-style:italic}
+.champ{font:28px "Lilita One";color:var(--cyan);margin:0 0 16px}
+.freebox{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+@media(max-width:900px){.freebox{grid-template-columns:minmax(0,1fr)}}
+.found{display:flex;flex-direction:column;gap:2px;margin-top:6px}
+.found button{text-align:left;border:0;background:var(--night);color:var(--ink);padding:9px 12px;font-weight:600;display:flex;justify-content:space-between}
+.found button:hover{background:var(--raise)}
 /* chat : panneau fixe à droite */
 :root{--dock:360px}
 body.dock-on .top,body.dock-on main{margin-right:var(--dock)}
@@ -388,6 +407,7 @@ body.dock-on .top .wrap,body.dock-on main.wrap{max-width:1180px}
       <div>
         <div class="rule"><div class="tg"><p>Inscription ouverte à tous<small>Désactivée, seuls les joueurs que tu coches pourront s'inscrire.</small></p><button type="button" class="sw" id="tPubOn" role="switch" aria-checked="true" aria-label="Inscription ouverte à tous"></button></div>
           <div class="sub invites hide" id="tInvBox"><div class="head"><input type="search" id="tInvQ" placeholder="Chercher un joueur" aria-label="Chercher un joueur"><span id="tInvCount"></span><button type="button" class="sm" id="tInvAll">Tout cocher</button><button type="button" class="sm" id="tInvNone">Tout décocher</button></div><div class="checks" id="tInvList"></div></div></div>
+        <div class="rule"><div class="tg"><p>Bracket à élimination directe<small>Facultatif. Tu le génères à partir des inscrits, puis tu indiques les vainqueurs.</small></p><button type="button" class="sw" id="tBracket" role="switch" aria-checked="false" aria-label="Bracket à élimination directe"></button></div></div>
         <div class="rule" id="rDup"><div class="tg"><p>Autoriser plusieurs fois la même carte<small>Dans un deck et entre les decks.</small></p><button type="button" class="sw" id="tDup" role="switch" aria-checked="false" aria-label="Autoriser plusieurs fois la même carte"></button></div></div>
         <div class="rule" id="rReq"><div class="tg"><p>Imposer une carte<small>Elle sera dans chaque deck.</small></p><button type="button" class="sw" id="tReqOn" role="switch" aria-checked="false" aria-label="Imposer une carte"></button></div>
           <div class="sub hide" id="tReqBox"><select id="tReq" aria-label="Carte imposée"></select></div></div>
@@ -414,8 +434,24 @@ body.dock-on .top .wrap,body.dock-on main.wrap{max-width:1180px}
   <div class="matches" id="matches"></div>
 </section>
 
+<section id="v-bracket" class="hide">
+  <div class="backbar"><h2 id="bracketTitle"></h2><button class="sm hide" id="bGen"></button><button class="sm" data-go="back">Retour</button></div>
+  <p class="errs" id="bErr"></p>
+  <div id="bracketBox"></div>
+</section>
+
+<section id="v-free" class="hide">
+  <div class="freebox">
+    <div class="panel"><h2>Lancer un défi</h2>
+      <p style="color:var(--mut);margin:0 0 12px">Choisis un joueur : une salle de draft s'ouvre pour vous deux et il reçoit un message privé. Ordre en serpent A, B, B, A puis A, B, B, A, avec toutes les cartes du jeu.</p>
+      <input type="search" id="fq" placeholder="Chercher un joueur" aria-label="Chercher un joueur à défier"><div class="found" id="ffound"></div><p class="errs" id="ferr"></p></div>
+    <div class="panel"><h2>Mes défis</h2><div class="matches" id="fmine"></div></div>
+  </div>
+  <div class="panel"><h2>Défis en cours sur le site</h2><div class="matches" id="fall"></div></div>
+</section>
+
 <section id="v-match" class="hide">
-  <div class="backbar"><h2 id="matchTitle"></h2><button class="sm" data-go="draft">Retour aux salles</button></div>
+  <div class="backbar"><h2 id="matchTitle"></h2><button class="sm" id="matchBack">Retour</button></div>
   <p class="turn" id="turn"></p>
   <div class="seq" id="seq"></div>
   <div class="sides" id="sides"></div>
@@ -489,7 +525,7 @@ const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 const S={tab:"login",view:"login",back:"list",session:null,profile:null,tours:[],names:new Map(),myEntries:new Map(),cur:null,
   decks:[[],[]],active:0,el:"",q:"",rq:"",aq:"",regs:[],profiles:[],fiche:null,editId:null,
   form:{decks:2,draft:false,dup:false,reqOn:false,rarOn:false,banOn:false,ban:[],pub:true,inv:new Set(),invQ:""},myInvites:new Set(),
-  match:null,matches:[],draftEntries:[],pending:null,mq:"",chat:{mode:"public",ch:"public",dms:[],unread:new Map(),dmQ:""}};
+  match:null,matches:[],freeNew:0,fq:"",bracket:null,draftEntries:[],pending:null,mq:"",chat:{mode:"public",ch:"public",dms:[],unread:new Map(),dmQ:""}};
 const admin=()=>!!(S.profile?.is_admin&&!S.profile?.blocked);
 const orga=()=>!!((S.profile?.is_organizer||S.profile?.is_admin)&&!S.profile?.blocked);
 const canManage=t=>admin()||(orga()&&t?.organizer_id===S.session?.user.id);
@@ -522,15 +558,15 @@ const bannedLine=t=>t.banned_cards?.length?`Cartes bannies : ${t.banned_cards.ma
 /* ---------- navigation ---------- */
 function tabsFor(){
   if(!S.session)return [["login","Connexion"],["signup","Créer un compte"]];
-  const t=[["list","Tournois"]];if(orga())t.push(["orga","Organiser"]);if(admin())t.push(["admin","Administration"]);return t;
+  const t=[["list","Tournois"],["free","Draft"+(S.freeNew?` <span class="dot">${S.freeNew}</span>`:"")]];if(orga())t.push(["orga","Organiser"]);if(admin())t.push(["admin","Administration"]);return t;
 }
 function renderChrome(){
   const t=tabsFor();if(!t.some(x=>x[0]===S.tab)){S.tab=t[0][0];S.view=S.tab;}
   $("tabs").innerHTML=t.map(([k,l])=>`<button role="tab" data-tab="${k}" aria-selected="${S.tab===k}">${l}</button>`).join("");
-  for(const v of ["login","signup","list","entry","decks","orga","admin","draft","match"])$("v-"+v).classList.toggle("hide",v!==S.view);
+  for(const v of ["login","signup","list","entry","decks","orga","admin","draft","match","bracket","free"])$("v-"+v).classList.toggle("hide",v!==S.view);
   $("me").classList.toggle("hide",!S.session);
   $("meName").textContent=S.profile?S.profile.pseudo+(admin()?" (admin)":orga()?" (organisateur)":""):"";
-  let st="";const t2=S.cur&&["entry","decks","draft","match"].includes(S.view)?S.cur:null;
+  let st="";const t2=S.cur&&["entry","decks","draft","bracket"].includes(S.view)||(S.view==="match"&&S.match?.tournament_id)?S.cur:null;
   if(t2)st=`<span class="${t2.open?"on":"off"}">Inscriptions ${t2.open?"ouvertes":"fermées"}</span>`+(t2.deck_count>0?`<span class="cy">Decks ${t2.visible?"visibles":"masqués"}</span>`:"");
   else if(S.session){const o=S.tours.filter(x=>x.open).length;st=`<span class="cy">${plural(o,"tournoi")} ouvert${o>1?"s":""} aux inscriptions</span>`;}
   if(S.profile?.blocked)st+=`<span class="off">Compte bloqué</span>`;
@@ -540,7 +576,7 @@ function renderChrome(){
 }
 function go(view,tab){S.view=view;if(tab)S.tab=tab;renderChrome();
   if(view==="list")renderList();if(view==="entry")renderEntry();if(view==="decks")loadRegs();if(view==="orga")renderOrga();if(view==="admin")loadAdmin();
-  if(view==="draft")loadDraft();if(view==="match")renderMatch();
+  if(view==="draft")loadDraft();if(view==="match")renderMatch();if(view==="bracket")renderBracket();if(view==="free"){S.freeNew=0;renderChrome();loadFree();}
   if(view!=="match")stopMatch();
   window.scrollTo({top:0});}
 $("tabs").addEventListener("click",e=>{const b=e.target.closest("[data-tab]");if(!b)return;const k=b.dataset.tab;go(k,k);if(k==="list"||k==="orga")loadTours();});
@@ -610,6 +646,7 @@ function renderList(){
       <div class="row">${can?`<button class="btn" data-enter="${t.id}">${mine?(t.deck_count?"Modifier mon inscription":"Mon inscription"):"M'inscrire"}</button>`:mine?`<button class="btn ghost" data-enter="${t.id}">Voir mon inscription</button>`:""}
       ${t.format==="draft"?`<button class="btn ghost" data-draft="${t.id}">Salles de draft</button>`:""}
       ${t.visible||mg?`<button class="btn ghost" data-see="${t.id}">${t.deck_count?"Voir les decks inscrits":"Voir les inscrits"}</button>`:""}
+      ${t.bracket_enabled&&(t.bracket||mg)?`<button class="btn ghost" data-bracket="${t.id}">Bracket</button>`:""}
       <button class="btn ghost" data-tchat="${t.id}">Chat du tournoi</button></div>
       ${mg?`<div class="quick"><span>Inscriptions <b>${t.open?"ouvertes":"fermées"}</b></span><button class="sm" data-qt="open" data-id="${t.id}">${t.open?"Fermer les inscriptions":"Ouvrir les inscriptions"}</button>
         ${t.deck_count?`<span>Decks des joueurs <b>${t.visible?"visibles par tous":"masqués"}</b></span><button class="sm" data-qt="visible" data-id="${t.id}">${t.visible?"Masquer les decks":"Afficher les decks à tous"}</button>`:""}</div>`:""}</div></article>`;};
@@ -619,6 +656,7 @@ $("tours").addEventListener("click",e=>{
   const en=e.target.closest("[data-enter]");if(en)return openEntry(en.dataset.enter);
   const se=e.target.closest("[data-see]");if(se){S.cur=S.tours.find(t=>t.id===se.dataset.see);S.back="list";return go("decks","list");}
   const dr=e.target.closest("[data-draft]");if(dr){S.cur=S.tours.find(t=>t.id===dr.dataset.draft);return go("draft","list");}
+  const br=e.target.closest("[data-bracket]");if(br){S.cur=S.tours.find(t=>t.id===br.dataset.bracket);S.back="list";return go("bracket","list");}
   const tc=e.target.closest("[data-tchat]");if(tc){S.chat.mode="tour";S.chat.ch="t:"+tc.dataset.tchat;return setDock(true);}
   const qt=e.target.closest("[data-qt]");if(qt)return quickToggle(qt.dataset.id,qt.dataset.qt);
 });
@@ -777,7 +815,7 @@ function syncForm(){const f=S.form;
   const keep=$("tReq").value;$("tReq").innerHTML=cardOpts(f.rarOn?$("tRar").value:"","Choisis la carte imposée");$("tReq").value=keep;
   $("tBanAdd").innerHTML=cardOpts("","Ajouter une carte à bannir");
   $("tBanList").innerHTML=f.ban.map(n=>`<button type="button" data-unban="${n}" aria-label="Retirer ${esc(cname(n))} des cartes bannies">${esc(cname(n))}</button>`).join("");
-  $("tPubOn").setAttribute("aria-checked",f.pub);$("tInvBox").classList.toggle("hide",f.pub);
+  $("tBracket").setAttribute("aria-checked",!!f.bracket);$("tPubOn").setAttribute("aria-checked",f.pub);$("tInvBox").classList.toggle("hide",f.pub);
   const me=S.session?.user.id,q=f.invQ.trim().toLowerCase();
   const players=[...S.names].filter(([id])=>id!==me).sort((a,b)=>a[1].localeCompare(b[1],"fr"));
   $("tInvList").innerHTML=players.filter(([,n])=>!q||n.toLowerCase().includes(q)).map(([id,n])=>`<label><input type="checkbox" data-inv="${id}" ${f.inv.has(id)?"checked":""}>${esc(n)}</label>`).join("")||`<p class="empty" style="padding:8px">Aucun joueur trouvé.</p>`;
@@ -791,6 +829,7 @@ $("tRar").addEventListener("change",syncForm);
 $("tDay").addEventListener("input",e=>{const i=e.target;if(e.inputType?.startsWith("delete"))return;let v=i.value.replace(/\D/g,"").slice(0,8);
   if(v.length>4)v=v.slice(0,2)+"/"+v.slice(2,4)+"/"+v.slice(4);else if(v.length>2)v=v.slice(0,2)+"/"+v.slice(2);i.value=v;});
 $("tTime").addEventListener("input",e=>{const i=e.target;if(e.inputType?.startsWith("delete"))return;let v=i.value.replace(/\D/g,"").slice(0,4);if(v.length>2)v=v.slice(0,2)+":"+v.slice(2);i.value=v;});
+$("tBracket").addEventListener("click",()=>{S.form.bracket=!S.form.bracket;syncForm();});
 $("tDraft").addEventListener("click",()=>{S.form.draft=!S.form.draft;syncForm();});
 $("tPubOn").addEventListener("click",()=>{S.form.pub=!S.form.pub;syncForm();});
 $("tInvQ").addEventListener("input",e=>{S.form.invQ=e.target.value;syncForm();$("tInvQ").focus();});
@@ -802,7 +841,7 @@ $("tBanAdd").addEventListener("change",e=>{const n=+e.target.value;if(n&&!S.form
 $("tBanList").addEventListener("click",e=>{const b=e.target.closest("[data-unban]");if(b){S.form.ban=S.form.ban.filter(x=>x!==+b.dataset.unban);syncForm();}});
 function resetForm(){S.editId=null;S.form={decks:2,draft:false,dup:false,reqOn:false,rarOn:false,banOn:false,ban:[],pub:true,inv:new Set(),invQ:""};$("tInvQ").value="";writeDateFR(null);$("tName").value="";$("tDesc").value="";$("tReq").value="";errList("tErr",[]);syncForm();}
 $("tCancel").addEventListener("click",resetForm);
-async function editTour(t){S.editId=t.id;S.form={decks:t.deck_count,draft:t.format==="draft",dup:t.allow_duplicates,reqOn:!!t.required_card,rarOn:!!t.required_rarity,banOn:!!t.banned_cards?.length,ban:[...(t.banned_cards||[])],pub:!t.invite_only,inv:new Set(),invQ:""};
+async function editTour(t){S.editId=t.id;S.form={bracket:!!t.bracket_enabled,decks:t.deck_count,draft:t.format==="draft",dup:t.allow_duplicates,reqOn:!!t.required_card,rarOn:!!t.required_rarity,banOn:!!t.banned_cards?.length,ban:[...(t.banned_cards||[])],pub:!t.invite_only,inv:new Set(),invQ:""};
   if(t.invite_only){const {data}=await sb.from("tournament_invites").select("user_id").eq("tournament_id",t.id);S.form.inv=new Set((data||[]).map(x=>x.user_id));}$("tInvQ").value="";
   $("tName").value=t.name;writeDateFR(t.starts_at);$("tDesc").value=t.description||"";if(t.required_rarity)$("tRar").value=t.required_rarity;syncForm();$("tReq").value=t.required_card||"";
   errList("tErr",[]);$("tForm").scrollIntoView({behavior:"smooth"});}
@@ -818,7 +857,7 @@ $("tForm").addEventListener("submit",async e=>{
   if(cardsOn){const pool=CARDS.filter(c=>(!rar||c[3]===rar)&&!ban.includes(c[0])).length;const need=f.draft?8:f.dup?1:DECK_SIZE*f.decks-(req?f.decks-1:0);if(pool<need)er.push(`Pas assez de cartes disponibles avec ces règles (${pool} pour ${need} nécessaires).`);}
   if(!f.pub&&!f.inv.size)er.push("Coche au moins un participant, ou rends l'inscription ouverte à tous.");
   if(er.length)return errList("tErr",er);
-  const row={starts_at:startsAt,invite_only:!f.pub,format:f.draft&&!f.decks?"draft":"standard",name,description:$("tDesc").value.trim(),deck_count:f.decks,allow_duplicates:!!f.decks&&f.dup,required_card:req,required_rarity:rar,banned_cards:ban};
+  const row={bracket_enabled:!!f.bracket,starts_at:startsAt,invite_only:!f.pub,format:f.draft&&!f.decks?"draft":"standard",name,description:$("tDesc").value.trim(),deck_count:f.decks,allow_duplicates:!!f.decks&&f.dup,required_card:req,required_rarity:rar,banned_cards:ban};
   const q=S.editId?sb.from("tournaments").update(row).eq("id",S.editId).select().single():sb.from("tournaments").insert({...row,organizer_id:S.session.user.id,open:true,visible:false}).select().single();
   const {data:saved,error}=await q;if(error)return errList("tErr",[error.message]);
   const del=await sb.from("tournament_invites").delete().eq("tournament_id",saved.id);
@@ -837,7 +876,7 @@ async function renderOrga(){
     <td><button class="sw" role="switch" data-tog="open" data-id="${t.id}" aria-checked="${t.open}" aria-label="Inscriptions ouvertes pour ${esc(t.name)}"></button></td>
     <td>${t.deck_count?`<button class="sw" role="switch" data-tog="visible" data-id="${t.id}" aria-checked="${t.visible}" aria-label="Decks visibles pour ${esc(t.name)}"></button>`:`<span style="color:var(--mut)">${t.format==="draft"?"Draft":"Sans deck"}</span>`}</td>
     <td>${counts.get(t.id)||0}</td>
-    <td><div class="rowbtns"><button class="sm" data-tact="see" data-id="${t.id}">Voir les inscrits</button><button class="sm" data-tact="edit" data-id="${t.id}">Modifier</button><button class="sm danger" data-tact="del" data-id="${t.id}">Supprimer</button></div></td></tr>`).join("")
+    <td><div class="rowbtns"><button class="sm" data-tact="see" data-id="${t.id}">Voir les inscrits</button>${t.bracket_enabled?`<button class="sm" data-tact="bracket" data-id="${t.id}">Bracket</button>`:""}<button class="sm" data-tact="edit" data-id="${t.id}">Modifier</button><button class="sm danger" data-tact="del" data-id="${t.id}">Supprimer</button></div></td></tr>`).join("")
     :`<tr><td colspan="5" class="empty">Tu n'as pas encore créé de tournoi.</td></tr>`;
 }
 $("myTours").addEventListener("click",async e=>{
@@ -845,6 +884,7 @@ $("myTours").addEventListener("click",async e=>{
   if(b.dataset.tog)({error}=await sb.from("tournaments").update({[b.dataset.tog]:!t[b.dataset.tog]}).eq("id",t.id));
   else if(b.dataset.tact==="see"){S.cur=t;S.back="orga";return go("decks","orga");}
   else if(b.dataset.tact==="edit")return editTour(t);
+  else if(b.dataset.tact==="bracket"){S.cur=t;S.back="orga";return go("bracket","orga");}
   else if(b.dataset.tact==="del"){if(b.dataset.c!=="1"){b.dataset.c="1";b.textContent="Confirmer la suppression";return;}({error}=await sb.from("tournaments").delete().eq("id",t.id));}
   if(error)$("orgaErr").textContent="Action refusée : "+error.message;else loadTours();
 });
@@ -918,7 +958,7 @@ $("matches").addEventListener("click",async e=>{
 $("draftReload").addEventListener("click",loadDraft);
 
 let matchSub=null,matchPoll=null;
-function openRoom(m){if(!m)return;S.match=m;S.pending=null;S.mq="";$("mq").value="";go("match","list");
+function openRoom(m){if(!m)return;S.match=m;if(!m.tournament_id)S.roomFrom="free";else S.roomFrom="draft";S.pending=null;S.mq="";$("mq").value="";go("match","list");
   stopMatch();
   matchSub=sb.channel("match-"+m.id).on("postgres_changes",{event:"UPDATE",schema:"public",table:"matches",filter:`id=eq.${m.id}`},p=>{S.match=p.new;renderMatch();}).subscribe();
   matchPoll=setInterval(refreshMatch,6000);}
@@ -928,7 +968,7 @@ async function refreshMatch(){if(!S.match)return;const {data}=await sb.from("mat
 function matchState(m){const A=m.first_player,B=A===m.player_a?m.player_b:m.player_a,n=m.steps.length;
   const cur=n<8?SEQ[n]:null;return {A,B,n,act:cur?.[0],turn:cur?(cur[1]===0?A:B):null};}
 function renderMatch(){
-  const m=S.match;if(!m)return;const t=S.cur,me=S.session.user.id,{A,B,n,act,turn}=matchState(m);
+  const m=S.match;if(!m)return;const t=m.tournament_id?(S.tours.find(x=>x.id===m.tournament_id)||S.cur||{}):{},me=S.session.user.id,{A,B,n,act,turn}=matchState(m);
   $("matchTitle").textContent=`${pname(m.player_a)} contre ${pname(m.player_b)}`;
   const t1=$("turn");t1.className="turn"+(turn===me?" mine":"");
   t1.textContent=n>=8?"Draft terminé.":turn===me?`À toi de ${act==="ban"?"bannir":"choisir"} une carte.`:`${pname(turn)} doit ${act==="ban"?"bannir":"choisir"} une carte.`;
@@ -945,6 +985,7 @@ function renderMatch(){
   const box=$("mconfirm");box.classList.toggle("hide",!(myTurn&&S.pending));
   if(myTurn&&S.pending){$("mconfirmTxt").textContent=`${act==="ban"?"Bannir":"Choisir"} ${cname(S.pending)} ?`;$("mgo").textContent=act==="ban"?"Confirmer le ban":"Confirmer le pick";}
 }
+$("matchBack").addEventListener("click",()=>go(S.roomFrom==="free"?"free":"draft",S.roomFrom==="free"?"free":"list"));
 $("mgrid").addEventListener("click",e=>{const i=e.target.closest("[data-info]");if(i)return openFiche(+i.dataset.info);
   const b=e.target.closest("[data-mc]");if(!b||b.disabled)return;S.pending=+b.dataset.mc;errList("merr",[]);renderMatch();});
 $("sides").addEventListener("click",e=>{const c=e.target.closest(".c[data-n]");if(c)openFiche(+c.dataset.n);});
@@ -954,6 +995,81 @@ $("mgo").addEventListener("click",async()=>{const card=S.pending;if(!card)return
   const {error}=await sb.rpc("draft_move",{match:S.match.id,card});$("mgo").disabled=false;
   if(error){$("merr").textContent=error.message;return refreshMatch();}
   S.pending=null;const {data}=await sb.from("matches").select("*").eq("id",S.match.id).maybeSingle();if(data)S.match=data;renderMatch();});
+
+/* ---------- bracket à élimination directe ---------- */
+const roundName=(r,total)=>{const left=total-r;return left===1?"Finale":left===2?"Demi-finales":left===3?"Quarts de finale":left===4?"Huitièmes de finale":`Tour ${r+1}`;};
+function propagate(br){
+  br.rounds[0].forEach(m=>{if(m.a&&!m.b)m.w=m.a;else if(!m.a&&m.b)m.w=m.b;});
+  for(let r=1;r<br.rounds.length;r++)br.rounds[r].forEach((m,i)=>{const a=br.rounds[r-1][2*i].w||null,b=br.rounds[r-1][2*i+1].w||null;
+    if(m.a!==a||m.b!==b){m.a=a;m.b=b;}if(m.w&&m.w!==m.a&&m.w!==m.b)m.w=null;});
+  return br;}
+function buildBracket(ids){const P=[...ids];for(let i=P.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[P[i],P[j]]=[P[j],P[i]];}
+  let size=1;while(size<P.length)size*=2;const byes=size-P.length;let k=0;
+  const r1=Array.from({length:size/2},(_,i)=>i<byes?{a:P[k++],b:null,w:null}:{a:P[k++],b:P[k++],w:null});
+  const rounds=[r1];for(let n=size/4;n>=1;n/=2)rounds.push(Array.from({length:n},()=>({a:null,b:null,w:null})));
+  return propagate({rounds,created_at:new Date().toISOString()});}
+async function renderBracket(){
+  const t=S.cur;if(!t)return go("list","list");const mg=canManage(t);errList("bErr",[]);
+  $("bracketTitle").textContent="Bracket : "+t.name;
+  const {data:e}=await sb.from("entries").select("user_id").eq("tournament_id",t.id);const ids=(e||[]).map(x=>x.user_id);
+  const g=$("bGen");g.classList.toggle("hide",!mg);g.dataset.c="";g.textContent=t.bracket?"Regénérer le bracket":`Générer le bracket (${plural(ids.length,"inscrit")})`;g.dataset.n=ids.length;
+  const br=t.bracket;
+  if(!br){$("bracketBox").innerHTML=`<p class="empty">${mg?"Le bracket n'est pas encore généré. Ferme les inscriptions, puis clique sur « Générer le bracket » : les joueurs sont placés au hasard, avec des exemptions si leur nombre n'est pas une puissance de 2.":"Le bracket n'est pas encore généré par l'organisateur."}</p>`;return;}
+  const total=br.rounds.length,champ=br.rounds[total-1][0].w;
+  const row=(m,side,r,i)=>{const id=m[side],other=m[side==="a"?"b":"a"];
+    if(!id)return `<span class="tbd">${r===0?"Exempt":"À venir"}</span>`;
+    const cls=m.w?(m.w===id?"win":"lose"):"";const can=mg&&m.a&&m.b;
+    return `<button class="${cls}" ${can?`data-bw="${r}:${i}:${id}"`:"disabled"} ${can?`title="Désigner ${esc(pname(id))} vainqueur"`:""}>${esc(pname(id))}${m.w===id?"<small>Vainqueur</small>":""}</button>`;};
+  $("bracketBox").innerHTML=(champ?`<p class="champ">Vainqueur du tournoi : ${esc(pname(champ))}</p>`:mg?`<p class="note">Clique sur le nom du gagnant de chaque match pour le faire avancer. Un nouveau clic sur le même nom annule.</p>`:"")+
+    `<div class="bracket">${br.rounds.map((rd,r)=>`<div class="round"><h3>${roundName(r,total)}</h3>${rd.map((m,i)=>`<div class="bm">${row(m,"a",r,i)}${row(m,"b",r,i)}</div>`).join("")}</div>`).join("")}</div>`;
+}
+$("bGen").addEventListener("click",async e=>{const b=e.currentTarget,t=S.cur;const n=+b.dataset.n;
+  if(n<2)return errList("bErr",["Il faut au moins deux inscrits pour générer un bracket."]);
+  if(t.bracket&&b.dataset.c!=="1"){b.dataset.c="1";b.textContent="Confirmer : les résultats saisis seront effacés";return;}
+  const {data:e2}=await sb.from("entries").select("user_id").eq("tournament_id",t.id);
+  const br=buildBracket((e2||[]).map(x=>x.user_id));
+  const {error}=await sb.from("tournaments").update({bracket:br}).eq("id",t.id);if(error)return errList("bErr",[error.message]);
+  t.bracket=br;await loadTours();S.cur=S.tours.find(x=>x.id===t.id)||t;renderBracket();});
+$("bracketBox").addEventListener("click",async e=>{const b=e.target.closest("[data-bw]");if(!b)return;const t=S.cur;if(!canManage(t))return;
+  const [r,i,id]=b.dataset.bw.split(":");const br=JSON.parse(JSON.stringify(t.bracket));const m=br.rounds[+r][+i];
+  m.w=m.w===id?null:id;propagate(br);
+  const {error}=await sb.from("tournaments").update({bracket:br}).eq("id",t.id);if(error)return errList("bErr",[error.message]);
+  t.bracket=br;renderBracket();});
+
+/* ---------- onglet Draft : défis libres ---------- */
+async function loadFree(){
+  const me=S.session.user.id;
+  const [{data:mine},{data:all}]=await Promise.all([
+    sb.from("matches").select("*").is("tournament_id",null).or(`player_a.eq.${me},player_b.eq.${me}`).order("created_at",{ascending:false}).limit(30),
+    sb.from("matches").select("*").is("tournament_id",null).order("created_at",{ascending:false}).limit(40)]);
+  S.freeMine=mine||[];S.freeAll=(all||[]).filter(m=>m.steps.length<8&&![m.player_a,m.player_b].includes(me)).slice(0,15);renderFree();}
+function freeRow(m,mine){const me=S.session.user.id,n=m.steps.length,{turn}=matchState(m);
+  const opp=mine?(m.player_a===me?m.player_b:m.player_a):null;
+  const st=n>=8?"Draft terminé":turn===me?`<b style="color:var(--cyan)">À toi de jouer</b> (étape ${n+1} sur 8)`:n?`Étape ${n+1} sur 8`:"Pas encore commencé";
+  return `<div class="mrow"><h3>${mine?"Contre "+esc(pname(opp)):`${esc(pname(m.player_a))} contre ${esc(pname(m.player_b))}`}</h3><span class="st">${st}</span>
+    <button class="${mine&&n<8?"btn":"sm"}" data-froom="${m.id}">${mine&&n<8?"Jouer":"Regarder"}</button>${mine&&!n?`<button class="sm danger" data-fdel="${m.id}">Annuler</button>`:""}</div>`;}
+function renderFree(){
+  $("fmine").innerHTML=S.freeMine?.length?S.freeMine.map(m=>freeRow(m,true)).join(""):`<p class="empty">Aucun défi pour l'instant. Défie un joueur à gauche.</p>`;
+  $("fall").innerHTML=S.freeAll?.length?S.freeAll.map(m=>freeRow(m,false)).join(""):`<p class="empty">Aucun autre défi en cours.</p>`;}
+function renderFound(){const q=S.fq.trim().toLowerCase(),me=S.session.user.id;
+  const f=q?[...S.names].filter(([id,n])=>id!==me&&n.toLowerCase().includes(q)).slice(0,8):[];
+  $("ffound").innerHTML=q?(f.length?f.map(([id,n])=>`<button data-chal="${id}">${esc(n)}<span style="color:var(--cyan)">Défier</span></button>`).join(""):`<p class="empty" style="padding:6px 0">Aucun joueur trouvé.</p>`):"";}
+$("fq").addEventListener("input",e=>{S.fq=e.target.value;renderFound();});
+$("ffound").addEventListener("click",async e=>{const b=e.target.closest("[data-chal]");if(!b)return;const me=S.session.user.id,opp=b.dataset.chal;errList("ferr",[]);
+  const {data,error}=await sb.from("matches").insert({tournament_id:null,player_a:me,player_b:opp}).select().single();
+  if(error)return errList("ferr",[error.message]);
+  await sb.from("messages").insert({channel:dmCh(opp),body:`Je te défie en draft ! Ouvre l'onglet Draft pour rejoindre la salle.`});
+  S.fq="";$("fq").value="";renderFound();openRoom(data);});
+document.addEventListener("click",async e=>{
+  const r=e.target.closest("[data-froom]");if(r){const m=[...(S.freeMine||[]),...(S.freeAll||[])].find(x=>x.id===r.dataset.froom);if(m)openRoom(m);return;}
+  const d=e.target.closest("[data-fdel]");if(!d)return;if(d.dataset.c!=="1"){d.dataset.c="1";d.textContent="Confirmer";return;}
+  const {error}=await sb.from("matches").delete().eq("id",d.dataset.fdel);if(error)errList("ferr",[error.message]);loadFree();});
+let matchNew=null;
+function startMatchWatch(){if(matchNew)sb.removeChannel(matchNew);
+  matchNew=sb.channel("new-matches").on("postgres_changes",{event:"INSERT",schema:"public",table:"matches"},p=>{const m=p.new,me=S.session?.user.id;
+    if(!me||m.created_by===me||![m.player_a,m.player_b].includes(me))return;
+    if(S.view==="free")loadFree();else if(!m.tournament_id){S.freeNew++;renderChrome();}
+    if(m.tournament_id&&S.view==="draft")loadDraft();}).subscribe();}
 
 /* ---------- chat (panneau fixe à droite) ---------- */
 const dmCh=other=>"dm:"+[S.session.user.id,other].sort().join(":");
@@ -970,7 +1086,7 @@ $("dockClose").addEventListener("click",()=>setDock(false));
 let chatSub=null;
 function startChat(){stopChat();
   chatSub=sb.channel("chat").on("postgres_changes",{event:"INSERT",schema:"public",table:"messages"},p=>onMsg(p.new)).subscribe();
-  if(dockOpen)openChat();}
+  if(dockOpen)openChat();startMatchWatch();}
 function stopChat(){if(chatSub){sb.removeChannel(chatSub);chatSub=null;}}
 function onMsg(m){
   if(dockOpen&&m.channel===S.chat.ch){if(!S.chatMsgs?.some(x=>x.id===m.id)){S.chatMsgs.push(m);renderMsgs(true);}return;}
