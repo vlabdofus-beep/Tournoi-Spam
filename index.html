@@ -173,6 +173,8 @@ table{border-collapse:collapse;width:100%}
 @media(max-width:700px){body.building .buildbar .actions{position:fixed;left:0;right:0;bottom:0;z-index:38;background:rgba(12,8,22,.97);padding:10px 16px;margin:0;border-top:2px solid var(--line)}
   body.building main{padding-bottom:110px}}
 table.stack td:empty{display:none}
+@media(min-width:601px) and (max-width:1000px){table.stack tbody tr{grid-template-columns:repeat(4,minmax(0,1fr))}}
+table.stack td:has(>.rowbtns:empty){display:none}
 .noterow{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.noterow #formNote{flex:1 1 320px}.noterow #formNote:empty{display:none}
 .buildbar .actions{margin-top:12px}
 #decksBox.three .slot .c b{display:none}
@@ -182,7 +184,7 @@ table.stack td:empty{display:none}
 th,td{text-align:left;padding:11px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
 th{font-size:15px;color:var(--mut);font-weight:600}
 td .rowbtns{display:flex;gap:6px;flex-wrap:wrap}
-@media(max-width:700px){
+@media(max-width:1000px){
   table.stack thead{display:none}
   table.stack tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px;padding:14px 0;border-bottom:1px solid var(--line)}
   table.stack td{border:0;padding:0}
@@ -383,9 +385,8 @@ body.dock-on .top .wrap,body.dock-on main.wrap{max-width:1180px}
 .send{display:flex;gap:8px;padding:10px 14px;border-top:1px solid var(--line)}
 .send textarea{min-height:46px;height:46px;flex:1}
 .send .btn{padding:10px 14px;font-size:17px}
-@media(min-width:601px) and (max-width:900px){main{padding-bottom:72px}body.building .dock-tab{display:none}}
 .chathead{display:none}
-@media(max-width:600px){.dock-tab{display:none!important}.chathead{display:inline-flex;gap:6px;align-items:center;background:var(--cyan);color:#0c0816}#guest .chathead{flex:none}
+@media(max-width:900px){.dock-tab{display:none!important}.chathead{display:inline-flex;gap:6px;align-items:center;background:var(--cyan);color:#0c0816}#guest .chathead{flex:none}
   .top .me .sm,.top .me .sm-btn{font-size:14px;padding:5px 10px;white-space:nowrap}
   .me .role{display:none}
   .me>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:15px}}
