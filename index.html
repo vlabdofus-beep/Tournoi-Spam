@@ -169,7 +169,7 @@ input::placeholder{color:#7d719a}
 table{border-collapse:collapse;width:100%}
 @media(min-width:701px) and (min-height:720px){.buildbar{position:sticky;top:0;z-index:6;background:rgba(19,14,31,.96);backdrop-filter:blur(6px);padding:8px 0 4px;margin:0 -2px}}
 @media(max-width:700px){body.building .buildbar .actions{position:fixed;left:0;right:0;bottom:0;z-index:38;background:rgba(12,8,22,.97);padding:10px 16px;margin:0;border-top:2px solid var(--line)}
-  body.building main{padding-bottom:110px}body.building .dock-tab{display:none}}
+  body.building main{padding-bottom:110px}}
 table.stack td:empty{display:none}
 .noterow{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.noterow #formNote{flex:1 1 320px}.noterow #formNote:empty{display:none}
 .buildbar .actions{margin-top:12px}
@@ -379,7 +379,13 @@ body.dock-on .top .wrap,body.dock-on main.wrap{max-width:1180px}
 .send{display:flex;gap:8px;padding:10px 14px;border-top:1px solid var(--line)}
 .send textarea{min-height:46px;height:46px;flex:1}
 .send .btn{padding:10px 14px;font-size:17px}
-@media(max-width:900px){main{padding-bottom:72px}}
+@media(min-width:601px) and (max-width:900px){main{padding-bottom:72px}body.building .dock-tab{display:none}}
+.chathead{display:none}
+@media(max-width:600px){.dock-tab{display:none!important}.chathead{display:inline-flex;gap:6px;align-items:center;background:var(--cyan);color:#0c0816}#guest .chathead{flex:none}
+  .top .me .sm,.top .me .sm-btn{font-size:14px;padding:5px 10px;white-space:nowrap}
+  .me .role{display:none}
+  .me>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:15px}}
+@media(max-width:700px){.tabs{flex-wrap:wrap;overflow:visible;mask-image:none!important;-webkit-mask-image:none!important;gap:0}.tabs button{font-size:17px;padding:8px 10px 6px;min-height:40px}}
 .dock.guest .dock-modes,.dock.guest .send{display:none}
 .send-guest{display:none;margin:0;padding:12px 14px;border-top:1px solid var(--line);color:var(--mut)}
 .dock.guest .send-guest{display:block}
@@ -410,8 +416,8 @@ body.dock-on .top .wrap,body.dock-on main.wrap{max-width:1180px}
 <header class="top">
   <div class="wrap">
     <div class="brand"><h1><img src="https://spamgame.com/img/LogoSPAM.png" alt="SPAM" onerror="this.replaceWith('SPAM')"></h1><span>Tournois<small>Communautaires, non officiels</small></span></div>
-    <div class="me hide" id="guest"><button class="sm" data-auth="login">Se connecter</button><button class="btn sm-btn" data-auth="signup">Créer un compte</button></div>
-    <div class="me hide" id="me"><span><span class="lbl">Connecté : </span><b id="meName"></b></span><button class="sm sound" id="soundBtn" aria-pressed="true" aria-label="Son des notifications">Son</button><button class="sm" id="logout">Déconnexion</button></div>
+    <div class="me hide" id="guest"><button class="sm" data-auth="login">Se connecter</button><button class="btn sm-btn" data-auth="signup">Créer un compte</button><button class="sm chathead" data-chatopen aria-label="Ouvrir le chat">Chat<span class="dot hide cdot"></span></button></div>
+    <div class="me hide" id="me"><span><span class="lbl">Connecté : </span><b id="meName"></b></span><button class="sm sound" id="soundBtn" aria-pressed="true" aria-label="Son des notifications">Son</button><button class="sm chathead" data-chatopen aria-label="Ouvrir le chat">Chat<span class="dot hide cdot"></span></button><button class="sm" id="logout">Déconnexion</button></div>
   </div>
 </header>
 
@@ -680,7 +686,7 @@ function renderChrome(){
   document.querySelectorAll("#guest [data-auth]").forEach(b=>b.toggleAttribute("aria-current",b.dataset.auth===S.view));
   document.body.classList.toggle("building",S.view==="entry"&&!!S.cur?.deck_count);
   $("me").classList.toggle("hide",!S.session);$("guest").classList.toggle("hide",!!S.session||S.boot!==true);
-  $("meName").textContent=S.profile?S.profile.pseudo+(admin()?" (admin)":orga()?" (organisateur)":""):"";
+  $("meName").innerHTML=S.profile?esc(S.profile.pseudo)+`<span class="role">${admin()?" (admin)":orga()?" (organisateur)":""}</span>`:"";
   let st="";const t2=S.cur&&["entry","decks","draft","bracket"].includes(S.view)||(S.view==="match"&&S.match?.tournament_id)?S.cur:null;
   if(t2&&isPast(t2))st=`<span class="off">Tournoi terminé</span>`;
   else if(t2)st=`<span class="${t2.open?"on":"off"}">Inscriptions ${t2.open?"ouvertes":"fermées"}</span>`+(t2.deck_count>0?`<span class="cy">Decks ${t2.visible?"visibles":"masqués"}</span>`:"");
@@ -1260,9 +1266,11 @@ let dockOpen=(()=>{try{return localStorage.getItem("dock")!=="0"&&innerWidth>900
 function renderDock(){const on=S.boot===true;$("dock").classList.toggle("guest",!S.session);
   $("dock").classList.toggle("hide",!on||!dockOpen);$("dockOpen").classList.toggle("hide",!on||dockOpen);
   document.body.classList.toggle("dock-on",on&&dockOpen);
-  const un=[...S.chat.unread.values()].reduce((a,b)=>a+b,0);$("dockDot").textContent=un;$("dockDot").classList.toggle("hide",!un);}
+  const un=[...S.chat.unread.values()].reduce((a,b)=>a+b,0);$("dockDot").textContent=un;$("dockDot").classList.toggle("hide",!un);
+  document.querySelectorAll(".cdot").forEach(d=>{d.textContent=un;d.classList.toggle("hide",!un);});}
 function setDock(open){dockOpen=open;try{localStorage.setItem("dock",open?"1":"0")}catch(e){}renderDock();if(open)openChat();}
 $("dockOpen").addEventListener("click",()=>setDock(true));
+document.addEventListener("click",e=>{if(e.target.closest("[data-chatopen]"))setDock(true);});
 $("dockClose").addEventListener("click",()=>setDock(false));
 let chatSub=null;
 function startChat(){stopChat();
