@@ -167,9 +167,26 @@ input::placeholder{color:#7d719a}
 .sw[aria-checked=true]::after{left:31px;background:var(--cyan)}
 .scroll{overflow-x:auto}
 table{border-collapse:collapse;width:100%}
+@media(min-width:701px) and (min-height:720px){.buildbar{position:sticky;top:0;z-index:6;background:rgba(19,14,31,.96);backdrop-filter:blur(6px);padding:8px 0 4px;margin:0 -2px}}
+@media(max-width:700px){body.building .buildbar .actions{position:fixed;left:0;right:0;bottom:0;z-index:38;background:rgba(12,8,22,.97);padding:10px 16px;margin:0;border-top:2px solid var(--line)}
+  body.building main{padding-bottom:110px}body.building .dock-tab{display:none}}
+table.stack td:empty{display:none}
+.noterow{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.noterow #formNote{flex:1 1 320px}.noterow #formNote:empty{display:none}
+.buildbar .actions{margin-top:12px}
+#decksBox.three .slot .c b{display:none}
+#buildCount{display:none;color:var(--mut);font-weight:600;white-space:pre}
+@media(max-width:700px){body.building #buildCount{display:block;position:absolute;left:16px;right:16px;top:-26px;background:rgba(12,8,22,.97);padding:3px 8px;font-size:14px;width:max-content}}
+@media(max-width:700px){body.building .buildbar .actions{flex-wrap:nowrap}body.building .buildbar .actions .btn{flex:none;padding:10px 16px;font-size:17px}body.building .buildbar .actions .btn:first-child{flex:1}body.building .buildbar #saveMsg{display:none}}
 th,td{text-align:left;padding:11px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
 th{font-size:15px;color:var(--mut);font-weight:600}
 td .rowbtns{display:flex;gap:6px;flex-wrap:wrap}
+@media(max-width:700px){
+  table.stack thead{display:none}
+  table.stack tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px;padding:14px 0;border-bottom:1px solid var(--line)}
+  table.stack td{border:0;padding:0}
+  table.stack td:first-child,table.stack td:last-child,table.stack td[colspan]{grid-column:1/-1}
+  table.stack td[data-l]:not(:first-child)::before{content:attr(data-l);display:block;color:var(--mut);font-size:13px;font-weight:600;margin-bottom:4px}
+  .bracket .round{min-width:150px}.bracket{gap:16px}}
 .badge{font-size:14px;font-weight:600;color:var(--mut);white-space:nowrap}
 .badge.ad{color:var(--cyan)}.badge.bl{color:var(--bad)}.badge.ok{color:var(--ok)}
 .reset{display:flex;gap:6px;margin-top:8px}.reset input{min-height:36px;padding:6px 10px;max-width:190px}
@@ -434,15 +451,17 @@ body.dock-on .top .wrap,body.dock-on main.wrap{max-width:1180px}
   <div class="backbar"><h2 id="entryTitle"></h2><button class="sm" data-go="list">Retour aux tournois</button></div>
   <ul class="rules" id="entryRules"></ul>
   <p class="banned" id="entryBanned"></p>
-  <div id="formNote"></div>
+  <div class="noterow"><div id="formNote"></div><button class="sm danger hide" id="leave">Me désinscrire</button></div>
+  <div class="buildbar">
   <div class="table" id="deckTable"><div class="decks" id="decksBox"></div></div>
   <div class="actions">
     <button class="btn" id="submit">Valider mon inscription</button>
     <button class="btn ghost" id="reset">Vider</button>
-    <button class="sm danger hide" id="leave">Me désinscrire</button>
+    <span id="buildCount" aria-live="polite"></span>
     <span id="saveMsg"></span>
   </div>
   <ul class="errs" id="errs"></ul>
+  </div>
   <div class="picker" id="picker">
     <h2>Choisis tes cartes</h2>
     <p id="pickHelp"></p>
@@ -491,7 +510,7 @@ body.dock-on .top .wrap,body.dock-on main.wrap{max-width:1180px}
   </form>
   <div class="panel">
     <h2 id="myToursTitle">Mes tournois</h2>
-    <div class="scroll"><table class="mytours"><thead><tr><th>Tournoi</th><th>Inscriptions ouvertes</th><th>Decks visibles</th><th>Inscrits</th><th>Actions</th></tr></thead><tbody id="myTours"></tbody></table></div>
+    <div class="scroll"><table class="mytours stack"><thead><tr><th>Tournoi</th><th>Inscriptions ouvertes</th><th>Decks visibles</th><th>Inscrits</th><th>Actions</th></tr></thead><tbody id="myTours"></tbody></table></div>
     <p class="errs" id="orgaErr"></p>
   </div>
 </section>
@@ -547,7 +566,7 @@ body.dock-on .top .wrap,body.dock-on main.wrap{max-width:1180px}
   <div class="panel">
     <h2>Gestion des comptes</h2>
     <div class="toolbar"><input type="search" id="aq" placeholder="Chercher un pseudo" aria-label="Chercher un pseudo" style="max-width:280px"><span class="count" id="acount"></span></div>
-    <div class="scroll"><table><thead><tr><th>Pseudo</th><th>Statut</th><th>Organisateur</th><th>Peut s'inscrire</th><th>Tournois</th><th>Créé le</th><th>Actions</th></tr></thead><tbody id="accounts"></tbody></table></div>
+    <div class="scroll"><table class="stack"><thead><tr><th>Pseudo</th><th>Statut</th><th>Organisateur</th><th>Peut s'inscrire</th><th>Tournois</th><th>Créé le</th><th>Actions</th></tr></thead><tbody id="accounts"></tbody></table></div>
     <p class="errs" id="adminErr"></p>
   </div>
 </section>
@@ -656,10 +675,12 @@ function renderChrome(){
   requestAnimationFrame(tabFade);$("tabs").innerHTML=t.map(([k,l])=>`<button role="tab" data-tab="${k}" aria-selected="${S.tab===k}">${l}</button>`).join("");
   $("tabs").querySelector("[aria-selected=true]")?.scrollIntoView({inline:"nearest",block:"nearest"});
   for(const v of ["login","signup","list","entry","decks","orga","admin","draft","match","bracket","free","stats"])$("v-"+v).classList.toggle("hide",v!==S.view);
+  document.body.classList.toggle("building",S.view==="entry"&&!!S.cur?.deck_count);
   $("me").classList.toggle("hide",!S.session);$("guest").classList.toggle("hide",!!S.session||S.boot!==true);
   $("meName").textContent=S.profile?S.profile.pseudo+(admin()?" (admin)":orga()?" (organisateur)":""):"";
   let st="";const t2=S.cur&&["entry","decks","draft","bracket"].includes(S.view)||(S.view==="match"&&S.match?.tournament_id)?S.cur:null;
-  if(t2)st=`<span class="${t2.open?"on":"off"}">Inscriptions ${t2.open?"ouvertes":"fermées"}</span>`+(t2.deck_count>0?`<span class="cy">Decks ${t2.visible?"visibles":"masqués"}</span>`:"");
+  if(t2&&isPast(t2))st=`<span class="off">Tournoi terminé</span>`;
+  else if(t2)st=`<span class="${t2.open?"on":"off"}">Inscriptions ${t2.open?"ouvertes":"fermées"}</span>`+(t2.deck_count>0?`<span class="cy">Decks ${t2.visible?"visibles":"masqués"}</span>`:"");
   else{const o=S.tours.filter(x=>x.open).length;st=`<span class="cy">${plural(o,"tournoi")} ouvert${o>1?"s":""} aux inscriptions</span>`;}
   if(S.profile?.blocked)st+=`<span class="off">Compte bloqué</span>`;
   else if(S.profile&&S.profile.can_register===false)st+=`<span class="off">Inscription non autorisée</span>`;
@@ -791,7 +812,7 @@ function renderEntry(){
   else if(t.invite_only&&!S.myInvites.has(t.id))h=`<div class="note warn">Ce tournoi est sur invitation et tu ne fais pas partie des participants. Contacte l'organisateur.</div>`;
   else if(noReg)h=`<div class="note warn">Ton compte n'est pas autorisé à s'inscrire pour le moment. Contacte un organisateur.</div>`;
   else if(!t.open)h=`<div class="note warn">Les inscriptions à ce tournoi sont fermées.${mine?" Ton inscription reste enregistrée.":""}</div>`;
-  else if(mine)h=t.deck_count?`<div class="note">Tu es inscrit (dernière modification le <b>${esc(fmt(mine.updated_at))}</b>). Tu peux encore modifier et revalider.</div>`:`<div class="note">Tu es inscrit depuis le <b>${esc(fmt(mine.updated_at))}</b>.${t.format==="draft"?" Les salles de draft s'ouvrent depuis la liste des tournois.":""}</div>`;
+  else if(mine)h=t.deck_count?`<div class="note">Tu es inscrit${mine.updated_at?` (dernière modification le <b>${esc(fmt(mine.updated_at))}</b>)`:""}. Tu peux encore modifier et revalider.</div>`:`<div class="note">Tu es inscrit${mine.updated_at?` depuis le <b>${esc(fmt(mine.updated_at))}</b>`:""}.${t.format==="draft"?" Les salles de draft s'ouvrent depuis la liste des tournois.":""}</div>`;
   $("formNote").innerHTML=h;
   const editable=t.open&&!blocked&&!noReg;
   $("submit").textContent=mine?"Mettre à jour mon inscription":"Valider mon inscription";$("submit").disabled=!editable;
@@ -799,7 +820,7 @@ function renderEntry(){
   $("leave").classList.toggle("hide",!mine||!t.open);
   const nd=t.deck_count;
   $("deckTable").classList.toggle("hide",!nd);$("picker").classList.toggle("hide",!nd);$("reset").classList.toggle("hide",!nd);
-  $("decksBox").style.setProperty("--nd",nd);$("decksBox").classList.toggle("one",nd===1);
+  $("decksBox").style.setProperty("--nd",nd);$("decksBox").classList.toggle("one",nd===1);$("decksBox").classList.toggle("three",nd===3);
   $("decksBox").innerHTML=Array.from({length:nd},(_,d)=>`<div class="deck" data-deck="${d}" tabindex="0" role="button" aria-label="Choisir le deck ${d+1}"><h3>${nd>1?"Deck "+(d+1):"Ton deck"} <small id="cnt${d}">0 sur 4</small></h3><div class="slots" id="slots${d}"></div></div>`).join("");
   if(!nd&&!mine&&editable)$("formNote").insertAdjacentHTML("beforeend",`<div class="note">${t.format==="draft"?"Ce tournoi se joue en draft : pas de deck à préparer. Inscris-toi, puis rejoins ta salle de draft le jour du match.":"Ce tournoi se joue sans deck : valide simplement ton inscription."}</div>`);
   $("pickHelp").textContent=(nd>1?"Clique sur un deck pour le sélectionner, puis sur les cartes à y ajouter. ":"Clique sur les cartes pour les ajouter à ton deck. ")+
@@ -809,6 +830,7 @@ function renderEntry(){
 }
 function renderDecks(){
   const t=rule(),editable=t.open&&canJoin(t);
+  $("buildCount").textContent=S.decks.map((d,i)=>`Deck ${i+1} : ${d.length}/4`).join("  ");
   S.decks.forEach((cards,d)=>{
     $("slots"+d).innerHTML=Array.from({length:DECK_SIZE},(_,i)=>{const n=cards[i];if(n==null)return `<div class="slot">${i+1}</div>`;
       const lock=locked(d,i);
@@ -1154,6 +1176,11 @@ async function champCard(t,id){
   return picks.length?picks.sort((a,b)=>rarRank(b)-rarRank(a))[0]:null;}
 const rarRank=n=>["common","rare","epic","legendary","divine"].indexOf(BY.get(n)?.[3]);
 $("bracketBox").addEventListener("click",e=>{const c=e.target.closest(".vitrine .c[data-n]");if(c)openFiche(+c.dataset.n);});
+
+/* libellés des cellules pour l'affichage en fiches sur mobile */
+function labelRows(tb){const ths=[...tb.closest("table").querySelectorAll("thead th")].map(h=>h.textContent);
+  tb.querySelectorAll("tr").forEach(tr=>[...tr.children].forEach((td,i)=>{if(ths[i]&&!td.hasAttribute("colspan"))td.dataset.l=ths[i];}));}
+["myTours","accounts"].forEach(id=>{const tb=$(id);new MutationObserver(()=>labelRows(tb)).observe(tb,{childList:true});});
 
 /* ---------- statistiques ---------- */
 async function loadStats(){
