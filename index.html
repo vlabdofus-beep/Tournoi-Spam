@@ -27,10 +27,23 @@ button,input{font:inherit;color:inherit}button{cursor:pointer}
 :focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
 .wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px)}
 .hide{display:none!important}
+/* fond : table de jeu (lueurs, symboles d'éléments, grain) */
+body{background:var(--night)}
+body::before,body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1}
+body::before{
+  background:
+    radial-gradient(60vw 42vh at 18% -6%,rgba(226,60,255,.13),transparent 70%),
+    radial-gradient(52vw 46vh at 92% 104%,rgba(95,240,255,.09),transparent 70%),
+    radial-gradient(120vw 90vh at 50% 40%,transparent 55%,rgba(5,3,10,.55) 100%),
+    var(--sigils,none) 0 0/440px 440px repeat,
+    var(--night)}
+body::after{opacity:.06;mix-blend-mode:overlay;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E")}
+.top{position:relative;z-index:1}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
 /* en-tête : bandeau de menu de jeu */
-.top{background:#0c0816;border-bottom:2px solid var(--line)}
+.top{background:rgba(12,8,22,.88);backdrop-filter:blur(6px);border-bottom:2px solid var(--line)}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:12px;padding-bottom:12px}
 .brand{display:flex;align-items:center;gap:16px}
 .brand h1 img{display:block;height:clamp(40px,6vw,54px);width:auto}
@@ -497,6 +510,16 @@ const CARDS=[[1,"Esprit Feu","fire","common"],[2,"Esprit Eau","water","common"],
 const EL={fire:["Feu","#ff5a36"],water:["Eau","#2f8fff"],nature:["Nature","#3ccf5c"],earth:["Terre","#d08a3e"],light:["Lumière","#ffc83d"],shadow:["Ombre","#9a5cff"],divine:["Divin","#ff5fcf"]};
 const RAR={common:["Commune","#a9b1c4"],rare:["Rare","#3aa0ff"],epic:["Épique","#c04dff"],legendary:["Légendaire","#ffb020"],divine:["Divine","#ff5fcf"]};
 const elIcon=e=>SPAM+"img/elements/"+e+".webp";
+(function sigils(){
+  const keys=["fire","water","nature","earth","light","shadow","divine"],S0=440,c=document.createElement("canvas");c.width=c.height=S0;const x=c.getContext("2d");
+  // 7 symboles placés en quinconce, tournés et de tailles légèrement différentes
+  const spots=[[60,70,46,-.25],[270,40,38,.35],[390,190,44,-.1],[170,210,52,.2],[40,330,40,.45],[300,350,48,-.4],[160,410,34,.1]];
+  Promise.all(keys.map(k=>new Promise(r=>{const i=new Image();i.crossOrigin="anonymous";i.onload=()=>r(i);i.onerror=()=>r(null);i.src=elIcon(k);}))).then(imgs=>{
+    if(imgs.every(i=>!i))return;x.globalAlpha=.055;
+    spots.forEach(([px,py,sz,rot],n)=>{const i=imgs[n];if(!i)return;
+      for(const [dx,dy] of [[0,0],[S0,0],[-S0,0],[0,S0],[0,-S0]]){x.save();x.translate(px+dx,py+dy);x.rotate(rot);x.filter="grayscale(1) brightness(1.6)";x.drawImage(i,-sz/2,-sz/2,sz,sz);x.restore();}});
+    try{document.body.style.setProperty("--sigils",`url(${c.toDataURL("image/png")})`);}catch(e){}
+  });})();
 const BY=new Map(CARDS.map(c=>[c[0],c]));
 const BYNAME=[...CARDS].sort((a,b)=>a[1].localeCompare(b[1],"fr"));
 const DATA=new Map();
