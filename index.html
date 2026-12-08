@@ -280,7 +280,15 @@ select:focus{border-bottom-color:var(--cyan);outline:none}
 .mrow .st{color:var(--mut)}
 .newmatch{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;margin-bottom:18px}
 .newmatch .field{margin:0;min-width:200px}
-.seq{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;margin:6px 0 18px}
+.turnrow{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}.turnrow .turn{margin:0}
+.timer{font:26px "Lilita One",system-ui,sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}.timer.urgent{color:var(--bad)}
+.mbar .timer{font-size:20px;margin-left:auto}
+.tbar{height:4px;background:var(--plum);margin:8px 0 4px}.tbar i{display:block;height:100%;width:0;background:var(--cyan);transition:width .25s linear}.tbar.urgent i{background:var(--bad)}
+.wait{background:var(--plum);padding:20px 22px;margin:10px 0 18px;border-left:4px solid var(--cyan)}.wait h3{font-size:24px;margin-bottom:6px}.wait p{margin:0 0 12px;color:var(--mut)}.wait .row{display:flex;gap:10px;flex-wrap:wrap}
+#v-match.waiting .picker,#v-match.waiting .tbar{display:none}
+.st b.in{color:var(--mag)}
+.seq em.auto{display:block;font-style:normal;font-size:12px;color:var(--mut)}
+.seq{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin:6px 0 18px}
 .seq div{background:var(--plum);padding:8px 6px;min-height:64px;font-size:14px;line-height:1.2;border-top:4px solid var(--line)}
 .seq div.ban{border-top-color:var(--bad)}.seq div.pick{border-top-color:var(--ok)}
 .seq div.now{outline:2px solid var(--cyan);outline-offset:-2px}
@@ -505,7 +513,7 @@ body.dock-on .top .wrap,body.dock-on main.wrap{max-width:1180px}
         <div class="field"><label for="tDay">Date et heure du tournoi</label><div class="dt"><input id="tDay" type="text" inputmode="numeric" placeholder="JJ/MM/AAAA" maxlength="10" autocomplete="off" aria-label="Date du tournoi (JJ/MM/AAAA)"><input id="tTime" type="text" inputmode="numeric" placeholder="HH:MM" maxlength="5" autocomplete="off" aria-label="Heure du tournoi (HH:MM, de 00:00 à 23:59)"></div><small>Format JJ/MM/AAAA et HH:MM (de 00:00 à 23:59), heure de Paris.</small></div>
         <div class="field"><label for="tDesc">Description</label><textarea id="tDesc" maxlength="500" placeholder="Date, format des matchs, lots, lien Discord…"></textarea></div>
         <div class="field"><label>Nombre de decks par joueur</label><div class="seg" id="tDecks"><button type="button" data-v="0" aria-pressed="false">Sans deck</button><button type="button" data-v="1" aria-pressed="false">1</button><button type="button" data-v="2" aria-pressed="true">2</button><button type="button" data-v="3" aria-pressed="false">3</button></div></div>
-        <div class="rule hide" id="rDraft"><div class="tg"><p>Format draft<small>Une salle de pick &amp; ban par match. Ordre en serpent : A, B, B, A puis A, B, B, A. Chaque joueur bannit 2 cartes et en choisit 2.</small></p><button type="button" class="sw" id="tDraft" role="switch" aria-checked="false" aria-label="Format draft"></button></div></div>
+        <div class="rule hide" id="rDraft"><div class="tg"><p>Format draft<small>Une salle de pick &amp; ban par match. Chaque joueur bannit 2 cartes et en choisit 4, soit un deck SPAM. 40 secondes par sélection.</small></p><button type="button" class="sw" id="tDraft" role="switch" aria-checked="false" aria-label="Format draft"></button></div></div>
       </div>
       <div>
         <div class="rule"><div class="tg"><p>Inscription ouverte à tous<small>Désactivée, seuls les joueurs que tu coches pourront s'inscrire.</small></p><button type="button" class="sw" id="tPubOn" role="switch" aria-checked="true" aria-label="Inscription ouverte à tous"></button></div>
@@ -557,7 +565,7 @@ body.dock-on .top .wrap,body.dock-on main.wrap{max-width:1180px}
   <div class="freebox">
     <div class="panel guestonly"><h2>Défie les autres joueurs</h2><p style="color:var(--mut);margin:0 0 14px">Crée un compte pour lancer des drafts libres contre n'importe quel joueur, sans attendre un tournoi. En attendant, tu peux regarder les défis en cours.</p><button class="btn" data-auth="signup">Créer un compte</button> <button class="act" data-auth="login">J'ai déjà un compte</button></div>
     <div class="panel useronly"><h2>Lancer un défi</h2>
-      <p style="color:var(--mut);margin:0 0 12px">Choisis un joueur : une salle de draft s'ouvre pour vous deux et il reçoit un message privé. Ordre en serpent A, B, B, A puis A, B, B, A, avec toutes les cartes du jeu.</p>
+      <p style="color:var(--mut);margin:0 0 12px">Choisis un joueur : il reçoit ton défi et doit l'accepter pour lancer le draft. Chacun bannit 2 cartes et en choisit 4 pour former un deck, avec 40 secondes par sélection.</p>
       <input type="search" id="fq" placeholder="Chercher un joueur" aria-label="Chercher un joueur à défier"><div class="found" id="ffound"></div><p class="errs" id="ferr"></p></div>
     <div class="panel useronly"><h2>Mes défis</h2><div class="matches" id="fmine"></div></div>
   </div>
@@ -566,11 +574,13 @@ body.dock-on .top .wrap,body.dock-on main.wrap{max-width:1180px}
 
 <section id="v-match" class="hide">
   <div class="backbar"><h2 id="matchTitle"></h2><button class="sm" id="matchBack">Retour</button></div>
-  <p class="turn" id="turn"></p>
+  <div class="turnrow"><p class="turn" id="turn"></p><span class="timer" id="mtimer" aria-live="off"></span></div>
+  <div class="tbar"><i id="mtbar"></i></div>
+  <div class="wait hide" id="mwait"></div>
   <div class="seq" id="seq"></div>
   <div class="sides" id="sides"></div>
   <div class="picker">
-    <div class="mbar"><h2>Cartes disponibles</h2><span id="turn2"></span></div>
+    <div class="mbar"><h2>Cartes disponibles</h2><span id="turn2"></span><span class="timer" id="mtimer2"></span></div>
     <div class="filters" id="mfilters"><input type="search" id="mq" placeholder="Carte, capacité ou passif" aria-label="Chercher une carte"></div>
     <div class="grid" id="mgrid"></div>
   </div>
@@ -1063,7 +1073,17 @@ $("accounts").addEventListener("click",async e=>{
 });
 
 /* ---------- draft : salles de match ---------- */
-const SEQ=[["ban",0],["ban",1],["pick",1],["pick",0],["ban",0],["ban",1],["pick",1],["pick",0]]; // 0 = joueur tiré au sort (A)
+const SEQ=[["ban",0],["ban",1],["pick",0],["pick",1],["pick",1],["pick",0],["ban",1],["ban",0],["pick",1],["pick",0],["pick",0],["pick",1]]; // 0 = joueur tiré au sort (A)
+const NSTEP=SEQ.length,TURN_S=40;
+const active=m=>!m.status||m.status==="active";
+// état d'un défi pour les listes : texte et boutons de réponse
+function matchStatus(m){const me=myId(),n=m.steps.length,{turn}=matchState(m),mine=[m.player_a,m.player_b].includes(me);
+  if(m.status==="declined")return {st:"Défi refusé",open:false};
+  if(m.status==="pending"){const mustAnswer=mine&&((m.player_a===me&&!m.accepted_a)||(m.player_b===me&&!m.accepted_b));
+    return {st:mustAnswer?`<b class="in">Défi reçu</b>`:"En attente de réponse",answer:mustAnswer,open:false};}
+  if(n>=NSTEP)return {st:"Draft terminé",open:false};
+  return {st:turn===me?`<b style="color:var(--cyan)">À toi de jouer</b> (étape ${n+1} sur ${NSTEP})`:`Étape ${n+1} sur ${NSTEP}`,open:mine};}
+const answerBtns=m=>`<button class="btn" data-acc="${m.id}">Accepter</button><button class="sm danger" data-dec="${m.id}">Refuser</button>`;
 const pname=id=>S.names.get(id)||"?";
 async function loadDraft(){
   const t=S.cur;if(!t)return go("list","list");$("draftTitle").textContent="Draft : "+t.name;errList("draftErr",[]);
@@ -1079,10 +1099,10 @@ function renderDraft(){
   else if(reg)$("newMatch").innerHTML=`<div class="field"><label for="mb">Ton adversaire</label><select id="mb">${opts(me)}</select></div><button class="btn" id="mnew">Ouvrir la salle</button>`;
   else $("newMatch").innerHTML=`<p class="note" style="margin:0">Inscris-toi au tournoi pour ouvrir une salle de draft.</p>`;
   if(mg&&$("mb")&&S.draftEntries[1])$("mb").value=S.draftEntries[1];
-  $("matches").innerHTML=S.matches.length?S.matches.map(m=>{const n=m.steps.length,mine=[m.player_a,m.player_b].includes(me);
-    const canDel=mg||(m.created_by===me&&!n);
-    return `<div class="mrow"><h3>${esc(pname(m.player_a))} contre ${esc(pname(m.player_b))}</h3><span class="st">${n>=8?"Draft terminé":n?`Étape ${n+1} sur 8`:"Pas encore commencé"}</span>
-      <button class="${mine&&n<8?"btn":"sm"}" data-room="${m.id}">${mine&&n<8?"Rejoindre ma salle":"Regarder"}</button>${canDel?`<button class="sm danger" data-mdel="${m.id}">Supprimer</button>`:""}</div>`;}).join("")
+  $("matches").innerHTML=S.matches.length?S.matches.map(m=>{const n=m.steps.length,mine=[m.player_a,m.player_b].includes(me),ms=matchStatus(m);
+    const canDel=mg||(mine&&!n&&!ms.answer);
+    return `<div class="mrow"><h3>${esc(pname(m.player_a))} contre ${esc(pname(m.player_b))}</h3><span class="st">${ms.st}</span>
+      ${ms.answer?answerBtns(m):`<button class="${ms.open?"btn":"sm"}" data-room="${m.id}">${ms.open?"Rejoindre ma salle":m.status==="pending"&&mine?"Ouvrir la salle":"Regarder"}</button>`}${canDel?`<button class="sm danger" data-mdel="${m.id}">${mine&&m.status!=="active"?"Annuler":"Supprimer"}</button>`:""}</div>`;}).join("")
     :`<p class="empty">Aucune salle ouverte pour l'instant.</p>`;
 }
 $("newMatch").addEventListener("click",async e=>{if(!e.target.closest("#mnew"))return;
@@ -1097,15 +1117,23 @@ $("matches").addEventListener("click",async e=>{
 $("draftReload").addEventListener("click",loadDraft);
 
 let matchSub=null,matchPoll=null;
-function openRoom(m){if(!m)return;S.match=m;if(!m.tournament_id)S.roomFrom="free";else S.roomFrom="draft";S.pending=null;S.mq="";S.mel="";$("mq").value="";go("match","list");
+function openRoom(m){if(!m)return;S.match=m;if(!m.tournament_id)S.roomFrom="free";else S.roomFrom="draft";S.pending=null;S.mq="";S.mel="";$("mq").value="";go("match",m.tournament_id?"list":"free");
   stopMatch();
   matchSub=sb.channel("match-"+m.id).on("postgres_changes",{event:"UPDATE",schema:"public",table:"matches",filter:`id=eq.${m.id}`},p=>{S.match=p.new;renderMatch();}).subscribe();
-  matchPoll=setInterval(refreshMatch,6000);}
-function stopMatch(){if(matchSub){sb.removeChannel(matchSub);matchSub=null;}if(matchPoll){clearInterval(matchPoll);matchPoll=null;}}
+  matchPoll=setInterval(refreshMatch,4000);clearInterval(timerInt);timerInt=setInterval(tickTimer,250);}
+function stopMatch(){clearInterval(timerInt);timerInt=null;if(matchSub){sb.removeChannel(matchSub);matchSub=null;}if(matchPoll){clearInterval(matchPoll);matchPoll=null;}}
 async function refreshMatch(){if(!S.match)return;const {data}=await sb.from("matches").select("*").eq("id",S.match.id).maybeSingle();
-  if(data&&data.steps.length!==S.match.steps.length){S.match=data;renderMatch();}}
+  if(data&&(data.steps.length!==S.match.steps.length||data.status!==S.match.status||data.turn_started_at!==S.match.turn_started_at||data.accepted_a!==S.match.accepted_a||data.accepted_b!==S.match.accepted_b)){S.match=data;renderMatch();}}
+let timerInt=null;
+function tickTimer(){const m=S.match,els=[$("mtimer"),$("mtimer2")],bar=$("mtbar");
+  if(!m||!active(m)||m.steps.length>=NSTEP||!m.turn_started_at){els.forEach(e=>e.textContent="");bar.style.width="0";return;}
+  const ms=new Date(m.turn_started_at).getTime()+TURN_S*1000-Date.now(),left=Math.max(0,Math.ceil(ms/1000));
+  els.forEach(e=>{e.textContent=left+" s";e.classList.toggle("urgent",left<=10);});
+  bar.style.width=Math.max(0,Math.min(100,ms/(TURN_S*10)))+"%";bar.parentElement.classList.toggle("urgent",left<=10);
+  // délai écoulé : le serveur joue une carte au hasard pour le joueur
+  if(ms<=-800&&myId()&&Date.now()-(S.lastTimeout||0)>2500){S.lastTimeout=Date.now();sb.rpc("draft_timeout",{match:m.id}).then(()=>refreshMatch());}}
 function matchState(m){const A=m.first_player,B=A===m.player_a?m.player_b:m.player_a,n=m.steps.length;
-  const cur=n<8?SEQ[n]:null;return {A,B,n,act:cur?.[0],turn:cur?(cur[1]===0?A:B):null};}
+  const cur=n<NSTEP&&active(m)?SEQ[n]:null;return {A,B,n,act:cur?.[0],turn:cur?(cur[1]===0?A:B):null};}
 function renderMatch(){
   const m=S.match;if(!m)return;const t=m.tournament_id?(S.tours.find(x=>x.id===m.tournament_id)||S.cur||{}):{},me=myId(),{A,B,n,act,turn}=matchState(m);
   $("matchTitle").textContent=`${pname(m.player_a)} contre ${pname(m.player_b)}`;
@@ -1114,15 +1142,23 @@ function renderMatch(){
   const fresh=seen!==undefined&&n>seen?m.steps[n-1]:null;
   if(seen!==undefined&&n>seen&&turn===me)ding("turn");
   const fx=s=>fresh&&s.card===fresh.card?" just":"";
+  const waiting=!active(m);$("v-match").classList.toggle("waiting",waiting);
+  const mustAnswer=m.status==="pending"&&((m.player_a===me&&!m.accepted_a)||(m.player_b===me&&!m.accepted_b));
+  const others=[m.player_a,m.player_b].filter(p=>!(p===m.player_a?m.accepted_a:m.accepted_b)).map(pname);
+  $("mwait").classList.toggle("hide",!waiting);
+  if(S.wasWaiting?.[m.id]&&!waiting&&turn===me)ding("turn");S.wasWaiting={...(S.wasWaiting||{}),[m.id]:waiting};
+  $("mwait").innerHTML=m.status==="declined"?`<h3>Défi refusé</h3><p>Le draft n'aura pas lieu.</p>`
+    :mustAnswer?`<h3>${esc(pname(m.created_by))} te défie</h3><p>Accepte pour lancer le draft : chacun bannit 2 cartes et en choisit 4, avec ${TURN_S} secondes par sélection.</p><div class="row">${answerBtns(m)}</div>`
+    :`<h3>En attente de ${esc(others.join(" et ")||"l'adversaire")}</h3><p>Le draft commencera dès que ${others.length>1?"les deux joueurs auront":"ton adversaire aura"} accepté. Cette page se met à jour toute seule.</p>`;
   const t1=$("turn");t1.className="turn"+(turn===me?" mine":"");
-  t1.textContent=n>=8?"Draft terminé.":turn===me?`À toi de ${act==="ban"?"bannir":"choisir"} une carte.`:`${pname(turn)} doit ${act==="ban"?"bannir":"choisir"} une carte.`;
+  t1.textContent=waiting?"Draft pas encore commencé.":n>=NSTEP?"Draft terminé.":turn===me?`À toi de ${act==="ban"?"bannir":"choisir"} une carte.`:`${pname(turn)} doit ${act==="ban"?"bannir":"choisir"} une carte.`;
   $("seq").innerHTML=SEQ.map(([a,side],i)=>{const st=m.steps[i],who=side===0?A:B;
-    return `<div class="${a}${i===n?" now":""}${fresh&&i===n-1?" fresh":""}"><span>${i+1}. ${a==="ban"?"Ban":"Pick"} : ${esc(pname(who))}</span>${st?`<b>${esc(cname(st.card))}</b>`:""}</div>`;}).join("");
-  const side=id=>{const mine=m.steps.filter(s=>s.by===id);const row=(arr,lbl)=>`<p class="lbl">${lbl}</p><div class="mini">${arr.map(s=>`<div class="c${s.action==="ban"?" isban":""}${fx(s)}" data-n="${s.card}" style="${cardStyle(s.card)}">${cardInner(s.card)}</div>`).join("")}${"<div class=\"slot\"></div>".repeat(Math.max(0,2-arr.length))}</div>`;
-    return `<div class="side${n<8&&turn===id?" active":""}${id===me?" you":""}"><h3>${esc(pname(id))}${id===me?"<small>Toi</small>":""}${id===A?"<small>Commence</small>":""}${n<8&&turn===id?`<small class="turn-b">${id===me?"À toi":"Son tour"}</small>`:""}</h3>${row(mine.filter(s=>s.action==="pick"),"Cartes choisies")}${row(mine.filter(s=>s.action==="ban"),"Cartes bannies")}</div>`;};
+    return `<div class="${a}${i===n&&active(m)?" now":""}${fresh&&i===n-1?" fresh":""}"><span>${i+1}. ${a==="ban"?"Ban":"Pick"} : ${esc(pname(who))}</span>${st?`<b>${esc(cname(st.card))}</b>${st.auto?`<em class="auto">au hasard</em>`:""}`:""}</div>`;}).join("");
+  const side=id=>{const mine=m.steps.filter(s=>s.by===id);const row=(arr,lbl)=>`<p class="lbl">${lbl}</p><div class="mini">${arr.map(s=>`<div class="c${s.action==="ban"?" isban":""}${fx(s)}" data-n="${s.card}" style="${cardStyle(s.card)}">${cardInner(s.card)}</div>`).join("")}${"<div class=\"slot\"></div>".repeat(Math.max(0,(lbl==="Cartes choisies"?4:2)-arr.length))}</div>`;
+    return `<div class="side${n<NSTEP&&turn===id?" active":""}${id===me?" you":""}"><h3>${esc(pname(id))}${id===me?"<small>Toi</small>":""}${id===A?"<small>Commence</small>":""}${n<NSTEP&&turn===id?`<small class="turn-b">${id===me?"À toi":"Son tour"}</small>`:""}</h3>${row(mine.filter(s=>s.action==="pick"),"Cartes choisies")}${row(mine.filter(s=>s.action==="ban"),"Cartes bannies")}</div>`;};
   $("sides").innerHTML=side(A)+side(B);
   const used=new Map(m.steps.map(s=>[s.card,s]));const q=S.mq.trim().toLowerCase();const myTurn=turn===me;
-  $("turn2").textContent=n>=8?"Draft terminé":myTurn?`À toi de ${act==="ban"?"bannir":"choisir"}`:`Au tour de ${pname(turn)}`;$("turn2").className=myTurn&&n<8?"mine":"";
+  $("turn2").textContent=n>=NSTEP?"Draft terminé":myTurn?`À toi de ${act==="ban"?"bannir":"choisir"}`:`Au tour de ${pname(turn)}`;$("turn2").className=myTurn&&n<NSTEP?"mine":"";tickTimer();
   $("mfilters").querySelectorAll("[data-mel]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.mel===(S.mel||"")));
   const pool=CARDS.filter(c=>!used.has(c[0])&&(!S.mel||c[2]===S.mel)&&(!t.required_rarity||c[3]===t.required_rarity)&&!t.banned_cards?.includes(c[0])&&(!q||c[1].toLowerCase().includes(q)||(DATA.get(c[0])?.search||"").includes(q)));
   $("mgrid").innerHTML=pool.map(c=>{const n2=c[0],u=used.get(n2);
@@ -1230,16 +1266,15 @@ function ding(kind){if(!soundOn)return;try{actx=actx||new (window.AudioContext||
 async function loadFree(){
   const me=myId();$("v-free").classList.toggle("guest",!me);
   if(!me){const {data:all}=await sb.from("matches").select("*").is("tournament_id",null).order("created_at",{ascending:false}).limit(40);
-    S.freeMine=[];S.freeAll=(all||[]).filter(m=>m.steps.length<8).slice(0,15);return renderFree();}
+    S.freeMine=[];S.freeAll=(all||[]).filter(m=>active(m)&&m.steps.length<NSTEP).slice(0,15);return renderFree();}
   const [{data:mine},{data:all}]=await Promise.all([
     sb.from("matches").select("*").is("tournament_id",null).or(`player_a.eq.${me},player_b.eq.${me}`).order("created_at",{ascending:false}).limit(30),
     sb.from("matches").select("*").is("tournament_id",null).order("created_at",{ascending:false}).limit(40)]);
-  S.freeMine=mine||[];S.freeAll=(all||[]).filter(m=>m.steps.length<8&&![m.player_a,m.player_b].includes(me)).slice(0,15);renderFree();}
-function freeRow(m,mine){const me=myId(),n=m.steps.length,{turn}=matchState(m);
+  S.freeMine=mine||[];S.freeAll=(all||[]).filter(m=>active(m)&&m.steps.length<NSTEP&&![m.player_a,m.player_b].includes(me)).slice(0,15);renderFree();}
+function freeRow(m,mine){const me=myId(),n=m.steps.length,ms=matchStatus(m);
   const opp=mine?(m.player_a===me?m.player_b:m.player_a):null;
-  const st=n>=8?"Draft terminé":turn===me?`<b style="color:var(--cyan)">À toi de jouer</b> (étape ${n+1} sur 8)`:n?`Étape ${n+1} sur 8`:"Pas encore commencé";
-  return `<div class="mrow"><h3>${mine?"Contre "+esc(pname(opp)):`${esc(pname(m.player_a))} contre ${esc(pname(m.player_b))}`}</h3><span class="st">${st}</span>
-    <button class="${mine&&n<8?"btn":"sm"}" data-froom="${m.id}">${mine&&n<8?"Jouer":"Regarder"}</button>${mine&&!n?`<button class="sm danger" data-fdel="${m.id}">Annuler</button>`:""}</div>`;}
+  return `<div class="mrow"><h3>${mine?(m.created_by===me?"Ton défi à ":"Défi de ")+esc(pname(opp)):`${esc(pname(m.player_a))} contre ${esc(pname(m.player_b))}`}</h3><span class="st">${ms.st}</span>
+    ${ms.answer?answerBtns(m):m.status==="declined"?"":`<button class="${ms.open?"btn":"sm"}" data-froom="${m.id}">${ms.open?"Jouer":m.status==="pending"?"Ouvrir la salle":"Regarder"}</button>`}${mine&&!n&&!ms.answer?`<button class="sm danger" data-fdel="${m.id}">${m.status==="declined"?"Effacer":"Annuler"}</button>`:""}</div>`;}
 function renderFree(){
   if(myId())renderFound();
   $("fmine").innerHTML=S.freeMine?.length?S.freeMine.map(m=>freeRow(m,true)).join(""):`<p class="empty">Aucun défi pour l'instant. Défie un joueur à gauche.</p>`;
@@ -1252,19 +1287,30 @@ $("fq").addEventListener("input",e=>{S.fq=e.target.value;renderFound();});
 $("ffound").addEventListener("click",async e=>{const b=e.target.closest("[data-chal]");if(!b)return;const me=myId(),opp=b.dataset.chal;errList("ferr",[]);
   const {data,error}=await sb.from("matches").insert({tournament_id:null,player_a:me,player_b:opp}).select().single();
   if(error)return errList("ferr",[error.message]);
-  await sb.from("messages").insert({channel:dmCh(opp),body:`Je te défie en draft ! Ouvre l'onglet Draft pour rejoindre la salle.`});
+  await sb.from("messages").insert({channel:dmCh(opp),body:`Je te défie en draft ! Accepte le défi dans l'onglet Draft pour lancer la partie.`});
   S.fq="";$("fq").value="";renderFound();openRoom(data);});
 document.addEventListener("click",async e=>{
   const r=e.target.closest("[data-froom]");if(r){const m=[...(S.freeMine||[]),...(S.freeAll||[])].find(x=>x.id===r.dataset.froom);if(m)openRoom(m);return;}
   const d=e.target.closest("[data-fdel]");if(!d)return;if(d.dataset.c!=="1"){d.dataset.c="1";d.textContent="Confirmer";return;}
   const {error}=await sb.from("matches").delete().eq("id",d.dataset.fdel);if(error)errList("ferr",[error.message]);loadFree();});
+document.addEventListener("click",async e=>{const a=e.target.closest("[data-acc],[data-dec]");if(!a)return;
+  const id=a.dataset.acc||a.dataset.dec,acc=!!a.dataset.acc;a.disabled=true;
+  const {error}=await sb.rpc("answer_match",{match:id,accept:acc});a.disabled=false;
+  if(error){const box=S.view==="free"?"ferr":S.view==="draft"?"draftErr":"merr";if(box==="merr")$("merr").textContent=error.message;else errList(box,[error.message]);return;}
+  const {data}=await sb.from("matches").select("*").eq("id",id).maybeSingle();
+  if(acc&&data)return openRoom(data);
+  if(S.view==="match"&&data){S.match=data;renderMatch();}else if(S.view==="free")loadFree();else if(S.view==="draft")loadDraft();});
 let matchNew=null;
 function startMatchWatch(){if(matchNew)sb.removeChannel(matchNew);
   matchNew=sb.channel("new-matches").on("postgres_changes",{event:"INSERT",schema:"public",table:"matches"},p=>{const m=p.new,me=myId();
     if(!me||m.created_by===me||![m.player_a,m.player_b].includes(me))return;
     if(S.view==="free")loadFree();else if(!m.tournament_id){S.freeNew++;renderChrome();}
     if(!m.tournament_id)ding("defi");
-    if(m.tournament_id&&S.view==="draft")loadDraft();}).subscribe();}
+    if(m.tournament_id&&S.view==="draft")loadDraft();})
+  .on("postgres_changes",{event:"UPDATE",schema:"public",table:"matches"},p=>{const m=p.new,me=myId();
+    if(!me||![m.player_a,m.player_b].includes(me))return;
+    if(m.status==="active"&&!m.steps?.length&&m.created_by===me&&!(S.acceptedSeen||(S.acceptedSeen=new Set())).has(m.id)){S.acceptedSeen.add(m.id);ding("defi");}
+    if(S.view==="free")loadFree();else if(S.view==="draft"&&m.tournament_id)loadDraft();}).subscribe();}
 
 /* ---------- chat (panneau fixe à droite) ---------- */
 const dmCh=other=>"dm:"+[myId(),other].sort().join(":");
