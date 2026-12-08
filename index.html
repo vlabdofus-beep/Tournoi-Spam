@@ -283,7 +283,9 @@ select:focus{border-bottom-color:var(--cyan);outline:none}
 .seq div.ban{border-top-color:var(--bad)}.seq div.pick{border-top-color:var(--ok)}
 .seq div.now{outline:2px solid var(--cyan);outline-offset:-2px}
 .seq div span{display:block;color:var(--mut);font-size:13px}
-.seq div b{font-weight:600;overflow-wrap:anywhere;hyphens:auto}
+.seq div b{font-weight:600;overflow-wrap:break-word;hyphens:auto}
+.c b{hyphens:auto;overflow-wrap:break-word}
+#decksBox.three .slot .c .x{width:20px;height:20px;font-size:13px;top:2px;right:2px}
 @media(max-width:760px){.seq{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .turn{font-family:"Lilita One",system-ui,sans-serif;font-size:24px;margin:0 0 6px}
 .turn.mine{color:var(--cyan)}
@@ -1112,7 +1114,7 @@ function renderMatch(){
   const t1=$("turn");t1.className="turn"+(turn===me?" mine":"");
   t1.textContent=n>=8?"Draft terminé.":turn===me?`À toi de ${act==="ban"?"bannir":"choisir"} une carte.`:`${pname(turn)} doit ${act==="ban"?"bannir":"choisir"} une carte.`;
   $("seq").innerHTML=SEQ.map(([a,side],i)=>{const st=m.steps[i],who=side===0?A:B;
-    return `<div class="${a}${i===n?" now":""}${fresh&&i===n-1?" fresh":""}"><span>${i+1}. ${a==="ban"?"Ban":"Pick"} de ${esc(pname(who))}</span>${st?`<b>${esc(cname(st.card))}</b>`:""}</div>`;}).join("");
+    return `<div class="${a}${i===n?" now":""}${fresh&&i===n-1?" fresh":""}"><span>${i+1}. ${a==="ban"?"Ban":"Pick"} : ${esc(pname(who))}</span>${st?`<b>${esc(cname(st.card))}</b>`:""}</div>`;}).join("");
   const side=id=>{const mine=m.steps.filter(s=>s.by===id);const row=(arr,lbl)=>`<p class="lbl">${lbl}</p><div class="mini">${arr.map(s=>`<div class="c${s.action==="ban"?" isban":""}${fx(s)}" data-n="${s.card}" style="${cardStyle(s.card)}">${cardInner(s.card)}</div>`).join("")}${"<div class=\"slot\"></div>".repeat(Math.max(0,2-arr.length))}</div>`;
     return `<div class="side${n<8&&turn===id?" active":""}${id===me?" you":""}"><h3>${esc(pname(id))}${id===me?"<small>Toi</small>":""}${id===A?"<small>Commence</small>":""}${n<8&&turn===id?`<small class="turn-b">${id===me?"À toi":"Son tour"}</small>`:""}</h3>${row(mine.filter(s=>s.action==="pick"),"Cartes choisies")}${row(mine.filter(s=>s.action==="ban"),"Cartes bannies")}</div>`;};
   $("sides").innerHTML=side(A)+side(B);
