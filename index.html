@@ -535,7 +535,8 @@ td .dc{margin:2px 0 0}
         <div class="field"><label for="tDay">Date et heure du tournoi</label><div class="dt"><input id="tDay" type="text" inputmode="numeric" placeholder="JJ/MM/AAAA" maxlength="10" autocomplete="off" aria-label="Date du tournoi (JJ/MM/AAAA)"><input id="tTime" type="text" inputmode="numeric" placeholder="HH:MM" maxlength="5" autocomplete="off" aria-label="Heure du tournoi (HH:MM, de 00:00 à 23:59)"></div><small>Format JJ/MM/AAAA et HH:MM (de 00:00 à 23:59), heure de Paris.</small></div>
         <div class="field"><label for="tDesc">Description</label><textarea id="tDesc" maxlength="500" placeholder="Date, format des matchs, lots, lien Discord…"></textarea></div>
         <div class="field"><label>Nombre de decks par joueur</label><div class="seg" id="tDecks"><button type="button" data-v="0" aria-pressed="false">Sans deck</button><button type="button" data-v="1" aria-pressed="false">1</button><button type="button" data-v="2" aria-pressed="true">2</button><button type="button" data-v="3" aria-pressed="false">3</button></div></div>
-        <div class="rule hide" id="rDraft"><div class="tg"><p>Format draft<small>Une salle de pick &amp; ban par match. Chaque joueur bannit 2 cartes et en choisit 4, soit un deck SPAM. 40 secondes par sélection.</small></p><button type="button" class="sw" id="tDraft" role="switch" aria-checked="false" aria-label="Format draft"></button></div></div>
+        <div class="rule hide" id="rDraft"><div class="tg"><p>Format draft<small>Une salle de pick &amp; ban par match. Chaque joueur bannit 2 cartes et en choisit 4, soit un deck SPAM. 40 secondes par sélection.</small></p><button type="button" class="sw" id="tDraft" role="switch" aria-checked="false" aria-label="Format draft"></button></div>
+          <div class="tg hide" id="rFear" style="margin-top:12px"><p>Fearless<small>Dans un même duel, les cartes choisies lors d'un draft restent bannies pour les parties suivantes du BO.</small></p><button type="button" class="sw" id="tFear" role="switch" aria-checked="false" aria-label="Fearless"></button></div></div>
       </div>
       <div>
         <div class="rule"><div class="tg"><p>Inscription ouverte à tous<small>Désactivée, seuls les joueurs que tu coches pourront s'inscrire.</small></p><button type="button" class="sw" id="tPubOn" role="switch" aria-checked="true" aria-label="Inscription ouverte à tous"></button></div>
@@ -603,6 +604,7 @@ td .dc{margin:2px 0 0}
   <div class="seq" id="seq"></div>
   <div class="sides" id="sides"></div>
   <div class="picker">
+    <p class="note hide" id="fearNote"></p>
     <div class="mbar"><h2>Cartes disponibles</h2><span id="turn2"></span><span class="timer" id="mtimer2"></span></div>
     <div class="filters" id="mfilters"><input type="search" id="mq" placeholder="Carte, capacité ou passif" aria-label="Chercher une carte"></div>
     <div class="grid" id="mgrid"></div>
@@ -724,6 +726,7 @@ const cardTitle=n=>{const c=BY.get(n);return c?`${c[1]}, ${EL[c[2]][0]}, ${RAR[c
 function rulesList(t){
   const r=[...(t.invite_only?[["Sur invitation",1]]:[])];
   if(t.format==="draft")r.push(["Draft : 2 bans et 4 picks par joueur et par match",1]);
+  if(t.format==="draft"&&t.fearless)r.push(["Fearless : les picks restent bannis pour la suite du BO",1]);
   else if(!t.deck_count)r.push(["Inscription sans deck",0]);
   else r.push([`${plural(t.deck_count,"deck")} de 4 cartes`,0],[t.allow_duplicates?"Doublons autorisés":"Chaque carte une seule fois",t.allow_duplicates]);
   if(t.bracket_enabled)r.push([`Bracket en ${(t.bracket_format||"bo1").toUpperCase()}`,0]);
@@ -1002,6 +1005,7 @@ function syncForm(){const f=S.form;
   $("tDecks").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.v===f.decks));
   if(f.decks>0)f.draft=false;
   $("rDraft").classList.toggle("hide",f.decks!==0);$("tDraft").setAttribute("aria-checked",f.draft);
+  $("rFear").classList.toggle("hide",!f.draft);$("tFear").setAttribute("aria-checked",!!f.fear);
   const cardsOn=f.decks>0||f.draft;$("rDup").classList.toggle("hide",!f.decks);$("rReq").classList.toggle("hide",!f.decks);
   $("rRar").classList.toggle("hide",!cardsOn);$("rBan").classList.toggle("hide",!cardsOn);$("rRarSub").textContent=f.draft?"Toutes les cartes du draft.":"Toutes les cartes des decks.";
   [["tDup","dup"],["tReqOn","reqOn"],["tRarOn","rarOn"],["tBanOn","banOn"]].forEach(([id,k])=>$(id).setAttribute("aria-checked",!!f[k]));
@@ -1025,6 +1029,7 @@ $("tRar").addEventListener("change",syncForm);
 $("tDay").addEventListener("input",e=>{const i=e.target;if(e.inputType?.startsWith("delete"))return;let v=i.value.replace(/\D/g,"").slice(0,8);
   if(v.length>4)v=v.slice(0,2)+"/"+v.slice(2,4)+"/"+v.slice(4);else if(v.length>2)v=v.slice(0,2)+"/"+v.slice(2);i.value=v;});
 $("tTime").addEventListener("input",e=>{const i=e.target;if(e.inputType?.startsWith("delete"))return;let v=i.value.replace(/\D/g,"").slice(0,4);if(v.length>2)v=v.slice(0,2)+":"+v.slice(2);i.value=v;});
+$("tFear").addEventListener("click",()=>{S.form.fear=!S.form.fear;syncForm();});
 $("tBracket").addEventListener("click",()=>{S.form.bracket=!S.form.bracket;syncForm();});
 $("tDraft").addEventListener("click",()=>{S.form.draft=!S.form.draft;syncForm();});
 $("tPubOn").addEventListener("click",()=>{S.form.pub=!S.form.pub;syncForm();});
@@ -1037,7 +1042,7 @@ $("tBanAdd").addEventListener("change",e=>{const n=+e.target.value;if(n&&!S.form
 $("tBanList").addEventListener("click",e=>{const b=e.target.closest("[data-unban]");if(b){S.form.ban=S.form.ban.filter(x=>x!==+b.dataset.unban);syncForm();}});
 function resetForm(){S.editId=null;S.form={bracket:false,bo:"bo1",decks:2,draft:false,dup:false,reqOn:false,rarOn:false,banOn:false,ban:[],pub:true,inv:new Set(),invQ:""};$("tInvQ").value="";writeDateFR(null);$("tName").value="";$("tDesc").value="";$("tReq").value="";errList("tErr",[]);syncForm();}
 $("tCancel").addEventListener("click",resetForm);
-async function editTour(t){S.editId=t.id;S.form={bracket:!!t.bracket_enabled,bo:t.bracket_format||"bo1",decks:t.deck_count,draft:t.format==="draft",dup:t.allow_duplicates,reqOn:!!t.required_card,rarOn:!!t.required_rarity,banOn:!!t.banned_cards?.length,ban:[...(t.banned_cards||[])],pub:!t.invite_only,inv:new Set(),invQ:""};
+async function editTour(t){S.editId=t.id;S.form={fear:!!t.fearless,bracket:!!t.bracket_enabled,bo:t.bracket_format||"bo1",decks:t.deck_count,draft:t.format==="draft",dup:t.allow_duplicates,reqOn:!!t.required_card,rarOn:!!t.required_rarity,banOn:!!t.banned_cards?.length,ban:[...(t.banned_cards||[])],pub:!t.invite_only,inv:new Set(),invQ:""};
   if(t.invite_only){const {data}=await sb.from("tournament_invites").select("user_id").eq("tournament_id",t.id);S.form.inv=new Set((data||[]).map(x=>x.user_id));}$("tInvQ").value="";
   $("tName").value=t.name;writeDateFR(t.starts_at);$("tDesc").value=t.description||"";if(t.required_rarity)$("tRar").value=t.required_rarity;syncForm();$("tReq").value=t.required_card||"";
   errList("tErr",[]);$("tForm").scrollIntoView({behavior:"smooth"});}
@@ -1050,10 +1055,10 @@ $("tForm").addEventListener("submit",async e=>{
   if(f.decks&&f.reqOn&&!req)er.push("Choisis la carte imposée.");
   if(req&&ban.includes(req))er.push("La carte imposée ne peut pas être bannie.");
   if(req&&rar&&BY.get(req)[3]!==rar)er.push("La carte imposée doit être de la rareté imposée.");
-  if(cardsOn){const pool=CARDS.filter(c=>(!rar||c[3]===rar)&&!ban.includes(c[0])).length;const need=f.draft?8:f.dup?1:DECK_SIZE*f.decks-(req?f.decks-1:0);if(pool<need)er.push(`Pas assez de cartes disponibles avec ces règles (${pool} pour ${need} nécessaires).`);}
+  if(cardsOn){const pool=CARDS.filter(c=>(!rar||c[3]===rar)&&!ban.includes(c[0])).length;const need=f.draft?12:f.dup?1:DECK_SIZE*f.decks-(req?f.decks-1:0);if(pool<need)er.push(`Pas assez de cartes disponibles avec ces règles (${pool} pour ${need} nécessaires).`);}
   if(!f.pub&&!f.inv.size)er.push("Coche au moins un participant, ou rends l'inscription ouverte à tous.");
   if(er.length)return errList("tErr",er);
-  const row={bracket_enabled:!!f.bracket,bracket_format:f.bo||"bo1",starts_at:startsAt,invite_only:!f.pub,format:f.draft&&!f.decks?"draft":"standard",name,description:$("tDesc").value.trim(),deck_count:f.decks,allow_duplicates:!!f.decks&&f.dup,required_card:req,required_rarity:rar,banned_cards:ban};
+  const row={fearless:!!(f.draft&&!f.decks&&f.fear),bracket_enabled:!!f.bracket,bracket_format:f.bo||"bo1",starts_at:startsAt,invite_only:!f.pub,format:f.draft&&!f.decks?"draft":"standard",name,description:$("tDesc").value.trim(),deck_count:f.decks,allow_duplicates:!!f.decks&&f.dup,required_card:req,required_rarity:rar,banned_cards:ban};
   const q=S.editId?sb.from("tournaments").update(row).eq("id",S.editId).select().single():sb.from("tournaments").insert({...row,organizer_id:myId(),open:true,visible:false}).select().single();
   const {data:saved,error}=await q;if(error)return errList("tErr",[error.message]);
   const del=await sb.from("tournament_invites").delete().eq("tournament_id",saved.id);
@@ -1165,7 +1170,13 @@ $("matches").addEventListener("click",async e=>{
 $("draftReload").addEventListener("click",loadDraft);
 
 let matchSub=null,matchPoll=null;
-function openRoom(m){if(!m)return;S.match=m;if(!m.tournament_id)S.roomFrom="free";else S.roomFrom="draft";S.pending=null;S.mq="";S.mel="";$("mq").value="";go("match",m.tournament_id?"list":"free");
+async function loadFearLock(m){S.fearLock=new Set();const t=m.tournament_id&&S.tours.find(x=>x.id===m.tournament_id);
+  if(!t?.fearless)return;
+  const {data}=await sb.from("matches").select("id,player_a,player_b,steps,created_at").eq("tournament_id",m.tournament_id);
+  const pair=[m.player_a,m.player_b].sort().join();
+  (data||[]).filter(p=>p.id!==m.id&&[p.player_a,p.player_b].sort().join()===pair&&p.created_at<m.created_at)
+    .forEach(p=>p.steps.forEach(s=>{if(s.action==="pick")S.fearLock.add(s.card);}));}
+function openRoom(m){if(!m)return;S.fearLock=new Set();loadFearLock(m).then(()=>{if(S.match?.id===m.id&&S.view==="match")renderMatch();});S.match=m;if(!m.tournament_id)S.roomFrom="free";else S.roomFrom="draft";S.pending=null;S.mq="";S.mel="";$("mq").value="";go("match",m.tournament_id?"list":"free");
   stopMatch();
   matchSub=sb.channel("match-"+m.id).on("postgres_changes",{event:"UPDATE",schema:"public",table:"matches",filter:`id=eq.${m.id}`},p=>{S.match=p.new;renderMatch();}).subscribe();
   matchPoll=setInterval(refreshMatch,4000);clearInterval(timerInt);timerInt=setInterval(tickTimer,250);}
@@ -1208,7 +1219,10 @@ function renderMatch(){
   const used=new Map(m.steps.map(s=>[s.card,s]));const q=S.mq.trim().toLowerCase();const myTurn=turn===me;
   $("turn2").textContent=n>=NSTEP?"Draft terminé":myTurn?`À toi de ${act==="ban"?"bannir":"choisir"}`:`Au tour de ${pname(turn)}`;$("turn2").className=myTurn&&n<NSTEP?"mine":"";tickTimer();
   $("mfilters").querySelectorAll("[data-mel]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.mel===(S.mel||"")));
-  const pool=CARDS.filter(c=>!used.has(c[0])&&(!S.mel||c[2]===S.mel)&&(!t.required_rarity||c[3]===t.required_rarity)&&!t.banned_cards?.includes(c[0])&&(!q||c[1].toLowerCase().includes(q)||(DATA.get(c[0])?.search||"").includes(q)));
+  const lock=S.fearLock||new Set();
+  $("fearNote").classList.toggle("hide",!lock.size);
+  if(lock.size)$("fearNote").innerHTML=`<b>Fearless :</b> ${plural(lock.size,"carte")} déjà choisie${lock.size>1?"s":""} dans ce duel ${lock.size>1?"sont bannies":"est bannie"} pour ce draft : ${[...lock].map(n=>esc(cname(n))).join(", ")}.`;
+  const pool=CARDS.filter(c=>!used.has(c[0])&&!lock.has(c[0])&&(!S.mel||c[2]===S.mel)&&(!t.required_rarity||c[3]===t.required_rarity)&&!t.banned_cards?.includes(c[0])&&(!q||c[1].toLowerCase().includes(q)||(DATA.get(c[0])?.search||"").includes(q)));
   $("mgrid").innerHTML=pool.map(c=>{const n2=c[0],u=used.get(n2);
     const tag=u?`<span class="tag ${u.action==="ban"?"ban":"pick"}">${u.action==="ban"?"Bannie":"Choisie"} par ${esc(pname(u.by))}</span>`:S.pending===n2?`<span class="tag lock">Sélection</span>`:"";
     return `<div class="cell"><button class="c${S.pending===n2?" sel":""}${u?(u.action==="ban"?" isban":" ispick"):""}${u&&fresh&&fresh.card===n2?" just":""}" style="${cardStyle(n2)}" data-mc="${n2}" ${u||!myTurn?"disabled":""}>${cardInner(n2,{extra:tag})}</button><button class="info" data-info="${n2}" aria-label="Fiche de ${esc(c[1])}">?</button></div>`;}).join("");
