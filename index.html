@@ -353,12 +353,19 @@ select:focus{border-bottom-color:var(--cyan);outline:none}
 .round{display:flex;flex-direction:column;justify-content:space-around;gap:14px;min-width:200px}
 .round h3{font-size:19px;color:var(--mut);margin-bottom:4px}
 .bm{background:var(--plum);display:flex;flex-direction:column}
-.bm button,.bm span{display:flex;justify-content:space-between;align-items:center;gap:8px;border:0;background:none;color:var(--ink);text-align:left;padding:9px 12px;font-weight:600;font-size:16px;min-height:40px}
-.bm button+button,.bm span+span,.bm button+span,.bm span+button{border-top:1px solid var(--line)}
-.bm button:hover:not(:disabled){background:var(--raise)}
-.bm button:disabled{cursor:default}
+.bm>button,.bm>span{display:flex;justify-content:space-between;align-items:center;gap:8px;border:0;background:none;color:var(--ink);text-align:left;padding:9px 12px;font-weight:600;font-size:16px;min-height:40px}
+.bm>button+button,.bm>span+span,.bm>button+span,.bm>span+button{border-top:1px solid var(--line)}
+.bm>button:hover:not(:disabled){background:var(--raise)}
+.bm>button:disabled{cursor:default}
 .bm .win{color:var(--cyan);box-shadow:inset 3px 0 0 var(--cyan)}
-.bm .lose{color:var(--mut);text-decoration:line-through}
+.bm .lose{color:var(--mut)}.bm .lose .pn{text-decoration:line-through}
+.bm .pn{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bm .sc{font:20px "Lilita One",system-ui,sans-serif;min-width:26px;text-align:center;background:var(--night);padding:2px 6px;color:var(--ink)}
+.bm .win .sc{background:var(--cyan);color:#0c0816}
+.bm .lose .sc{color:var(--mut)}
+.bfoot{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 12px;font-size:13px;color:var(--mut);border-top:1px solid var(--line)}
+.bfoot .lnk{background:none;border:0;color:var(--cyan);font-weight:600;font-size:13px;padding:2px 0;min-height:0;display:inline}
+.round{min-width:220px}
 .bm .tbd{color:var(--mut);font-weight:400;font-style:italic}
 .champ{font:28px "Lilita One",system-ui,sans-serif;color:var(--cyan);margin:0 0 16px}
 .freebox{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
@@ -1205,14 +1212,19 @@ async function renderBracket(){
   const br=t.bracket;
   if(!br){$("bracketBox").innerHTML=`<p class="empty">${mg?"Le bracket n'est pas encore généré. Ferme les inscriptions, puis clique sur « Générer le bracket » : les joueurs sont placés au hasard, avec des exemptions si leur nombre n'est pas une puissance de 2.":"Le bracket n'est pas encore généré par l'organisateur."}</p>`;return;}
   const total=br.rounds.length,champ=br.rounds[total-1][0].w;
-  const row=(m,side,r,i)=>{const id=m[side],other=m[side==="a"?"b":"a"];
-    if(!id)return `<span class="tbd">${r===0?"Exempt":"À venir"}</span>`;
-    const cls=m.w?(m.w===id?"win":"lose"):"";const me=myId();
-    const next=br.rounds[r+1]?.[Math.floor(i/2)];const can=m.a&&m.b&&(mg||([m.a,m.b].includes(me)&&!next?.w));
-    return `<button class="${cls}" ${can?`data-bw="${r}:${i}:${id}"`:"disabled"} ${can?`title="Désigner ${esc(pname(id))} vainqueur"`:""}>${esc(pname(id))}${m.w===id?"<small>Vainqueur</small>":""}</button>`;};
+  const bo3=(t.bracket_format||"bo1")==="bo3",me=myId();
+  const canEdit=(m,r,i)=>{const next=br.rounds[r+1]?.[Math.floor(i/2)];return !!(m.a&&m.b&&(mg||([m.a,m.b].includes(me)&&!next?.w)));};
+  const row=(m,side,r,i)=>{const id=m[side];
+    if(!id)return `<span class="tbd">${r===0&&m[side==="a"?"b":"a"]?"Exempt":"À venir"}</span>`;
+    const cls=m.w?(m.w===id?"win":"lose"):"";const sc=side==="a"?(m.sa||0):(m.sb||0);
+    const can=canEdit(m,r,i)&&!m.w;const bye=!m.a||!m.b;
+    return `<button class="${cls}" ${can?`data-bw="${r}:${i}:${id}" title="Donner la partie ${(m.sa||0)+(m.sb||0)+1} à ${esc(pname(id))}"`:"disabled"}><span class="pn">${esc(pname(id))}</span>${bye?"":`<b class="sc">${sc}</b>`}</button>`;};
+  const foot=(m,r,i)=>{if(!m.a||!m.b)return "";const played=(m.sa||0)+(m.sb||0);
+    const st=m.w?`${esc(pname(m.w))} l'emporte`:played?(bo3&&m.sa===1&&m.sb===1?"Partie décisive":`Partie ${played+1}`):(canEdit(m,r,i)?"Clique sur le gagnant de la partie":"Pas encore joué");
+    return `<div class="bfoot"><span>${st}</span>${canEdit(m,r,i)&&(played||m.w)?`<button class="lnk" data-breset="${r}:${i}">Corriger</button>`:""}</div>`;};
   const cc=champ?await champCard(t,champ):null;
-  $("bracketBox").innerHTML=(!champ&&!mg&&br.rounds.some((rd,r)=>rd.some((m,i)=>m.a&&m.b&&!m.w&&[m.a,m.b].includes(myId())))?`<p class="note">Ton match est prêt : après la partie, clique sur le nom du vainqueur pour le saisir.</p>`:"")+(champ?`<div class="vitrine">${cc?`<div class="c" data-n="${cc}" style="${cardStyle(cc)}" title="${esc(cardTitle(cc))}">${cardInner(cc,{big:true})}</div>`:""}<div><p>Vainqueur du tournoi</p><strong>${esc(pname(champ))}</strong>${cc?`<p>Avec ${esc(cname(cc))}</p>`:""}</div></div>`:mg?`<p class="note">Clique sur le nom du gagnant de chaque match pour le faire avancer. Un nouveau clic sur le même nom annule.</p>`:"")+
-    `<div class="bracket">${br.rounds.map((rd,r)=>`<div class="round"><h3>${roundName(r,total)}</h3>${rd.map((m,i)=>`<div class="bm">${row(m,"a",r,i)}${row(m,"b",r,i)}</div>`).join("")}</div>`).join("")}</div>`;
+  $("bracketBox").innerHTML=(!champ&&!mg&&br.rounds.some((rd,r)=>rd.some((m,i)=>m.a&&m.b&&!m.w&&[m.a,m.b].includes(myId())))?`<p class="note">Ton match est prêt : après chaque partie, clique sur le nom du gagnant. Le compteur avance et le vainqueur du match passe au tour suivant.</p>`:"")+(champ?`<div class="vitrine">${cc?`<div class="c" data-n="${cc}" style="${cardStyle(cc)}" title="${esc(cardTitle(cc))}">${cardInner(cc,{big:true})}</div>`:""}<div><p>Vainqueur du tournoi</p><strong>${esc(pname(champ))}</strong>${cc?`<p>Avec ${esc(cname(cc))}</p>`:""}</div></div>`:mg?`<p class="note">Après chaque partie, clique sur le nom du gagnant${bo3?" : il faut 2 parties gagnées pour remporter le match":""}. « Corriger » remet un match à 0-0.</p>`:"")+
+    `<div class="bracket">${br.rounds.map((rd,r)=>`<div class="round"><h3>${roundName(r,total)}</h3>${rd.map((m,i)=>`<div class="bm">${row(m,"a",r,i)}${row(m,"b",r,i)}${foot(m,r,i)}</div>`).join("")}</div>`).join("")}</div>`;
 }
 $("bGen").addEventListener("click",async e=>{const b=e.currentTarget,t=S.cur;const n=+b.dataset.n;
   if(n<2)return errList("bErr",["Il faut au moins deux inscrits pour générer un bracket."]);
@@ -1221,9 +1233,11 @@ $("bGen").addEventListener("click",async e=>{const b=e.currentTarget,t=S.cur;con
   const br=buildBracket((e2||[]).map(x=>x.user_id));
   const {error}=await sb.from("tournaments").update({bracket:br}).eq("id",t.id);if(error)return errList("bErr",[error.message]);
   t.bracket=br;await loadTours();S.cur=S.tours.find(x=>x.id===t.id)||t;renderBracket();});
-$("bracketBox").addEventListener("click",async e=>{const b=e.target.closest("[data-bw]");if(!b)return;const t=S.cur;
-  const [r,i,id]=b.dataset.bw.split(":");const m=t.bracket.rounds[+r][+i];
-  const {data,error}=await sb.rpc("report_result",{tid:t.id,r:+r,i:+i,w:m.w===id?null:id});if(error)return errList("bErr",[error.message]);
+$("bracketBox").addEventListener("click",async e=>{const b=e.target.closest("[data-bw],[data-breset]");if(!b)return;const t=S.cur;
+  if(b.dataset.breset&&b.dataset.c!=="1"){b.dataset.c="1";b.textContent="Remettre à 0-0 ?";return;}
+  const [r,i,id]=(b.dataset.bw||b.dataset.breset).split(":");b.disabled=true;
+  const {data,error}=await sb.rpc("bracket_game",{tid:t.id,r:+r,i:+i,w:id||null,reset:!!b.dataset.breset});b.disabled=false;
+  if(error)return errList("bErr",[error.message]);
   t.bracket=data;renderBracket();});
 
 async function champCard(t,id){
