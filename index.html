@@ -92,7 +92,8 @@ input::placeholder{color:#7d719a}
 /* le tapis de jeu : la pièce forte */
 .table{position:relative;padding:22px;background:
   repeating-linear-gradient(135deg,#ffffff05 0 2px,transparent 2px 14px),#1b1330;--cut:22px;clip-path:polygon(var(--cut) 0,100% 0,100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,0 100%,0 var(--cut))}
-.decks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.decks{display:grid;grid-template-columns:repeat(var(--nd,2),minmax(0,1fr));gap:22px}
+.decks.one{grid-template-columns:minmax(0,560px)}
 @media(max-width:760px){.decks{grid-template-columns:minmax(0,1fr)}.table{padding:14px}}
 @media(max-width:520px){.slots{gap:6px}.slot .c b{font-size:11px;padding:14px 4px 4px}.slot .c .eli{width:20px;height:20px}.tabs button{font-size:18px;padding:10px 12px 8px}.grid{grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}.btn{flex:1 1 auto}}
 .deck{padding:16px 14px 14px;background:#120c20;cursor:pointer;box-shadow:inset 0 4px 0 var(--line);transition:box-shadow .15s}
@@ -214,6 +215,54 @@ select:focus{border-bottom-color:var(--cyan);outline:none}
 .banlist button:hover{color:var(--bad)}
 .banlist button::after{content:" ×";color:var(--bad)}
 .mytours td .sw{vertical-align:middle}
+.quick{display:flex;gap:8px 14px;flex-wrap:wrap;align-items:center;margin-top:12px;padding-top:12px;border-top:1px solid var(--line);color:var(--mut)}
+.quick b{color:var(--ink)}
+/* draft */
+.matches{display:grid;gap:10px}
+.mrow{display:flex;gap:10px 16px;flex-wrap:wrap;align-items:center;background:var(--plum);padding:12px 16px}
+.mrow h3{font-size:21px;margin-right:auto}
+.mrow .st{color:var(--mut)}
+.newmatch{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;margin-bottom:18px}
+.newmatch .field{margin:0;min-width:200px}
+.seq{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;margin:6px 0 18px}
+.seq div{background:var(--plum);padding:8px 6px;min-height:64px;font-size:14px;line-height:1.2;border-top:4px solid var(--line)}
+.seq div.ban{border-top-color:var(--bad)}.seq div.pick{border-top-color:var(--ok)}
+.seq div.now{outline:2px solid var(--cyan);outline-offset:-2px}
+.seq div span{display:block;color:var(--mut);font-size:13px}
+.seq div b{font-weight:600}
+@media(max-width:760px){.seq{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.turn{font-family:"Lilita One";font-size:24px;margin:0 0 6px}
+.turn.mine{color:var(--cyan)}
+.sides{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-bottom:22px}
+@media(max-width:760px){.sides{grid-template-columns:minmax(0,1fr)}}
+.side{background:var(--plum);padding:14px}
+.side h3{font-size:22px;margin-bottom:10px}
+.side .lbl{font-weight:600;color:var(--mut);margin:8px 0 4px}
+.side .mini{grid-template-columns:repeat(4,minmax(0,96px));min-height:20px}
+.confirm{position:sticky;bottom:0;z-index:5;display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:#0c0816;padding:12px 16px;margin-top:12px;border-top:2px solid var(--cyan)}
+.tag.pick{background:var(--ok);color:#0c0816}
+/* chat */
+.chat{display:grid;grid-template-columns:260px minmax(0,1fr);gap:16px;min-height:520px}
+@media(max-width:760px){.chat{grid-template-columns:minmax(0,1fr)}}
+.chans{background:var(--plum);padding:12px;display:flex;flex-direction:column;gap:4px;max-height:640px;overflow:auto}
+.chans input{margin-bottom:8px}
+.chans button{text-align:left;border:0;background:none;color:var(--mut);padding:9px 10px;font-weight:600;font-size:16px;display:flex;justify-content:space-between;gap:8px}
+.chans button:hover{color:var(--ink);background:var(--raise)}
+.chans button[aria-current=true]{color:var(--ink);background:var(--raise);box-shadow:inset 3px 0 0 var(--cyan)}
+.chans .dot{min-width:20px;height:20px;padding:0 6px;background:var(--mag);color:#fff;font-size:12px;display:inline-flex;align-items:center;justify-content:center}
+.chans .hint{color:var(--mut);font-size:14px;padding:4px 10px}
+.pane{background:var(--plum);display:flex;flex-direction:column;min-height:520px;max-height:72vh}
+.pane h3{font-size:22px;padding:14px 16px;border-bottom:1px solid var(--line)}
+.msgs{flex:1;overflow:auto;padding:12px 16px;display:flex;flex-direction:column;gap:10px}
+.msg .who{font-weight:700;margin-right:8px}.msg .who.me{color:var(--cyan)}
+.msg time{color:var(--mut);font-size:13px}
+.msg p{margin:2px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.msg .del{border:0;background:none;color:var(--mut);font-size:13px;margin-left:8px;padding:0}
+.msg .del:hover{color:var(--bad)}
+.send{display:flex;gap:8px;padding:12px 16px;border-top:1px solid var(--line)}
+.send textarea{min-height:46px;height:46px;flex:1}
+.subtabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.tabs button .dot{margin-left:6px;min-width:20px;height:20px;padding:0 6px;background:var(--mag);color:#fff;font:600 12px "Barlow Semi Condensed";display:inline-flex;align-items:center;justify-content:center;vertical-align:3px}
 .invites{margin-top:10px}
 .invites .head{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
 .invites .head input{max-width:220px}
@@ -270,10 +319,7 @@ select:focus{border-bottom-color:var(--cyan);outline:none}
   <ul class="rules" id="entryRules"></ul>
   <p class="banned" id="entryBanned"></p>
   <div id="formNote"></div>
-  <div class="table"><div class="decks" id="decksBox">
-    <div class="deck active" data-deck="0" tabindex="0" role="button" aria-label="Choisir le deck 1"><h3>Deck 1 <small id="cnt0">0 sur 4</small></h3><div class="slots" id="slots0"></div></div>
-    <div class="deck" data-deck="1" tabindex="0" role="button" aria-label="Choisir le deck 2"><h3>Deck 2 <small id="cnt1">0 sur 4</small></h3><div class="slots" id="slots1"></div></div>
-  </div></div>
+  <div class="table" id="deckTable"><div class="decks" id="decksBox"></div></div>
   <div class="actions">
     <button class="btn" id="submit">Valider mon inscription</button>
     <button class="btn ghost" id="reset">Vider</button>
@@ -281,7 +327,7 @@ select:focus{border-bottom-color:var(--cyan);outline:none}
     <span id="saveMsg"></span>
   </div>
   <ul class="errs" id="errs"></ul>
-  <div class="picker">
+  <div class="picker" id="picker">
     <h2>Choisis tes cartes</h2>
     <p id="pickHelp"></p>
     <div class="filters" id="filters"><input type="search" id="q" placeholder="Carte, capacité ou passif" aria-label="Chercher une carte, une capacité ou un passif"></div>
@@ -290,7 +336,7 @@ select:focus{border-bottom-color:var(--cyan);outline:none}
 </section>
 
 <section id="v-decks" class="hide">
-  <div class="backbar"><h2 id="decksTitle"></h2><button class="sm" data-go="back">Retour</button></div>
+  <div class="backbar"><h2 id="decksTitle"></h2><button class="sm hide" id="visBtn"></button><button class="sm" data-go="back">Retour</button></div>
   <div class="toolbar">
     <input type="search" id="rq" placeholder="Chercher un pseudo ou une carte" aria-label="Chercher un pseudo ou une carte">
     <span class="count" id="rcount"></span>
@@ -307,17 +353,18 @@ select:focus{border-bottom-color:var(--cyan);outline:none}
       <div>
         <div class="field"><label for="tName">Nom du tournoi</label><input id="tName" type="text" maxlength="60" required></div>
         <div class="field"><label for="tDesc">Description</label><textarea id="tDesc" maxlength="500" placeholder="Date, format des matchs, lots, lien Discord…"></textarea></div>
-        <div class="field"><label>Nombre de decks par joueur</label><div class="seg" id="tDecks"><button type="button" data-v="1" aria-pressed="false">1 deck</button><button type="button" data-v="2" aria-pressed="true">2 decks</button></div></div>
+        <div class="field"><label>Nombre de decks par joueur</label><div class="seg" id="tDecks"><button type="button" data-v="0" aria-pressed="false">Sans deck</button><button type="button" data-v="1" aria-pressed="false">1</button><button type="button" data-v="2" aria-pressed="true">2</button><button type="button" data-v="3" aria-pressed="false">3</button></div></div>
+        <div class="rule hide" id="rDraft"><div class="tg"><p>Format draft<small>Une salle de pick &amp; ban par match. Ordre en serpent : A, B, B, A puis A, B, B, A. Chaque joueur bannit 2 cartes et en choisit 2.</small></p><button type="button" class="sw" id="tDraft" role="switch" aria-checked="false" aria-label="Format draft"></button></div></div>
       </div>
       <div>
         <div class="rule"><div class="tg"><p>Inscription ouverte à tous<small>Désactivée, seuls les joueurs que tu coches pourront s'inscrire.</small></p><button type="button" class="sw" id="tPubOn" role="switch" aria-checked="true" aria-label="Inscription ouverte à tous"></button></div>
           <div class="sub invites hide" id="tInvBox"><div class="head"><input type="search" id="tInvQ" placeholder="Chercher un joueur" aria-label="Chercher un joueur"><span id="tInvCount"></span><button type="button" class="sm" id="tInvAll">Tout cocher</button><button type="button" class="sm" id="tInvNone">Tout décocher</button></div><div class="checks" id="tInvList"></div></div></div>
-        <div class="rule"><div class="tg"><p>Autoriser plusieurs fois la même carte<small>Dans un deck et entre les decks.</small></p><button type="button" class="sw" id="tDup" role="switch" aria-checked="false" aria-label="Autoriser plusieurs fois la même carte"></button></div></div>
-        <div class="rule"><div class="tg"><p>Imposer une carte<small>Elle sera dans chaque deck.</small></p><button type="button" class="sw" id="tReqOn" role="switch" aria-checked="false" aria-label="Imposer une carte"></button></div>
+        <div class="rule" id="rDup"><div class="tg"><p>Autoriser plusieurs fois la même carte<small>Dans un deck et entre les decks.</small></p><button type="button" class="sw" id="tDup" role="switch" aria-checked="false" aria-label="Autoriser plusieurs fois la même carte"></button></div></div>
+        <div class="rule" id="rReq"><div class="tg"><p>Imposer une carte<small>Elle sera dans chaque deck.</small></p><button type="button" class="sw" id="tReqOn" role="switch" aria-checked="false" aria-label="Imposer une carte"></button></div>
           <div class="sub hide" id="tReqBox"><select id="tReq" aria-label="Carte imposée"></select></div></div>
-        <div class="rule"><div class="tg"><p>Imposer une rareté<small>Toutes les cartes des decks.</small></p><button type="button" class="sw" id="tRarOn" role="switch" aria-checked="false" aria-label="Imposer une rareté"></button></div>
+        <div class="rule" id="rRar"><div class="tg"><p>Imposer une rareté<small id="rRarSub">Toutes les cartes des decks.</small></p><button type="button" class="sw" id="tRarOn" role="switch" aria-checked="false" aria-label="Imposer une rareté"></button></div>
           <div class="sub hide" id="tRarBox"><select id="tRar" aria-label="Rareté imposée"></select></div></div>
-        <div class="rule"><div class="tg"><p>Bannir des cartes<small>Elles ne pourront pas être jouées.</small></p><button type="button" class="sw" id="tBanOn" role="switch" aria-checked="false" aria-label="Bannir des cartes"></button></div>
+        <div class="rule" id="rBan"><div class="tg"><p>Bannir des cartes<small>Elles ne pourront pas être jouées.</small></p><button type="button" class="sw" id="tBanOn" role="switch" aria-checked="false" aria-label="Bannir des cartes"></button></div>
           <div class="sub hide" id="tBanBox"><select id="tBanAdd" aria-label="Ajouter une carte bannie"></select><div class="banlist" id="tBanList"></div></div></div>
       </div>
     </div>
@@ -328,6 +375,35 @@ select:focus{border-bottom-color:var(--cyan);outline:none}
     <h2 id="myToursTitle">Mes tournois</h2>
     <div class="scroll"><table class="mytours"><thead><tr><th>Tournoi</th><th>Inscriptions ouvertes</th><th>Decks visibles</th><th>Inscrits</th><th>Actions</th></tr></thead><tbody id="myTours"></tbody></table></div>
     <p class="errs" id="orgaErr"></p>
+  </div>
+</section>
+
+<section id="v-draft" class="hide">
+  <div class="backbar"><h2 id="draftTitle"></h2><button class="sm" id="draftReload">Actualiser</button><button class="sm" data-go="list">Retour aux tournois</button></div>
+  <div class="newmatch" id="newMatch"></div>
+  <p class="errs" id="draftErr"></p>
+  <div class="matches" id="matches"></div>
+</section>
+
+<section id="v-match" class="hide">
+  <div class="backbar"><h2 id="matchTitle"></h2><button class="sm" data-go="draft">Retour aux salles</button></div>
+  <p class="turn" id="turn"></p>
+  <div class="seq" id="seq"></div>
+  <div class="sides" id="sides"></div>
+  <div class="picker">
+    <h2>Cartes disponibles</h2>
+    <div class="filters"><input type="search" id="mq" placeholder="Carte, capacité ou passif" aria-label="Chercher une carte"></div>
+    <div class="grid" id="mgrid"></div>
+  </div>
+  <div class="confirm hide" id="mconfirm"><span id="mconfirmTxt"></span><button class="btn" id="mgo"></button><button class="btn ghost" id="mcancel">Annuler</button><span class="errs" id="merr"></span></div>
+</section>
+
+<section id="v-chat" class="hide">
+  <div class="subtabs seg" id="chatModes"><button type="button" data-m="public" aria-pressed="true">Général</button><button type="button" data-m="dm" aria-pressed="false">Messages privés</button><button type="button" data-m="tour" aria-pressed="false">Tournois</button></div>
+  <div class="chat">
+    <div class="chans" id="chans"></div>
+    <div class="pane"><h3 id="paneTitle">Général</h3><div class="msgs" id="msgs" aria-live="polite"></div>
+      <form class="send" id="sendForm"><textarea id="msgIn" maxlength="1000" placeholder="Écris un message" aria-label="Message"></textarea><button class="btn" type="submit">Envoyer</button></form></div>
   </div>
 </section>
 
@@ -371,7 +447,8 @@ const plural=(n,w)=>`${n} ${w}${n>1?"s":""}`;
 const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 const S={tab:"login",view:"login",back:"list",session:null,profile:null,tours:[],names:new Map(),myEntries:new Map(),cur:null,
   decks:[[],[]],active:0,el:"",q:"",rq:"",aq:"",regs:[],profiles:[],fiche:null,editId:null,
-  form:{decks:2,dup:false,reqOn:false,rarOn:false,banOn:false,ban:[],pub:true,inv:new Set(),invQ:""},myInvites:new Set()};
+  form:{decks:2,draft:false,dup:false,reqOn:false,rarOn:false,banOn:false,ban:[],pub:true,inv:new Set(),invQ:""},myInvites:new Set(),
+  match:null,matches:[],draftEntries:[],pending:null,mq:"",chat:{mode:"public",ch:"public",dms:[],unread:new Map(),dmQ:""}};
 const admin=()=>!!(S.profile?.is_admin&&!S.profile?.blocked);
 const orga=()=>!!((S.profile?.is_organizer||S.profile?.is_admin)&&!S.profile?.blocked);
 const canManage=t=>admin()||(orga()&&t?.organizer_id===S.session?.user.id);
@@ -390,7 +467,10 @@ const cardTitle=n=>{const c=BY.get(n);return c?`${c[1]}, ${EL[c[2]][0]}, ${RAR[c
 
 /* ---------- règles d'un tournoi ---------- */
 function rulesList(t){
-  const r=[...(t.invite_only?[["Sur invitation",1]]:[]),[`${plural(t.deck_count,"deck")} de 4 cartes`,0],[t.allow_duplicates?"Doublons autorisés":"Chaque carte une seule fois",t.allow_duplicates]];
+  const r=[...(t.invite_only?[["Sur invitation",1]]:[])];
+  if(t.format==="draft")r.push(["Draft : 2 bans et 2 picks par joueur et par match",1]);
+  else if(!t.deck_count)r.push(["Inscription sans deck",0]);
+  else r.push([`${plural(t.deck_count,"deck")} de 4 cartes`,0],[t.allow_duplicates?"Doublons autorisés":"Chaque carte une seule fois",t.allow_duplicates]);
   if(t.required_card)r.push([`Carte imposée : ${cname(t.required_card)}`,1]);
   if(t.required_rarity)r.push([`Rareté imposée : ${RAR[t.required_rarity]?.[0]||t.required_rarity}`,1]);
   if(t.banned_cards?.length){const k=t.banned_cards.length,x=k>1?"s":"";r.push([`${k} carte${x} bannie${x}`,1]);}
@@ -401,16 +481,17 @@ const bannedLine=t=>t.banned_cards?.length?`Cartes bannies : ${t.banned_cards.ma
 /* ---------- navigation ---------- */
 function tabsFor(){
   if(!S.session)return [["login","Connexion"],["signup","Créer un compte"]];
-  const t=[["list","Tournois"]];if(orga())t.push(["orga","Organiser"]);if(admin())t.push(["admin","Administration"]);return t;
+  const un=[...S.chat.unread.values()].reduce((a,b)=>a+b,0);
+  const t=[["list","Tournois"],["chat","Chat"+(un?`<span class="dot">${un}</span>`:"")]];if(orga())t.push(["orga","Organiser"]);if(admin())t.push(["admin","Administration"]);return t;
 }
 function renderChrome(){
   const t=tabsFor();if(!t.some(x=>x[0]===S.tab)){S.tab=t[0][0];S.view=S.tab;}
   $("tabs").innerHTML=t.map(([k,l])=>`<button role="tab" data-tab="${k}" aria-selected="${S.tab===k}">${l}</button>`).join("");
-  for(const v of ["login","signup","list","entry","decks","orga","admin"])$("v-"+v).classList.toggle("hide",v!==S.view);
+  for(const v of ["login","signup","list","entry","decks","orga","admin","draft","match","chat"])$("v-"+v).classList.toggle("hide",v!==S.view);
   $("me").classList.toggle("hide",!S.session);
   $("meName").textContent=S.profile?S.profile.pseudo+(admin()?" (admin)":orga()?" (organisateur)":""):"";
-  let st="";const t2=S.cur&&(S.view==="entry"||S.view==="decks")?S.cur:null;
-  if(t2)st=`<span class="${t2.open?"on":"off"}">Inscriptions ${t2.open?"ouvertes":"fermées"}</span><span class="cy">Decks ${t2.visible?"visibles":"masqués"}</span>`;
+  let st="";const t2=S.cur&&["entry","decks","draft","match"].includes(S.view)?S.cur:null;
+  if(t2)st=`<span class="${t2.open?"on":"off"}">Inscriptions ${t2.open?"ouvertes":"fermées"}</span>`+(t2.deck_count>0?`<span class="cy">Decks ${t2.visible?"visibles":"masqués"}</span>`:"");
   else if(S.session){const o=S.tours.filter(x=>x.open).length;st=`<span class="cy">${plural(o,"tournoi")} ouvert${o>1?"s":""} aux inscriptions</span>`;}
   if(S.profile?.blocked)st+=`<span class="off">Compte bloqué</span>`;
   else if(S.profile&&S.profile.can_register===false)st+=`<span class="off">Inscription non autorisée</span>`;
@@ -418,9 +499,11 @@ function renderChrome(){
 }
 function go(view,tab){S.view=view;if(tab)S.tab=tab;renderChrome();
   if(view==="list")renderList();if(view==="entry")renderEntry();if(view==="decks")loadRegs();if(view==="orga")renderOrga();if(view==="admin")loadAdmin();
+  if(view==="draft")loadDraft();if(view==="match")renderMatch();if(view==="chat")openChat();
+  if(view!=="match")stopMatch();
   window.scrollTo({top:0});}
 $("tabs").addEventListener("click",e=>{const b=e.target.closest("[data-tab]");if(!b)return;const k=b.dataset.tab;go(k,k);if(k==="list"||k==="orga")loadTours();});
-document.addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(!b)return;go(b.dataset.go==="back"?S.back:b.dataset.go,b.dataset.go==="back"?(S.back==="orga"?"orga":"list"):"list");});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(!b)return;const v=b.dataset.go==="back"?S.back:b.dataset.go;go(v,v==="orga"?"orga":"list");});
 
 /* ---------- comptes ---------- */
 function authMsg(e){const m=String(e?.message||e||"");
@@ -452,8 +535,8 @@ async function onSession(session){
   S.session=session;S.profile=null;S.myEntries=new Map();
   if(session){
     const {data}=await sb.from("profiles").select("*").eq("id",session.user.id).maybeSingle();S.profile=data;
-    await loadTours();S.tab="list";S.view="list";
-  }else{S.tab="login";S.view="login";}
+    await loadTours();S.tab="list";S.view="list";startChat();
+  }else{S.tab="login";S.view="login";stopChat();stopMatch();}
   renderChrome();if(S.view==="list")renderList();
 }
 async function loadTours(){
@@ -478,19 +561,30 @@ function renderList(){
     const state=mine?`<span class="state me">Tu es inscrit</span>`:!invited?`<span class="state off">Sur invitation, tu ne fais pas partie des participants</span>`:`<span class="state ${t.open?"on":"off"}">Inscriptions ${t.open?"ouvertes":"fermées"}</span>`;
     return `<article class="tour"><header><h3>${esc(t.name)}</h3><span class="by">Organisé par ${esc(S.names.get(t.organizer_id)||"?")}</span>${state}</header>
       ${t.description?`<p class="desc">${esc(t.description)}</p>`:""}<ul class="rules">${rulesList(t)}</ul>${t.banned_cards?.length?`<p class="banned">${esc(bannedLine(t))}</p>`:""}
-      <div class="row">${can?`<button class="btn" data-enter="${t.id}">${mine?"Modifier mon inscription":"M'inscrire"}</button>`:mine?`<button class="btn ghost" data-enter="${t.id}">Voir mon inscription</button>`:""}
-      ${t.visible||mg?`<button class="btn ghost" data-see="${t.id}">Voir les decks inscrits</button>`:""}</div></article>`;}).join("");
+      <div class="row">${can?`<button class="btn" data-enter="${t.id}">${mine?(t.deck_count?"Modifier mon inscription":"Mon inscription"):"M'inscrire"}</button>`:mine?`<button class="btn ghost" data-enter="${t.id}">Voir mon inscription</button>`:""}
+      ${t.format==="draft"?`<button class="btn ghost" data-draft="${t.id}">Salles de draft</button>`:""}
+      ${t.visible||mg?`<button class="btn ghost" data-see="${t.id}">${t.deck_count?"Voir les decks inscrits":"Voir les inscrits"}</button>`:""}
+      <button class="btn ghost" data-tchat="${t.id}">Chat du tournoi</button></div>
+      ${mg?`<div class="quick"><span>Inscriptions <b>${t.open?"ouvertes":"fermées"}</b></span><button class="sm" data-qt="open" data-id="${t.id}">${t.open?"Fermer les inscriptions":"Ouvrir les inscriptions"}</button>
+        ${t.deck_count?`<span>Decks des joueurs <b>${t.visible?"visibles par tous":"masqués"}</b></span><button class="sm" data-qt="visible" data-id="${t.id}">${t.visible?"Masquer les decks":"Afficher les decks à tous"}</button>`:""}</div>`:""}</article>`;}).join("");
 }
 $("tours").addEventListener("click",e=>{
   const en=e.target.closest("[data-enter]");if(en)return openEntry(en.dataset.enter);
-  const se=e.target.closest("[data-see]");if(se){S.cur=S.tours.find(t=>t.id===se.dataset.see);S.back="list";go("decks","list");}
+  const se=e.target.closest("[data-see]");if(se){S.cur=S.tours.find(t=>t.id===se.dataset.see);S.back="list";return go("decks","list");}
+  const dr=e.target.closest("[data-draft]");if(dr){S.cur=S.tours.find(t=>t.id===dr.dataset.draft);return go("draft","list");}
+  const tc=e.target.closest("[data-tchat]");if(tc){S.chat.mode="tour";S.chat.ch="t:"+tc.dataset.tchat;return go("chat","chat");}
+  const qt=e.target.closest("[data-qt]");if(qt)return quickToggle(qt.dataset.id,qt.dataset.qt);
 });
+async function quickToggle(id,field){const t=S.tours.find(x=>x.id===id);if(!t||!canManage(t))return;
+  const {error}=await sb.from("tournaments").update({[field]:!t[field]}).eq("id",id);
+  if(error)return alertMsg("Action refusée : "+error.message);await loadTours();if(S.view==="decks")renderVisBtn();}
+function alertMsg(m){$("status").insertAdjacentHTML("beforeend",`<span class="off">${esc(m)}</span>`);}
 
 /* ---------- inscription à un tournoi ---------- */
 function openEntry(id){
   const t=S.tours.find(x=>x.id===id);if(!t)return;S.cur=t;
   const mine=S.myEntries.get(id);
-  S.decks=mine?[[...mine.deck1],...(t.deck_count===2?[[...(mine.deck2||[])]]:[])]:Array.from({length:t.deck_count},()=>[]);
+  S.decks=Array.from({length:t.deck_count},(_,i)=>[...((mine&&mine["deck"+(i+1)])||[])]);
   if(t.required_card)S.decks.forEach(d=>{if(!d.includes(t.required_card)&&d.length<DECK_SIZE)d.unshift(t.required_card);});
   S.active=0;S.q="";S.el="";$("q").value="";errList("errs",[]);$("saveMsg").textContent="";go("entry","list");
 }
@@ -519,10 +613,13 @@ function renderEntry(){
   const editable=t.open&&!blocked&&!noReg;
   $("submit").textContent=mine?"Mettre à jour mon inscription":"Valider mon inscription";$("submit").disabled=!editable;$("reset").disabled=!editable;
   $("leave").classList.toggle("hide",!mine||!t.open);
-  document.querySelector('.deck[data-deck="1"]').classList.toggle("hide",t.deck_count===1);
-  $("decksBox").style.gridTemplateColumns=t.deck_count===1?"minmax(0,560px)":"";
-  $("pickHelp").textContent=(t.deck_count===2?"Clique sur un deck pour le sélectionner, puis sur les cartes à y ajouter. ":"Clique sur les cartes pour les ajouter à ton deck. ")+
-    (t.allow_duplicates?"Une carte peut être ajoutée plusieurs fois. ":t.deck_count===2?"Une carte posée dans un deck ne peut pas aller dans l'autre. ":"")+
+  const nd=t.deck_count;
+  $("deckTable").classList.toggle("hide",!nd);$("picker").classList.toggle("hide",!nd);$("reset").classList.toggle("hide",!nd);
+  $("decksBox").style.setProperty("--nd",nd);$("decksBox").classList.toggle("one",nd===1);
+  $("decksBox").innerHTML=Array.from({length:nd},(_,d)=>`<div class="deck" data-deck="${d}" tabindex="0" role="button" aria-label="Choisir le deck ${d+1}"><h3>${nd>1?"Deck "+(d+1):"Ton deck"} <small id="cnt${d}">0 sur 4</small></h3><div class="slots" id="slots${d}"></div></div>`).join("");
+  if(!nd&&!mine&&editable)$("formNote").insertAdjacentHTML("beforeend",`<div class="note">${t.format==="draft"?"Ce tournoi se joue en draft : pas de deck à préparer. Inscris-toi, puis rejoins ta salle de draft le jour du match.":"Ce tournoi se joue sans deck : valide simplement ton inscription."}</div>`);
+  $("pickHelp").textContent=(nd>1?"Clique sur un deck pour le sélectionner, puis sur les cartes à y ajouter. ":"Clique sur les cartes pour les ajouter à ton deck. ")+
+    (t.allow_duplicates?"Une carte peut être ajoutée plusieurs fois. ":nd>1?"Une carte posée dans un deck ne peut pas aller dans un autre. ":"")+
     (t.required_rarity?`Seules les cartes ${RAR[t.required_rarity][0].toLowerCase()}s sont affichées. `:"")+"Le bouton ? ouvre la fiche complète d'une carte.";
   renderDecks();
 }
@@ -555,7 +652,7 @@ $("filters").insertAdjacentHTML("beforeend",`<button class="chip all" data-el=""
   Object.entries(EL).map(([k,v])=>`<button class="chip" data-el="${k}" aria-pressed="false"><img src="${elIcon(k)}" alt="" onerror="this.remove()">${v[0]}</button>`).join(""));
 function clickCard(n){const t=rule(),deck=S.decks[S.active];
   if(!t.allow_duplicates&&deck.includes(n)&&n!==t.required_card)S.decks[S.active]=deck.filter(x=>x!==n);
-  else if(canAdd(n,S.active)){deck.push(n);if(deck.length===DECK_SIZE&&S.decks.length>1&&S.decks[1-S.active].length<DECK_SIZE)S.active=1-S.active;}
+  else if(canAdd(n,S.active)){deck.push(n);if(deck.length===DECK_SIZE){const nx=S.decks.findIndex(x=>x.length<DECK_SIZE);if(nx>=0)S.active=nx;}}
   else return;
   $("saveMsg").textContent="";renderDecks();}
 function validate(){const t=rule(),e=[];
@@ -565,13 +662,14 @@ function validate(){const t=rule(),e=[];
     if(d.some(n=>t.banned_cards?.includes(n)))e.push(`${lbl} contient une carte bannie.`);
     if(t.required_rarity&&d.some(n=>BY.get(n)?.[3]!==t.required_rarity))e.push(`${lbl} contient une carte qui n'est pas ${RAR[t.required_rarity][0].toLowerCase()}.`);
     if(!t.allow_duplicates&&new Set(d).size!==d.length)e.push(`${lbl} contient une carte en double.`);});
-  if(S.decks.length===2&&!t.allow_duplicates){const dup=[...new Set(S.decks[0].filter(n=>S.decks[1].includes(n)&&n!==t.required_card))];if(dup.length)e.push("Ces cartes sont dans les deux decks : "+dup.map(cname).join(", ")+".");}
+  if(S.decks.length>1&&!t.allow_duplicates){const seen=new Map(),dup=new Set();S.decks.forEach((d,i)=>new Set(d).forEach(n=>{if(n===t.required_card)return;if(seen.has(n))dup.add(n);seen.set(n,i);}));
+    if(dup.size)e.push("Ces cartes sont dans plusieurs decks : "+[...dup].map(cname).join(", ")+".");}
   if(!t.open)e.push("Les inscriptions à ce tournoi sont fermées.");
   return e;}
 async function submit(){
   const e=validate();errList("errs",e);if(e.length)return;
   const t=rule();$("submit").disabled=true;$("saveMsg").textContent="Enregistrement…";
-  const {data,error}=await sb.from("entries").upsert({tournament_id:t.id,user_id:S.session.user.id,deck1:S.decks[0],deck2:t.deck_count===2?S.decks[1]:null},{onConflict:"tournament_id,user_id"}).select().maybeSingle();
+  const {data,error}=await sb.from("entries").upsert({tournament_id:t.id,user_id:S.session.user.id,deck1:S.decks[0]||null,deck2:S.decks[1]||null,deck3:S.decks[2]||null},{onConflict:"tournament_id,user_id"}).select().maybeSingle();
   $("submit").disabled=false;
   if(error){$("saveMsg").textContent="";return errList("errs",[/row-level security/i.test(error.message)?"Inscription refusée : inscriptions fermées, compte bloqué ou non autorisé.":error.message]);}
   S.myEntries.set(t.id,data);$("saveMsg").innerHTML=`<span class="okmsg">Inscription enregistrée ✓</span>`;renderEntry();
@@ -582,19 +680,19 @@ $("leave").addEventListener("click",async e=>{const b=e.currentTarget;if(b.datas
   b.dataset.c="";b.textContent="Me désinscrire";const t=rule();
   const {error}=await sb.from("entries").delete().eq("tournament_id",t.id).eq("user_id",S.session.user.id);
   if(error)return errList("errs",[error.message]);S.myEntries.delete(t.id);openEntry(t.id);$("saveMsg").innerHTML=`<span class="okmsg">Désinscription enregistrée</span>`;});
-document.querySelector(".decks").addEventListener("click",e=>{const rm=e.target.closest("[data-rm]");if(rm){e.stopPropagation();const[d,i]=rm.dataset.rm.split(":").map(Number);S.decks[d].splice(i,1);S.active=d;renderDecks();return;}
+$("decksBox").addEventListener("click",e=>{const rm=e.target.closest("[data-rm]");if(rm){e.stopPropagation();const[d,i]=rm.dataset.rm.split(":").map(Number);S.decks[d].splice(i,1);S.active=d;renderDecks();return;}
   const d=e.target.closest(".deck");if(d){S.active=+d.dataset.deck;const card=e.target.closest(".c[data-n]");renderDecks();if(card)openFiche(+card.dataset.n);}});
-document.querySelector(".decks").addEventListener("keydown",e=>{const d=e.target.closest(".deck");if(d&&e.target===d&&(e.key==="Enter"||e.key===" ")){e.preventDefault();S.active=+d.dataset.deck;renderDecks();}});
+$("decksBox").addEventListener("keydown",e=>{const d=e.target.closest(".deck");if(d&&e.target===d&&(e.key==="Enter"||e.key===" ")){e.preventDefault();S.active=+d.dataset.deck;renderDecks();}});
 $("grid").addEventListener("click",e=>{const i=e.target.closest("[data-info]");if(i)return openFiche(+i.dataset.info);const b=e.target.closest("[data-card]");if(b&&!b.disabled)clickCard(+b.dataset.card);});
 $("filters").addEventListener("click",e=>{const b=e.target.closest("[data-el]");if(b){S.el=b.dataset.el;renderGrid();}});
 $("q").addEventListener("input",e=>{S.q=e.target.value;renderGrid();});
 
 /* ---------- decks inscrits d'un tournoi ---------- */
 async function loadRegs(){
-  const t=S.cur;if(!t)return;$("decksTitle").textContent="Decks inscrits : "+t.name;$("regs").innerHTML=`<p class="empty">Chargement…</p>`;
+  const t=S.cur;if(!t)return;$("decksTitle").textContent=(t.deck_count?"Decks inscrits : ":"Inscrits : ")+t.name;renderVisBtn();$("regs").innerHTML=`<p class="empty">Chargement…</p>`;
   const {data,error}=await sb.from("entries").select("*").eq("tournament_id",t.id);
   if(error){$("regs").innerHTML=`<p class="empty">Impossible de charger les inscriptions.</p>`;return;}
-  S.regs=(data||[]).map(r=>({...r,pseudo:S.names.get(r.user_id)||"?",decks:[r.deck1,...(r.deck2?[r.deck2]:[])]}));renderRegs();
+  S.regs=(data||[]).map(r=>({...r,pseudo:S.names.get(r.user_id)||"?",decks:[r.deck1,r.deck2,r.deck3].filter(Boolean)}));renderRegs();
 }
 function renderRegs(){
   const t=S.cur,q=S.rq.trim().toLowerCase(),mg=canManage(t);
@@ -602,10 +700,13 @@ function renderRegs(){
   $("rcount").textContent=plural(S.regs.length,"inscrit");$("copy").classList.toggle("hide",!mg);
   const mini=a=>`<div class="mini">${a.map(n=>`<div class="c" data-n="${n}" style="${cardStyle(n)}" title="${esc(cardTitle(n))}">${cardInner(n)}</div>`).join("")}</div>`;
   $("regs").innerHTML=list.length?list.map(r=>`<article class="reg"><header><h3>${esc(r.pseudo)}${r.user_id===S.session.user.id?" (toi)":""}</h3><time>${esc(fmt(r.updated_at))}</time>${mg?`<button class="sm danger" data-delreg="${esc(r.user_id)}">Supprimer l'inscription</button>`:""}</header>
-    <div class="rd"${r.decks.length===1?' style="grid-template-columns:minmax(0,560px)"':""}>${r.decks.map((d,i)=>`<div><span>${r.decks.length>1?"Deck "+(i+1):"Deck"}</span>${mini(d)}</div>`).join("")}</div></article>`).join("")
+    ${r.decks.length?`<div class="rd" style="grid-template-columns:${r.decks.length===1?"minmax(0,560px)":`repeat(${Math.min(r.decks.length,2)},minmax(0,1fr))`}">${r.decks.map((d,i)=>`<div><span>${r.decks.length>1?"Deck "+(i+1):"Deck"}</span>${mini(d)}</div>`).join("")}</div>`:`<p class="empty" style="padding:0">Inscrit, sans deck.</p>`}</article>`).join("")
     :`<p class="empty">Aucune inscription pour l'instant.</p>`;
 }
 $("rq").addEventListener("input",e=>{S.rq=e.target.value;renderRegs();});
+function renderVisBtn(){const t=S.cur,b=$("visBtn");const show=t&&t.deck_count>0&&canManage(t);b.classList.toggle("hide",!show);
+  if(show)b.textContent=t.visible?"Masquer les decks aux joueurs":"Afficher les decks à tous les joueurs";renderChrome();}
+$("visBtn").addEventListener("click",()=>quickToggle(S.cur.id,"visible"));
 $("reload").addEventListener("click",loadRegs);
 $("copy").addEventListener("click",()=>{const txt=S.regs.map(r=>`${r.pseudo} : `+r.decks.map((d,i)=>(r.decks.length>1?`Deck ${i+1} : `:"")+d.map(cname).join(", ")).join(" | ")).join("\n");
   navigator.clipboard?.writeText(txt).then(()=>{$("copy").textContent="Copié ✓";setTimeout(()=>$("copy").textContent="Copier la liste",1500);});});
@@ -620,6 +721,10 @@ const cardOpts=(filterRar,ph)=>`<option value="">${ph}</option>`+BYNAME.filter(c
 $("tRar").innerHTML=Object.entries(RAR).map(([k,v])=>`<option value="${k}">${v[0]}</option>`).join("");
 function syncForm(){const f=S.form;
   $("tDecks").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.v===f.decks));
+  if(f.decks>0)f.draft=false;
+  $("rDraft").classList.toggle("hide",f.decks!==0);$("tDraft").setAttribute("aria-checked",f.draft);
+  const cardsOn=f.decks>0||f.draft;$("rDup").classList.toggle("hide",!f.decks);$("rReq").classList.toggle("hide",!f.decks);
+  $("rRar").classList.toggle("hide",!cardsOn);$("rBan").classList.toggle("hide",!cardsOn);$("rRarSub").textContent=f.draft?"Toutes les cartes du draft.":"Toutes les cartes des decks.";
   [["tDup","dup"],["tReqOn","reqOn"],["tRarOn","rarOn"],["tBanOn","banOn"]].forEach(([id,k])=>$(id).setAttribute("aria-checked",!!f[k]));
   $("tReqBox").classList.toggle("hide",!f.reqOn);$("tRarBox").classList.toggle("hide",!f.rarOn);$("tBanBox").classList.toggle("hide",!f.banOn);
   const keep=$("tReq").value;$("tReq").innerHTML=cardOpts(f.rarOn?$("tRar").value:"","Choisis la carte imposée");$("tReq").value=keep;
@@ -636,6 +741,7 @@ function syncForm(){const f=S.form;
 $("tDecks").addEventListener("click",e=>{const b=e.target.closest("[data-v]");if(b){S.form.decks=+b.dataset.v;syncForm();}});
 [["tDup","dup"],["tReqOn","reqOn"],["tRarOn","rarOn"],["tBanOn","banOn"]].forEach(([id,k])=>$(id).addEventListener("click",()=>{S.form[k]=!S.form[k];syncForm();}));
 $("tRar").addEventListener("change",syncForm);
+$("tDraft").addEventListener("click",()=>{S.form.draft=!S.form.draft;syncForm();});
 $("tPubOn").addEventListener("click",()=>{S.form.pub=!S.form.pub;syncForm();});
 $("tInvQ").addEventListener("input",e=>{S.form.invQ=e.target.value;syncForm();$("tInvQ").focus();});
 $("tInvList").addEventListener("change",e=>{const c=e.target.closest("[data-inv]");if(!c)return;c.checked?S.form.inv.add(c.dataset.inv):S.form.inv.delete(c.dataset.inv);
@@ -644,23 +750,24 @@ $("tInvAll").addEventListener("click",()=>{$("tInvList").querySelectorAll("[data
 $("tInvNone").addEventListener("click",()=>{$("tInvList").querySelectorAll("[data-inv]").forEach(c=>S.form.inv.delete(c.dataset.inv));syncForm();});
 $("tBanAdd").addEventListener("change",e=>{const n=+e.target.value;if(n&&!S.form.ban.includes(n))S.form.ban.push(n);syncForm();});
 $("tBanList").addEventListener("click",e=>{const b=e.target.closest("[data-unban]");if(b){S.form.ban=S.form.ban.filter(x=>x!==+b.dataset.unban);syncForm();}});
-function resetForm(){S.editId=null;S.form={decks:2,dup:false,reqOn:false,rarOn:false,banOn:false,ban:[],pub:true,inv:new Set(),invQ:""};$("tInvQ").value="";$("tName").value="";$("tDesc").value="";$("tReq").value="";errList("tErr",[]);syncForm();}
+function resetForm(){S.editId=null;S.form={decks:2,draft:false,dup:false,reqOn:false,rarOn:false,banOn:false,ban:[],pub:true,inv:new Set(),invQ:""};$("tInvQ").value="";$("tName").value="";$("tDesc").value="";$("tReq").value="";errList("tErr",[]);syncForm();}
 $("tCancel").addEventListener("click",resetForm);
-async function editTour(t){S.editId=t.id;S.form={decks:t.deck_count,dup:t.allow_duplicates,reqOn:!!t.required_card,rarOn:!!t.required_rarity,banOn:!!t.banned_cards?.length,ban:[...(t.banned_cards||[])],pub:!t.invite_only,inv:new Set(),invQ:""};
+async function editTour(t){S.editId=t.id;S.form={decks:t.deck_count,draft:t.format==="draft",dup:t.allow_duplicates,reqOn:!!t.required_card,rarOn:!!t.required_rarity,banOn:!!t.banned_cards?.length,ban:[...(t.banned_cards||[])],pub:!t.invite_only,inv:new Set(),invQ:""};
   if(t.invite_only){const {data}=await sb.from("tournament_invites").select("user_id").eq("tournament_id",t.id);S.form.inv=new Set((data||[]).map(x=>x.user_id));}$("tInvQ").value="";
   $("tName").value=t.name;$("tDesc").value=t.description||"";if(t.required_rarity)$("tRar").value=t.required_rarity;syncForm();$("tReq").value=t.required_card||"";
   errList("tErr",[]);$("tForm").scrollIntoView({behavior:"smooth"});}
 $("tForm").addEventListener("submit",async e=>{
   e.preventDefault();const f=S.form,er=[];const name=$("tName").value.trim();
-  const req=f.reqOn?+$("tReq").value||null:null,rar=f.rarOn?$("tRar").value:null,ban=f.banOn?f.ban:[];
+  const cardsOn=f.decks>0||f.draft;
+  const req=f.decks&&f.reqOn?+$("tReq").value||null:null,rar=cardsOn&&f.rarOn?$("tRar").value:null,ban=cardsOn&&f.banOn?f.ban:[];
   if(name.length<3)er.push("Le nom doit faire au moins 3 caractères.");
-  if(f.reqOn&&!req)er.push("Choisis la carte imposée.");
+  if(f.decks&&f.reqOn&&!req)er.push("Choisis la carte imposée.");
   if(req&&ban.includes(req))er.push("La carte imposée ne peut pas être bannie.");
   if(req&&rar&&BY.get(req)[3]!==rar)er.push("La carte imposée doit être de la rareté imposée.");
-  if(rar){const pool=CARDS.filter(c=>c[3]===rar&&!ban.includes(c[0])).length;const need=f.dup?1:DECK_SIZE*f.decks-(req&&f.decks===2?1:0);if(pool<need)er.push(`Pas assez de cartes disponibles avec ces règles (${pool} pour ${need} nécessaires).`);}
+  if(cardsOn){const pool=CARDS.filter(c=>(!rar||c[3]===rar)&&!ban.includes(c[0])).length;const need=f.draft?8:f.dup?1:DECK_SIZE*f.decks-(req?f.decks-1:0);if(pool<need)er.push(`Pas assez de cartes disponibles avec ces règles (${pool} pour ${need} nécessaires).`);}
   if(!f.pub&&!f.inv.size)er.push("Coche au moins un participant, ou rends l'inscription ouverte à tous.");
   if(er.length)return errList("tErr",er);
-  const row={invite_only:!f.pub,name,description:$("tDesc").value.trim(),deck_count:f.decks,allow_duplicates:f.dup,required_card:req,required_rarity:rar,banned_cards:ban};
+  const row={invite_only:!f.pub,format:f.draft&&!f.decks?"draft":"standard",name,description:$("tDesc").value.trim(),deck_count:f.decks,allow_duplicates:!!f.decks&&f.dup,required_card:req,required_rarity:rar,banned_cards:ban};
   const q=S.editId?sb.from("tournaments").update(row).eq("id",S.editId).select().single():sb.from("tournaments").insert({...row,organizer_id:S.session.user.id,open:true,visible:false}).select().single();
   const {data:saved,error}=await q;if(error)return errList("tErr",[error.message]);
   const del=await sb.from("tournament_invites").delete().eq("tournament_id",saved.id);
@@ -677,7 +784,7 @@ async function renderOrga(){
   if(list.length){const {data}=await sb.from("entries").select("tournament_id").in("tournament_id",list.map(t=>t.id));(data||[]).forEach(r=>counts.set(r.tournament_id,(counts.get(r.tournament_id)||0)+1));}
   $("myTours").innerHTML=list.length?list.map(t=>`<tr><td><b>${esc(t.name)}</b>${t.invite_only?`<br><small style="color:var(--cyan)">Sur invitation</small>`:""}${admin()&&t.organizer_id!==S.session.user.id?`<br><small style="color:var(--mut)">par ${esc(S.names.get(t.organizer_id)||"?")}</small>`:""}</td>
     <td><button class="sw" role="switch" data-tog="open" data-id="${t.id}" aria-checked="${t.open}" aria-label="Inscriptions ouvertes pour ${esc(t.name)}"></button></td>
-    <td><button class="sw" role="switch" data-tog="visible" data-id="${t.id}" aria-checked="${t.visible}" aria-label="Decks visibles pour ${esc(t.name)}"></button></td>
+    <td>${t.deck_count?`<button class="sw" role="switch" data-tog="visible" data-id="${t.id}" aria-checked="${t.visible}" aria-label="Decks visibles pour ${esc(t.name)}"></button>`:`<span style="color:var(--mut)">${t.format==="draft"?"Draft":"Sans deck"}</span>`}</td>
     <td>${counts.get(t.id)||0}</td>
     <td><div class="rowbtns"><button class="sm" data-tact="see" data-id="${t.id}">Voir les inscrits</button><button class="sm" data-tact="edit" data-id="${t.id}">Modifier</button><button class="sm danger" data-tact="del" data-id="${t.id}">Supprimer</button></div></td></tr>`).join("")
     :`<tr><td colspan="5" class="empty">Tu n'as pas encore créé de tournoi.</td></tr>`;
@@ -725,6 +832,130 @@ $("accounts").addEventListener("click",async e=>{
   else if(b.dataset.act==="del"){if(b.dataset.c!=="1"){b.dataset.c="1";b.textContent="Confirmer la suppression";return;}({error}=await sb.rpc("admin_delete_user",{target:id}));}
   if(error)$("adminErr").textContent="Action refusée : "+error.message;else loadAdmin();
 });
+
+/* ---------- draft : salles de match ---------- */
+const SEQ=[["ban",0],["ban",1],["pick",1],["pick",0],["ban",0],["ban",1],["pick",1],["pick",0]]; // 0 = joueur tiré au sort (A)
+const pname=id=>S.names.get(id)||"?";
+async function loadDraft(){
+  const t=S.cur;if(!t)return go("list","list");$("draftTitle").textContent="Draft : "+t.name;errList("draftErr",[]);
+  const [{data:m},{data:e}]=await Promise.all([sb.from("matches").select("*").eq("tournament_id",t.id).order("created_at",{ascending:false}),sb.from("entries").select("user_id").eq("tournament_id",t.id)]);
+  S.matches=m||[];S.draftEntries=(e||[]).map(x=>x.user_id).sort((a,b)=>pname(a).localeCompare(pname(b),"fr"));renderDraft();
+}
+function renderDraft(){
+  const t=S.cur,me=S.session.user.id,mg=canManage(t),reg=S.draftEntries.includes(me);
+  const opts=(ex)=>S.draftEntries.filter(id=>id!==ex).map(id=>`<option value="${id}">${esc(pname(id))}</option>`).join("");
+  if(S.draftEntries.length<2)$("newMatch").innerHTML=`<p class="note" style="margin:0">Il faut au moins deux inscrits pour ouvrir une salle.</p>`;
+  else if(mg)$("newMatch").innerHTML=`<div class="field"><label for="ma">Joueur 1</label><select id="ma">${opts()}</select></div><div class="field"><label for="mb">Joueur 2</label><select id="mb">${opts()}</select></div><button class="btn" id="mnew">Ouvrir la salle</button>`;
+  else if(reg)$("newMatch").innerHTML=`<div class="field"><label for="mb">Ton adversaire</label><select id="mb">${opts(me)}</select></div><button class="btn" id="mnew">Ouvrir la salle</button>`;
+  else $("newMatch").innerHTML=`<p class="note" style="margin:0">Inscris-toi au tournoi pour ouvrir une salle de draft.</p>`;
+  if(mg&&$("mb")&&S.draftEntries[1])$("mb").value=S.draftEntries[1];
+  $("matches").innerHTML=S.matches.length?S.matches.map(m=>{const n=m.steps.length,mine=[m.player_a,m.player_b].includes(me);
+    const canDel=mg||(m.created_by===me&&!n);
+    return `<div class="mrow"><h3>${esc(pname(m.player_a))} contre ${esc(pname(m.player_b))}</h3><span class="st">${n>=8?"Draft terminé":n?`Étape ${n+1} sur 8`:"Pas encore commencé"}</span>
+      <button class="${mine&&n<8?"btn":"sm"}" data-room="${m.id}">${mine&&n<8?"Rejoindre ma salle":"Regarder"}</button>${canDel?`<button class="sm danger" data-mdel="${m.id}">Supprimer</button>`:""}</div>`;}).join("")
+    :`<p class="empty">Aucune salle ouverte pour l'instant.</p>`;
+}
+$("newMatch").addEventListener("click",async e=>{if(!e.target.closest("#mnew"))return;
+  const me=S.session.user.id,a=$("ma")?.value||me,b=$("mb").value;
+  if(!a||!b||a===b)return errList("draftErr",["Choisis deux joueurs différents."]);
+  const {data,error}=await sb.from("matches").insert({tournament_id:S.cur.id,player_a:a,player_b:b}).select().single();
+  if(error)return errList("draftErr",[error.message]);openRoom(data);});
+$("matches").addEventListener("click",async e=>{
+  const r=e.target.closest("[data-room]");if(r)return openRoom(S.matches.find(m=>m.id===r.dataset.room));
+  const d=e.target.closest("[data-mdel]");if(!d)return;if(d.dataset.c!=="1"){d.dataset.c="1";d.textContent="Confirmer";return;}
+  const {error}=await sb.from("matches").delete().eq("id",d.dataset.mdel);if(error)errList("draftErr",[error.message]);loadDraft();});
+$("draftReload").addEventListener("click",loadDraft);
+
+let matchSub=null,matchPoll=null;
+function openRoom(m){if(!m)return;S.match=m;S.pending=null;S.mq="";$("mq").value="";go("match","list");
+  stopMatch();
+  matchSub=sb.channel("match-"+m.id).on("postgres_changes",{event:"UPDATE",schema:"public",table:"matches",filter:`id=eq.${m.id}`},p=>{S.match=p.new;renderMatch();}).subscribe();
+  matchPoll=setInterval(refreshMatch,6000);}
+function stopMatch(){if(matchSub){sb.removeChannel(matchSub);matchSub=null;}if(matchPoll){clearInterval(matchPoll);matchPoll=null;}}
+async function refreshMatch(){if(!S.match)return;const {data}=await sb.from("matches").select("*").eq("id",S.match.id).maybeSingle();
+  if(data&&data.steps.length!==S.match.steps.length){S.match=data;renderMatch();}}
+function matchState(m){const A=m.first_player,B=A===m.player_a?m.player_b:m.player_a,n=m.steps.length;
+  const cur=n<8?SEQ[n]:null;return {A,B,n,act:cur?.[0],turn:cur?(cur[1]===0?A:B):null};}
+function renderMatch(){
+  const m=S.match;if(!m)return;const t=S.cur,me=S.session.user.id,{A,B,n,act,turn}=matchState(m);
+  $("matchTitle").textContent=`${pname(m.player_a)} contre ${pname(m.player_b)}`;
+  const t1=$("turn");t1.className="turn"+(turn===me?" mine":"");
+  t1.textContent=n>=8?"Draft terminé.":turn===me?`À toi de ${act==="ban"?"bannir":"choisir"} une carte.`:`${pname(turn)} doit ${act==="ban"?"bannir":"choisir"} une carte.`;
+  $("seq").innerHTML=SEQ.map(([a,side],i)=>{const st=m.steps[i],who=side===0?A:B;
+    return `<div class="${a}${i===n?" now":""}"><span>${i+1}. ${a==="ban"?"Ban":"Pick"} de ${esc(pname(who))}</span>${st?`<b>${esc(cname(st.card))}</b>`:""}</div>`;}).join("");
+  const side=id=>{const mine=m.steps.filter(s=>s.by===id);const row=(arr,lbl)=>`<p class="lbl">${lbl}</p><div class="mini">${arr.length?arr.map(s=>`<div class="c" data-n="${s.card}" style="${cardStyle(s.card)}">${cardInner(s.card)}</div>`).join(""):""}</div>`;
+    return `<div class="side"><h3>${esc(pname(id))}${id===A?" (commence)":""}${id===me?" (toi)":""}</h3>${row(mine.filter(s=>s.action==="pick"),"Cartes choisies")}${row(mine.filter(s=>s.action==="ban"),"Cartes bannies")}</div>`;};
+  $("sides").innerHTML=side(A)+side(B);
+  const used=new Map(m.steps.map(s=>[s.card,s]));const q=S.mq.trim().toLowerCase();const myTurn=turn===me;
+  const pool=CARDS.filter(c=>(!t.required_rarity||c[3]===t.required_rarity)&&!t.banned_cards?.includes(c[0])&&(!q||c[1].toLowerCase().includes(q)||(DATA.get(c[0])?.search||"").includes(q)));
+  $("mgrid").innerHTML=pool.map(c=>{const n2=c[0],u=used.get(n2);
+    const tag=u?`<span class="tag ${u.action==="ban"?"ban":"pick"}">${u.action==="ban"?"Bannie":"Choisie"} par ${esc(pname(u.by))}</span>`:S.pending===n2?`<span class="tag lock">Sélection</span>`:"";
+    return `<div class="cell"><button class="c${S.pending===n2?" sel":""}" style="${cardStyle(n2)}" data-mc="${n2}" ${u||!myTurn?"disabled":""}>${cardInner(n2,{extra:tag})}</button><button class="info" data-info="${n2}" aria-label="Fiche de ${esc(c[1])}">?</button></div>`;}).join("");
+  const box=$("mconfirm");box.classList.toggle("hide",!(myTurn&&S.pending));
+  if(myTurn&&S.pending){$("mconfirmTxt").textContent=`${act==="ban"?"Bannir":"Choisir"} ${cname(S.pending)} ?`;$("mgo").textContent=act==="ban"?"Confirmer le ban":"Confirmer le pick";}
+}
+$("mgrid").addEventListener("click",e=>{const i=e.target.closest("[data-info]");if(i)return openFiche(+i.dataset.info);
+  const b=e.target.closest("[data-mc]");if(!b||b.disabled)return;S.pending=+b.dataset.mc;errList("merr",[]);renderMatch();});
+$("sides").addEventListener("click",e=>{const c=e.target.closest(".c[data-n]");if(c)openFiche(+c.dataset.n);});
+$("mq").addEventListener("input",e=>{S.mq=e.target.value;renderMatch();});
+$("mcancel").addEventListener("click",()=>{S.pending=null;renderMatch();});
+$("mgo").addEventListener("click",async()=>{const card=S.pending;if(!card)return;$("mgo").disabled=true;
+  const {error}=await sb.rpc("draft_move",{match:S.match.id,card});$("mgo").disabled=false;
+  if(error){$("merr").textContent=error.message;return refreshMatch();}
+  S.pending=null;const {data}=await sb.from("matches").select("*").eq("id",S.match.id).maybeSingle();if(data)S.match=data;renderMatch();});
+
+/* ---------- chat ---------- */
+const dmCh=other=>"dm:"+[S.session.user.id,other].sort().join(":");
+const chTitle=ch=>ch==="public"?"Général":ch.startsWith("t:")?"Tournoi : "+(S.tours.find(t=>"t:"+t.id===ch)?.name||"?"):"Avec "+pname(ch.split(":").slice(1).find(x=>x!==S.session.user.id));
+let chatSub=null;
+function startChat(){stopChat();
+  chatSub=sb.channel("chat").on("postgres_changes",{event:"INSERT",schema:"public",table:"messages"},p=>onMsg(p.new)).subscribe();}
+function stopChat(){if(chatSub){sb.removeChannel(chatSub);chatSub=null;}}
+function onMsg(m){
+  if(S.view==="chat"&&m.channel===S.chat.ch){if(!S.chatMsgs?.some(x=>x.id===m.id)){S.chatMsgs.push(m);renderMsgs(true);}return;}
+  if(m.sender===S.session?.user.id)return;
+  S.chat.unread.set(m.channel,(S.chat.unread.get(m.channel)||0)+1);
+  if(m.channel.startsWith("dm:")&&!S.chat.dms.includes(m.channel))S.chat.dms.unshift(m.channel);
+  renderChrome();if(S.view==="chat")renderChans();}
+async function openChat(){
+  $("chatModes").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m===S.chat.mode));
+  if(S.chat.mode==="dm"){const {data}=await sb.from("messages").select("channel,created_at").like("channel","dm:%").order("created_at",{ascending:false}).limit(400);
+    const seen=[];(data||[]).forEach(x=>{if(!seen.includes(x.channel))seen.push(x.channel);});S.chat.dms=[...new Set([...S.chat.dms.filter(c=>!seen.includes(c)),...seen])];
+    if(!S.chat.ch.startsWith("dm:"))S.chat.ch=S.chat.dms[0]||"";}
+  if(S.chat.mode==="tour"&&!S.chat.ch.startsWith("t:"))S.chat.ch=S.tours[0]?"t:"+S.tours[0].id:"";
+  if(S.chat.mode==="public")S.chat.ch="public";
+  renderChans();await loadMsgs();}
+function renderChans(){const c=S.chat,dot=ch=>c.unread.get(ch)?`<span class="dot">${c.unread.get(ch)}</span>`:"";
+  if(c.mode==="public")$("chans").innerHTML=`<button aria-current="true" data-ch="public">Général${dot("public")}</button><p class="hint">Salon ouvert à tous les joueurs connectés.</p>`;
+  else if(c.mode==="tour")$("chans").innerHTML=S.tours.length?S.tours.map(t=>`<button data-ch="t:${t.id}" aria-current="${c.ch==="t:"+t.id}">${esc(t.name)}${dot("t:"+t.id)}</button>`).join(""):`<p class="hint">Aucun tournoi.</p>`;
+  else{const q=c.dmQ.trim().toLowerCase(),me=S.session.user.id;
+    const found=q?[...S.names].filter(([id,n])=>id!==me&&n.toLowerCase().includes(q)).slice(0,8):[];
+    $("chans").innerHTML=`<input type="search" id="dmQ" placeholder="Chercher un joueur" aria-label="Chercher un joueur à contacter" value="${esc(c.dmQ)}">`+
+      (q?(found.length?found.map(([id,n])=>`<button data-ch="${dmCh(id)}">${esc(n)}</button>`).join(""):`<p class="hint">Aucun joueur trouvé.</p>`)+`<p class="hint">Conversations</p>`:"")+
+      (c.dms.length?c.dms.map(ch=>`<button data-ch="${ch}" aria-current="${c.ch===ch}">${esc(chTitle(ch).replace("Avec ",""))}${dot(ch)}</button>`).join(""):`<p class="hint">Aucune conversation. Cherche un joueur pour lui écrire.</p>`);
+    const inp=$("dmQ");if(inp&&document.activeElement?.id!=="dmQ"&&q){inp.focus();inp.setSelectionRange(q.length,q.length);}}}
+$("chatModes").addEventListener("click",e=>{const b=e.target.closest("[data-m]");if(!b)return;S.chat.mode=b.dataset.m;if(b.dataset.m!=="dm")S.chat.ch="";openChat();});
+$("chans").addEventListener("click",e=>{const b=e.target.closest("[data-ch]");if(!b)return;S.chat.ch=b.dataset.ch;if(b.dataset.ch.startsWith("dm:")&&!S.chat.dms.includes(b.dataset.ch))S.chat.dms.unshift(b.dataset.ch);S.chat.dmQ="";renderChans();loadMsgs();});
+$("chans").addEventListener("input",e=>{if(e.target.id!=="dmQ")return;S.chat.dmQ=e.target.value;renderChans();$("dmQ").focus();});
+async function loadMsgs(){const ch=S.chat.ch;$("paneTitle").textContent=ch?chTitle(ch):"Aucun salon";$("sendForm").classList.toggle("hide",!ch);
+  if(!ch){S.chatMsgs=[];$("msgs").innerHTML=`<p class="empty">${S.chat.mode==="dm"?"Cherche un joueur à gauche pour lui écrire.":"Aucun salon disponible."}</p>`;return;}
+  S.chat.unread.delete(ch);renderChrome();
+  const {data}=await sb.from("messages").select("*").eq("channel",ch).order("created_at",{ascending:false}).limit(100);
+  if(S.chat.ch!==ch)return;S.chatMsgs=(data||[]).reverse();renderMsgs(true);renderChans();}
+function canDelMsg(m){const me=S.session.user.id;if(m.sender===me||admin())return true;
+  if(m.channel.startsWith("t:")){const t=S.tours.find(x=>"t:"+x.id===m.channel);return !!t&&t.organizer_id===me;}return false;}
+function renderMsgs(scroll){const me=S.session.user.id,box=$("msgs");
+  box.innerHTML=S.chatMsgs.length?S.chatMsgs.map(m=>`<div class="msg"><span class="who${m.sender===me?" me":""}">${esc(pname(m.sender))}</span><time>${esc(fmt(m.created_at))}</time>${canDelMsg(m)?`<button class="del" data-mdel="${m.id}">Supprimer</button>`:""}<p>${esc(m.body)}</p></div>`).join("")
+    :`<p class="empty">Aucun message pour l'instant. Lance la conversation.</p>`;
+  if(scroll)box.scrollTop=box.scrollHeight;}
+$("msgs").addEventListener("click",async e=>{const b=e.target.closest("[data-mdel]");if(!b)return;
+  const {error}=await sb.from("messages").delete().eq("id",b.dataset.mdel);if(!error){S.chatMsgs=S.chatMsgs.filter(m=>String(m.id)!==b.dataset.mdel);renderMsgs();}});
+$("sendForm").addEventListener("submit",async e=>{e.preventDefault();const body=$("msgIn").value.trim();if(!body||!S.chat.ch)return;
+  $("msgIn").value="";const {data,error}=await sb.from("messages").insert({channel:S.chat.ch,body}).select().single();
+  if(error){$("msgIn").value=body;$("msgs").insertAdjacentHTML("beforeend",`<p class="errs">Message non envoyé : ${esc(/row-level/i.test(error.message)?"compte bloqué ou salon non autorisé.":error.message)}</p>`);return;}
+  if(!S.chatMsgs.some(m=>m.id===data.id)){S.chatMsgs.push(data);renderMsgs(true);}
+  if(S.chat.ch.startsWith("dm:")&&!S.chat.dms.includes(S.chat.ch)){S.chat.dms.unshift(S.chat.ch);renderChans();}});
+$("msgIn").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();$("sendForm").requestSubmit();}});
 
 /* ---------- fiche d'une carte ---------- */
 function openFiche(n){if(!BY.has(n))return;S.fiche=n;renderFiche();const dl=$("fiche");if(!dl.open)dl.showModal();}
