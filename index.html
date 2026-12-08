@@ -268,6 +268,39 @@ select:focus{border-bottom-color:var(--cyan);outline:none}
 .side .mini{grid-template-columns:repeat(4,minmax(0,96px));min-height:20px}
 .confirm{position:sticky;bottom:0;z-index:5;display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:#0c0816;padding:12px 16px;margin-top:12px;border-top:2px solid var(--cyan)}
 .tag.pick{background:var(--ok);color:#0c0816}
+/* draft vivant */
+@keyframes flipIn{from{transform:perspective(600px) rotateY(90deg) scale(.9);filter:brightness(2)}to{transform:none;filter:none}}
+@keyframes stamp{0%{transform:scale(1.6);opacity:0}60%{transform:scale(.95);opacity:1}100%{transform:none}}
+@keyframes turnGlow{0%,100%{box-shadow:0 0 0 2px var(--cyan),0 0 18px rgba(95,240,255,.25)}50%{box-shadow:0 0 0 2px var(--cyan),0 0 34px rgba(95,240,255,.5)}}
+.c.just{animation:flipIn .55s cubic-bezier(.2,.9,.3,1.2)}
+.side{transition:box-shadow .3s}
+.side.active{animation:turnGlow 2.4s ease-in-out infinite}
+.side.active h3::after{content:"À son tour";margin-left:10px;font:600 14px "Barlow Semi Condensed";color:var(--cyan);vertical-align:middle}
+.side.active.you h3::after{content:"À toi de jouer"}
+.c.isban b{z-index:2;color:var(--mut)}
+.c.isban .art{filter:grayscale(1) brightness(.45)}
+.c.isban::after{content:"";position:absolute;inset:-10% 46%;background:var(--bad);transform:rotate(38deg);box-shadow:0 0 10px rgba(255,84,112,.6);z-index:1}
+.c.isban.just::after{animation:stamp .4s ease-out}
+.c.ispick{box-shadow:0 0 0 2px var(--ok)}.c.ispick .art{filter:brightness(.6)}
+.seq div.done{animation:none}.seq div.fresh{animation:stamp .4s ease-out}
+/* vitrine du vainqueur */
+.vitrine{display:flex;align-items:center;gap:22px;background:linear-gradient(100deg,rgba(95,240,255,.12),transparent 70%),var(--plum);padding:16px 22px;margin:0 0 20px;border-left:4px solid var(--cyan)}
+.vitrine .c{width:120px;flex:none;box-shadow:0 0 28px rgba(95,240,255,.35);cursor:zoom-in}
+.vitrine p{margin:0;color:var(--mut);font-weight:600}
+.vitrine strong{display:block;font:44px/1 "Lilita One";color:var(--ink);margin:4px 0 6px}
+@media(max-width:520px){.vitrine .c{width:84px}.vitrine strong{font-size:30px}}
+/* statistiques */
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+@media(max-width:1000px){.stats{grid-template-columns:minmax(0,1fr)}}
+.rank{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.rank li{display:grid;grid-template-columns:22px 44px minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--night);padding:6px 10px 6px 8px}
+.rank .pos{color:var(--mut);font-weight:700;text-align:right}
+.rank .c{width:44px;border-width:2px;cursor:zoom-in}.rank .c b,.rank .c .gem{display:none}.rank .c .eli{width:16px;height:16px;top:2px;left:2px}
+.rank .nm{font-weight:600;line-height:1.15}
+.rank .ct{font:22px "Lilita One";color:var(--cyan)}
+.rank .ct small{font:600 13px "Barlow Semi Condensed";color:var(--mut);margin-left:3px}
+.statline{color:var(--mut);margin:0 0 16px}
+.sound{display:inline-flex;align-items:center;gap:6px}
 /* bracket */
 .bracket{display:flex;gap:28px;overflow-x:auto;padding:4px 2px 16px}
 .round{display:flex;flex-direction:column;justify-content:space-around;gap:14px;min-width:200px}
@@ -337,7 +370,7 @@ body.dock-on .top .wrap,body.dock-on main.wrap{max-width:1180px}
 <header class="top">
   <div class="wrap">
     <div class="brand"><h1><img src="https://spamgame.com/img/LogoSPAM.png" alt="SPAM" onerror="this.replaceWith('SPAM')"></h1><span>Tournois<small>Communautaires, non officiels</small></span></div>
-    <div class="me hide" id="me"><span>Connecté : <b id="meName"></b></span><button class="sm" id="logout">Déconnexion</button></div>
+    <div class="me hide" id="me"><span>Connecté : <b id="meName"></b></span><button class="sm sound" id="soundBtn" aria-pressed="true">Son activé</button><button class="sm" id="logout">Déconnexion</button></div>
   </div>
 </header>
 
@@ -451,6 +484,16 @@ body.dock-on .top .wrap,body.dock-on main.wrap{max-width:1180px}
   <div class="backbar"><h2 id="bracketTitle"></h2><button class="sm hide" id="bGen"></button><button class="sm" data-go="back">Retour</button></div>
   <p class="errs" id="bErr"></p>
   <div id="bracketBox"></div>
+</section>
+
+<section id="v-stats" class="hide">
+  <div class="backbar"><h2>Statistiques des cartes</h2><button class="sm" id="statsReload">Actualiser</button></div>
+  <p class="statline" id="statline"></p>
+  <div class="stats">
+    <div class="panel"><h2>Les plus choisies en draft</h2><ol class="rank" id="stPick"></ol></div>
+    <div class="panel"><h2>Les plus bannies en draft</h2><ol class="rank" id="stBan"></ol></div>
+    <div class="panel"><h2>Les plus jouées en deck</h2><ol class="rank" id="stDeck"></ol></div>
+  </div>
 </section>
 
 <section id="v-free" class="hide">
@@ -581,12 +624,12 @@ const bannedLine=t=>t.banned_cards?.length?`Cartes bannies : ${t.banned_cards.ma
 /* ---------- navigation ---------- */
 function tabsFor(){
   if(!S.session)return [["login","Connexion"],["signup","Créer un compte"]];
-  const t=[["list","Tournois"],["free","Draft"+(S.freeNew?` <span class="dot">${S.freeNew}</span>`:"")]];if(orga())t.push(["orga","Organiser"]);if(admin())t.push(["admin","Administration"]);return t;
+  const t=[["list","Tournois"],["free","Draft"+(S.freeNew?` <span class="dot">${S.freeNew}</span>`:"")]];t.push(["stats","Statistiques"]);if(orga())t.push(["orga","Organiser"]);if(admin())t.push(["admin","Administration"]);return t;
 }
 function renderChrome(){
   const t=tabsFor();if(!t.some(x=>x[0]===S.tab)){S.tab=t[0][0];S.view=S.tab;}
   $("tabs").innerHTML=t.map(([k,l])=>`<button role="tab" data-tab="${k}" aria-selected="${S.tab===k}">${l}</button>`).join("");
-  for(const v of ["login","signup","list","entry","decks","orga","admin","draft","match","bracket","free"])$("v-"+v).classList.toggle("hide",v!==S.view);
+  for(const v of ["login","signup","list","entry","decks","orga","admin","draft","match","bracket","free","stats"])$("v-"+v).classList.toggle("hide",v!==S.view);
   $("me").classList.toggle("hide",!S.session);
   $("meName").textContent=S.profile?S.profile.pseudo+(admin()?" (admin)":orga()?" (organisateur)":""):"";
   let st="";const t2=S.cur&&["entry","decks","draft","bracket"].includes(S.view)||(S.view==="match"&&S.match?.tournament_id)?S.cur:null;
@@ -599,7 +642,7 @@ function renderChrome(){
 }
 function go(view,tab){S.view=view;if(tab)S.tab=tab;renderChrome();
   if(view==="list")renderList();if(view==="entry")renderEntry();if(view==="decks")loadRegs();if(view==="orga")renderOrga();if(view==="admin")loadAdmin();
-  if(view==="draft")loadDraft();if(view==="match")renderMatch();if(view==="bracket")renderBracket();if(view==="free"){S.freeNew=0;renderChrome();loadFree();}
+  if(view==="draft")loadDraft();if(view==="match")renderMatch();if(view==="bracket")renderBracket();if(view==="stats")loadStats();if(view==="free"){S.freeNew=0;renderChrome();loadFree();}
   if(view!=="match")stopMatch();
   window.scrollTo({top:0});}
 $("tabs").addEventListener("click",e=>{const b=e.target.closest("[data-tab]");if(!b)return;const k=b.dataset.tab;go(k,k);if(k==="list"||k==="orga")loadTours();});
@@ -993,18 +1036,23 @@ function matchState(m){const A=m.first_player,B=A===m.player_a?m.player_b:m.play
 function renderMatch(){
   const m=S.match;if(!m)return;const t=m.tournament_id?(S.tours.find(x=>x.id===m.tournament_id)||S.cur||{}):{},me=S.session.user.id,{A,B,n,act,turn}=matchState(m);
   $("matchTitle").textContent=`${pname(m.player_a)} contre ${pname(m.player_b)}`;
+  // animation du dernier coup et son quand le tour passe à moi
+  const seen=S.seenSteps?.[m.id];S.seenSteps={...(S.seenSteps||{}),[m.id]:n};
+  const fresh=seen!==undefined&&n>seen?m.steps[n-1]:null;
+  if(seen!==undefined&&n>seen&&turn===me)ding("turn");
+  const fx=s=>fresh&&s.card===fresh.card?" just":"";
   const t1=$("turn");t1.className="turn"+(turn===me?" mine":"");
   t1.textContent=n>=8?"Draft terminé.":turn===me?`À toi de ${act==="ban"?"bannir":"choisir"} une carte.`:`${pname(turn)} doit ${act==="ban"?"bannir":"choisir"} une carte.`;
   $("seq").innerHTML=SEQ.map(([a,side],i)=>{const st=m.steps[i],who=side===0?A:B;
-    return `<div class="${a}${i===n?" now":""}"><span>${i+1}. ${a==="ban"?"Ban":"Pick"} de ${esc(pname(who))}</span>${st?`<b>${esc(cname(st.card))}</b>`:""}</div>`;}).join("");
-  const side=id=>{const mine=m.steps.filter(s=>s.by===id);const row=(arr,lbl)=>`<p class="lbl">${lbl}</p><div class="mini">${arr.length?arr.map(s=>`<div class="c" data-n="${s.card}" style="${cardStyle(s.card)}">${cardInner(s.card)}</div>`).join(""):""}</div>`;
-    return `<div class="side"><h3>${esc(pname(id))}${id===A?" (commence)":""}${id===me?" (toi)":""}</h3>${row(mine.filter(s=>s.action==="pick"),"Cartes choisies")}${row(mine.filter(s=>s.action==="ban"),"Cartes bannies")}</div>`;};
+    return `<div class="${a}${i===n?" now":""}${fresh&&i===n-1?" fresh":""}"><span>${i+1}. ${a==="ban"?"Ban":"Pick"} de ${esc(pname(who))}</span>${st?`<b>${esc(cname(st.card))}</b>`:""}</div>`;}).join("");
+  const side=id=>{const mine=m.steps.filter(s=>s.by===id);const row=(arr,lbl)=>`<p class="lbl">${lbl}</p><div class="mini">${arr.length?arr.map(s=>`<div class="c${s.action==="ban"?" isban":""}${fx(s)}" data-n="${s.card}" style="${cardStyle(s.card)}">${cardInner(s.card)}</div>`).join(""):""}</div>`;
+    return `<div class="side${n<8&&turn===id?" active":""}${id===me?" you":""}"><h3>${esc(pname(id))}${id===A?" (commence)":""}${id===me?" (toi)":""}</h3>${row(mine.filter(s=>s.action==="pick"),"Cartes choisies")}${row(mine.filter(s=>s.action==="ban"),"Cartes bannies")}</div>`;};
   $("sides").innerHTML=side(A)+side(B);
   const used=new Map(m.steps.map(s=>[s.card,s]));const q=S.mq.trim().toLowerCase();const myTurn=turn===me;
   const pool=CARDS.filter(c=>(!t.required_rarity||c[3]===t.required_rarity)&&!t.banned_cards?.includes(c[0])&&(!q||c[1].toLowerCase().includes(q)||(DATA.get(c[0])?.search||"").includes(q)));
   $("mgrid").innerHTML=pool.map(c=>{const n2=c[0],u=used.get(n2);
     const tag=u?`<span class="tag ${u.action==="ban"?"ban":"pick"}">${u.action==="ban"?"Bannie":"Choisie"} par ${esc(pname(u.by))}</span>`:S.pending===n2?`<span class="tag lock">Sélection</span>`:"";
-    return `<div class="cell"><button class="c${S.pending===n2?" sel":""}" style="${cardStyle(n2)}" data-mc="${n2}" ${u||!myTurn?"disabled":""}>${cardInner(n2,{extra:tag})}</button><button class="info" data-info="${n2}" aria-label="Fiche de ${esc(c[1])}">?</button></div>`;}).join("");
+    return `<div class="cell"><button class="c${S.pending===n2?" sel":""}${u?(u.action==="ban"?" isban":" ispick"):""}${u&&fresh&&fresh.card===n2?" just":""}" style="${cardStyle(n2)}" data-mc="${n2}" ${u||!myTurn?"disabled":""}>${cardInner(n2,{extra:tag})}</button><button class="info" data-info="${n2}" aria-label="Fiche de ${esc(c[1])}">?</button></div>`;}).join("");
   const box=$("mconfirm");box.classList.toggle("hide",!(myTurn&&S.pending));
   if(myTurn&&S.pending){$("mconfirmTxt").textContent=`${act==="ban"?"Bannir":"Choisir"} ${cname(S.pending)} ?`;$("mgo").textContent=act==="ban"?"Confirmer le ban":"Confirmer le pick";}
 }
@@ -1041,9 +1089,11 @@ async function renderBracket(){
   const total=br.rounds.length,champ=br.rounds[total-1][0].w;
   const row=(m,side,r,i)=>{const id=m[side],other=m[side==="a"?"b":"a"];
     if(!id)return `<span class="tbd">${r===0?"Exempt":"À venir"}</span>`;
-    const cls=m.w?(m.w===id?"win":"lose"):"";const can=mg&&m.a&&m.b;
+    const cls=m.w?(m.w===id?"win":"lose"):"";const me=S.session.user.id;
+    const next=br.rounds[r+1]?.[Math.floor(i/2)];const can=m.a&&m.b&&(mg||([m.a,m.b].includes(me)&&!next?.w));
     return `<button class="${cls}" ${can?`data-bw="${r}:${i}:${id}"`:"disabled"} ${can?`title="Désigner ${esc(pname(id))} vainqueur"`:""}>${esc(pname(id))}${m.w===id?"<small>Vainqueur</small>":""}</button>`;};
-  $("bracketBox").innerHTML=(champ?`<p class="champ">Vainqueur du tournoi : ${esc(pname(champ))}</p>`:mg?`<p class="note">Clique sur le nom du gagnant de chaque match pour le faire avancer. Un nouveau clic sur le même nom annule.</p>`:"")+
+  const cc=champ?await champCard(t,champ):null;
+  $("bracketBox").innerHTML=(!champ&&!mg&&br.rounds.some((rd,r)=>rd.some((m,i)=>m.a&&m.b&&!m.w&&[m.a,m.b].includes(S.session.user.id)))?`<p class="note">Ton match est prêt : après la partie, clique sur le nom du vainqueur pour le saisir.</p>`:"")+(champ?`<div class="vitrine">${cc?`<div class="c" data-n="${cc}" style="${cardStyle(cc)}" title="${esc(cardTitle(cc))}">${cardInner(cc,{big:true})}</div>`:""}<div><p>Vainqueur du tournoi</p><strong>${esc(pname(champ))}</strong>${cc?`<p>Avec ${esc(cname(cc))}</p>`:""}</div></div>`:mg?`<p class="note">Clique sur le nom du gagnant de chaque match pour le faire avancer. Un nouveau clic sur le même nom annule.</p>`:"")+
     `<div class="bracket">${br.rounds.map((rd,r)=>`<div class="round"><h3>${roundName(r,total)}</h3>${rd.map((m,i)=>`<div class="bm">${row(m,"a",r,i)}${row(m,"b",r,i)}</div>`).join("")}</div>`).join("")}</div>`;
 }
 $("bGen").addEventListener("click",async e=>{const b=e.currentTarget,t=S.cur;const n=+b.dataset.n;
@@ -1053,11 +1103,45 @@ $("bGen").addEventListener("click",async e=>{const b=e.currentTarget,t=S.cur;con
   const br=buildBracket((e2||[]).map(x=>x.user_id));
   const {error}=await sb.from("tournaments").update({bracket:br}).eq("id",t.id);if(error)return errList("bErr",[error.message]);
   t.bracket=br;await loadTours();S.cur=S.tours.find(x=>x.id===t.id)||t;renderBracket();});
-$("bracketBox").addEventListener("click",async e=>{const b=e.target.closest("[data-bw]");if(!b)return;const t=S.cur;if(!canManage(t))return;
-  const [r,i,id]=b.dataset.bw.split(":");const br=JSON.parse(JSON.stringify(t.bracket));const m=br.rounds[+r][+i];
-  m.w=m.w===id?null:id;propagate(br);
-  const {error}=await sb.from("tournaments").update({bracket:br}).eq("id",t.id);if(error)return errList("bErr",[error.message]);
-  t.bracket=br;renderBracket();});
+$("bracketBox").addEventListener("click",async e=>{const b=e.target.closest("[data-bw]");if(!b)return;const t=S.cur;
+  const [r,i,id]=b.dataset.bw.split(":");const m=t.bracket.rounds[+r][+i];
+  const {data,error}=await sb.rpc("report_result",{tid:t.id,r:+r,i:+i,w:m.w===id?null:id});if(error)return errList("bErr",[error.message]);
+  t.bracket=data;renderBracket();});
+
+async function champCard(t,id){
+  if(t.deck_count>0){const {data}=await sb.from("entries").select("deck1").eq("tournament_id",t.id).eq("user_id",id).maybeSingle();
+    const d=data?.deck1;if(d?.length)return [...d].sort((a,b)=>rarRank(b)-rarRank(a))[0];}
+  const {data:ms}=await sb.from("matches").select("steps").eq("tournament_id",t.id);
+  const picks=(ms||[]).flatMap(m=>m.steps).filter(s=>s.by===id&&s.action==="pick").map(s=>s.card);
+  return picks.length?picks.sort((a,b)=>rarRank(b)-rarRank(a))[0]:null;}
+const rarRank=n=>["common","rare","epic","legendary","divine"].indexOf(BY.get(n)?.[3]);
+$("bracketBox").addEventListener("click",e=>{const c=e.target.closest(".vitrine .c[data-n]");if(c)openFiche(+c.dataset.n);});
+
+/* ---------- statistiques ---------- */
+async function loadStats(){
+  const [{data:ms},{data:es}]=await Promise.all([sb.from("matches").select("steps"),sb.from("entries").select("deck1,deck2,deck3")]);
+  const cnt=()=>new Map(),add=(mp,n)=>mp.set(n,(mp.get(n)||0)+1);const P=cnt(),B=cnt(),D=cnt();
+  (ms||[]).forEach(m=>m.steps.forEach(s=>add(s.action==="ban"?B:P,s.card)));
+  let decks=0;(es||[]).forEach(e=>[e.deck1,e.deck2,e.deck3].forEach(d=>{if(d?.length){decks++;d.forEach(n=>add(D,n));}}));
+  const nm=(ms||[]).length;
+  $("statline").textContent=`Calculé sur ${plural(nm,"draft")} et ${plural(decks,"deck")} visible${decks>1?"s":""}. Les decks masqués par les organisateurs ne sont pas comptés.`;
+  const list=(mp,unit)=>{const a=[...mp].sort((x,y)=>y[1]-x[1]||cname(x[0]).localeCompare(cname(y[0]),"fr")).slice(0,10);
+    return a.length?a.map(([n,k],i)=>`<li><span class="pos">${i+1}</span><div class="c" data-n="${n}" style="${cardStyle(n)}" title="${esc(cardTitle(n))}">${cardInner(n)}</div><span class="nm">${esc(cname(n))}</span><span class="ct">${k}<small>${unit}${k>1?"s":""}</small></span></li>`).join("")
+      :`<li style="display:block;color:var(--mut)">Pas encore de données.</li>`;};
+  $("stPick").innerHTML=list(P,"pick");$("stBan").innerHTML=list(B,"ban");$("stDeck").innerHTML=list(D,"deck");}
+$("statsReload").addEventListener("click",loadStats);
+$("v-stats").addEventListener("click",e=>{const c=e.target.closest(".c[data-n]");if(c)openFiche(+c.dataset.n);});
+
+/* ---------- sons discrets (synthétisés, désactivables) ---------- */
+let soundOn=true,actx=null;try{soundOn=localStorage.getItem("spamSound")!=="off";}catch(e){}
+function syncSound(){const b=$("soundBtn");b.setAttribute("aria-pressed",soundOn);b.textContent=soundOn?"Son activé":"Son coupé";}
+$("soundBtn").addEventListener("click",()=>{soundOn=!soundOn;try{localStorage.setItem("spamSound",soundOn?"on":"off");}catch(e){}syncSound();if(soundOn)ding("turn");});
+syncSound();
+function ding(kind){if(!soundOn)return;try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();if(actx.state==="suspended")actx.resume();
+  const notes=kind==="defi"?[523,659,784]:[660,880],t0=actx.currentTime;
+  notes.forEach((f,i)=>{const o=actx.createOscillator(),g=actx.createGain();o.type="triangle";o.frequency.value=f;
+    const t=t0+i*.11;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.07,t+.015);g.gain.exponentialRampToValueAtTime(.0001,t+.28);
+    o.connect(g).connect(actx.destination);o.start(t);o.stop(t+.3);});}catch(e){}}
 
 /* ---------- onglet Draft : défis libres ---------- */
 async function loadFree(){
@@ -1092,6 +1176,7 @@ function startMatchWatch(){if(matchNew)sb.removeChannel(matchNew);
   matchNew=sb.channel("new-matches").on("postgres_changes",{event:"INSERT",schema:"public",table:"matches"},p=>{const m=p.new,me=S.session?.user.id;
     if(!me||m.created_by===me||![m.player_a,m.player_b].includes(me))return;
     if(S.view==="free")loadFree();else if(!m.tournament_id){S.freeNew++;renderChrome();}
+    if(!m.tournament_id)ding("defi");
     if(m.tournament_id&&S.view==="draft")loadDraft();}).subscribe();}
 
 /* ---------- chat (panneau fixe à droite) ---------- */
