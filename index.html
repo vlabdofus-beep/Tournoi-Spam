@@ -287,9 +287,10 @@ select:focus{border-bottom-color:var(--cyan);outline:none}
 .seq div span{display:block;color:var(--mut);font-size:13px}
 .seq div b{font-weight:600;overflow-wrap:break-word;hyphens:auto}
 .c b{hyphens:auto;overflow-wrap:break-word}
-@media(max-width:600px){.seq div b{font-size:13px}.seq div{padding:6px 5px}.mini .c b{font-size:10px!important;padding:12px 3px 3px!important}}
+@media(max-width:600px){.seq div b{font-size:13px}.seq div{padding:6px 5px}}
+@media(max-width:1000px){.mini .c b{font-size:10px!important;padding:12px 3px 3px!important}}
 #decksBox.three .slot .c .x{width:20px;height:20px;font-size:13px;top:2px;right:2px}
-@media(max-width:760px){.seq{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:1000px){.seq{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .turn{font-family:"Lilita One",system-ui,sans-serif;font-size:24px;margin:0 0 6px}
 .turn.mine{color:var(--cyan)}
 .sides{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-bottom:22px}
