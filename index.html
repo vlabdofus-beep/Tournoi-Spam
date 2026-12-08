@@ -395,6 +395,7 @@ body.dock-on .top .wrap,body.dock-on main.wrap{max-width:1180px}
 .send{display:flex;gap:8px;padding:10px 14px;border-top:1px solid var(--line)}
 .send textarea{min-height:46px;height:46px;flex:1}
 .send .btn{padding:10px 14px;font-size:17px}
+#tBoBox{display:block!important;margin-top:10px;width:100%}#tBoBox.hide{display:none!important}#tBoBox label{display:block;font-weight:600;margin-bottom:6px}#tBoBox small{display:block!important;color:var(--mut);margin-top:6px;font-size:14px}
 .chathead{display:none}
 @media(max-width:900px){.dock-tab{display:none!important}.chathead{display:inline-flex;gap:6px;align-items:center;background:var(--cyan);color:#0c0816}#guest .chathead{flex:none}
   .top .me .sm,.top .me .sm-btn{font-size:14px;padding:5px 10px;white-space:nowrap}
@@ -518,7 +519,8 @@ body.dock-on .top .wrap,body.dock-on main.wrap{max-width:1180px}
       <div>
         <div class="rule"><div class="tg"><p>Inscription ouverte à tous<small>Désactivée, seuls les joueurs que tu coches pourront s'inscrire.</small></p><button type="button" class="sw" id="tPubOn" role="switch" aria-checked="true" aria-label="Inscription ouverte à tous"></button></div>
           <div class="sub invites hide" id="tInvBox"><div class="head"><input type="search" id="tInvQ" placeholder="Chercher un joueur" aria-label="Chercher un joueur"><span id="tInvCount"></span><button type="button" class="sm" id="tInvAll">Tout cocher</button><button type="button" class="sm" id="tInvNone">Tout décocher</button></div><div class="checks" id="tInvList"></div></div></div>
-        <div class="rule"><div class="tg"><p>Bracket à élimination directe<small>Facultatif. Tu le génères à partir des inscrits, puis tu indiques les vainqueurs.</small></p><button type="button" class="sw" id="tBracket" role="switch" aria-checked="false" aria-label="Bracket à élimination directe"></button></div></div>
+        <div class="rule"><div class="tg"><p>Bracket à élimination directe<small>Facultatif. Tu le génères à partir des inscrits, puis tu indiques les vainqueurs.</small></p><button type="button" class="sw" id="tBracket" role="switch" aria-checked="false" aria-label="Bracket à élimination directe"></button></div>
+          <div class="hide" id="tBoBox"><label>Format des matchs</label><div class="seg" id="tBo"><button type="button" data-v="bo1" aria-pressed="true">BO1</button><button type="button" data-v="bo3" aria-pressed="false">BO3</button></div><small>BO1 : une seule partie. BO3 : le premier à 2 victoires.</small></div></div>
         <div class="rule" id="rDup"><div class="tg"><p>Autoriser plusieurs fois la même carte<small>Dans un deck et entre les decks.</small></p><button type="button" class="sw" id="tDup" role="switch" aria-checked="false" aria-label="Autoriser plusieurs fois la même carte"></button></div></div>
         <div class="rule" id="rReq"><div class="tg"><p>Imposer une carte<small>Elle sera dans chaque deck.</small></p><button type="button" class="sw" id="tReqOn" role="switch" aria-checked="false" aria-label="Imposer une carte"></button></div>
           <div class="sub hide" id="tReqBox"><select id="tReq" aria-label="Carte imposée"></select></div></div>
@@ -681,9 +683,10 @@ const cardTitle=n=>{const c=BY.get(n);return c?`${c[1]}, ${EL[c[2]][0]}, ${RAR[c
 /* ---------- règles d'un tournoi ---------- */
 function rulesList(t){
   const r=[...(t.invite_only?[["Sur invitation",1]]:[])];
-  if(t.format==="draft")r.push(["Draft : 2 bans et 2 picks par joueur et par match",1]);
+  if(t.format==="draft")r.push(["Draft : 2 bans et 4 picks par joueur et par match",1]);
   else if(!t.deck_count)r.push(["Inscription sans deck",0]);
   else r.push([`${plural(t.deck_count,"deck")} de 4 cartes`,0],[t.allow_duplicates?"Doublons autorisés":"Chaque carte une seule fois",t.allow_duplicates]);
+  if(t.bracket_enabled)r.push([`Bracket en ${(t.bracket_format||"bo1").toUpperCase()}`,0]);
   if(t.required_card)r.push([`Carte imposée : ${cname(t.required_card)}`,1]);
   if(t.required_rarity)r.push([`Rareté imposée : ${RAR[t.required_rarity]?.[0]||t.required_rarity}`,1]);
   if(t.banned_cards?.length){const k=t.banned_cards.length,x=k>1?"s":"";r.push([`${k} carte${x} bannie${x}`,1]);}
@@ -963,7 +966,8 @@ function syncForm(){const f=S.form;
   const keep=$("tReq").value;$("tReq").innerHTML=cardOpts(f.rarOn?$("tRar").value:"","Choisis la carte imposée");$("tReq").value=keep;
   $("tBanAdd").innerHTML=cardOpts("","Ajouter une carte à bannir");
   $("tBanList").innerHTML=f.ban.map(n=>`<button type="button" data-unban="${n}" aria-label="Retirer ${esc(cname(n))} des cartes bannies">${esc(cname(n))}</button>`).join("");
-  $("tBracket").setAttribute("aria-checked",!!f.bracket);$("tPubOn").setAttribute("aria-checked",f.pub);$("tInvBox").classList.toggle("hide",f.pub);
+  $("tBracket").setAttribute("aria-checked",!!f.bracket);$("tBoBox").classList.toggle("hide",!f.bracket);
+  $("tBo").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===(f.bo||"bo1")));$("tPubOn").setAttribute("aria-checked",f.pub);$("tInvBox").classList.toggle("hide",f.pub);
   const me=myId(),q=f.invQ.trim().toLowerCase();
   const players=[...S.names].filter(([id])=>id!==me).sort((a,b)=>a[1].localeCompare(b[1],"fr"));
   $("tInvList").innerHTML=players.filter(([,n])=>!q||n.toLowerCase().includes(q)).map(([id,n])=>`<label><input type="checkbox" data-inv="${id}" ${f.inv.has(id)?"checked":""}>${esc(n)}</label>`).join("")||`<p class="empty" style="padding:8px">Aucun joueur trouvé.</p>`;
@@ -971,6 +975,7 @@ function syncForm(){const f=S.form;
   $("tSubmit").textContent=S.editId?"Enregistrer les modifications":"Créer le tournoi";$("tFormTitle").textContent=S.editId?"Modifier le tournoi":"Créer un tournoi";
   $("tCancel").classList.toggle("hide",!S.editId);
 }
+$("tBo").addEventListener("click",e=>{const b=e.target.closest("[data-v]");if(b){S.form.bo=b.dataset.v;syncForm();}});
 $("tDecks").addEventListener("click",e=>{const b=e.target.closest("[data-v]");if(b){S.form.decks=+b.dataset.v;syncForm();}});
 [["tDup","dup"],["tReqOn","reqOn"],["tRarOn","rarOn"],["tBanOn","banOn"]].forEach(([id,k])=>$(id).addEventListener("click",()=>{S.form[k]=!S.form[k];syncForm();}));
 $("tRar").addEventListener("change",syncForm);
@@ -987,9 +992,9 @@ $("tInvAll").addEventListener("click",()=>{$("tInvList").querySelectorAll("[data
 $("tInvNone").addEventListener("click",()=>{$("tInvList").querySelectorAll("[data-inv]").forEach(c=>S.form.inv.delete(c.dataset.inv));syncForm();});
 $("tBanAdd").addEventListener("change",e=>{const n=+e.target.value;if(n&&!S.form.ban.includes(n))S.form.ban.push(n);syncForm();});
 $("tBanList").addEventListener("click",e=>{const b=e.target.closest("[data-unban]");if(b){S.form.ban=S.form.ban.filter(x=>x!==+b.dataset.unban);syncForm();}});
-function resetForm(){S.editId=null;S.form={decks:2,draft:false,dup:false,reqOn:false,rarOn:false,banOn:false,ban:[],pub:true,inv:new Set(),invQ:""};$("tInvQ").value="";writeDateFR(null);$("tName").value="";$("tDesc").value="";$("tReq").value="";errList("tErr",[]);syncForm();}
+function resetForm(){S.editId=null;S.form={bracket:false,bo:"bo1",decks:2,draft:false,dup:false,reqOn:false,rarOn:false,banOn:false,ban:[],pub:true,inv:new Set(),invQ:""};$("tInvQ").value="";writeDateFR(null);$("tName").value="";$("tDesc").value="";$("tReq").value="";errList("tErr",[]);syncForm();}
 $("tCancel").addEventListener("click",resetForm);
-async function editTour(t){S.editId=t.id;S.form={bracket:!!t.bracket_enabled,decks:t.deck_count,draft:t.format==="draft",dup:t.allow_duplicates,reqOn:!!t.required_card,rarOn:!!t.required_rarity,banOn:!!t.banned_cards?.length,ban:[...(t.banned_cards||[])],pub:!t.invite_only,inv:new Set(),invQ:""};
+async function editTour(t){S.editId=t.id;S.form={bracket:!!t.bracket_enabled,bo:t.bracket_format||"bo1",decks:t.deck_count,draft:t.format==="draft",dup:t.allow_duplicates,reqOn:!!t.required_card,rarOn:!!t.required_rarity,banOn:!!t.banned_cards?.length,ban:[...(t.banned_cards||[])],pub:!t.invite_only,inv:new Set(),invQ:""};
   if(t.invite_only){const {data}=await sb.from("tournament_invites").select("user_id").eq("tournament_id",t.id);S.form.inv=new Set((data||[]).map(x=>x.user_id));}$("tInvQ").value="";
   $("tName").value=t.name;writeDateFR(t.starts_at);$("tDesc").value=t.description||"";if(t.required_rarity)$("tRar").value=t.required_rarity;syncForm();$("tReq").value=t.required_card||"";
   errList("tErr",[]);$("tForm").scrollIntoView({behavior:"smooth"});}
@@ -1005,7 +1010,7 @@ $("tForm").addEventListener("submit",async e=>{
   if(cardsOn){const pool=CARDS.filter(c=>(!rar||c[3]===rar)&&!ban.includes(c[0])).length;const need=f.draft?8:f.dup?1:DECK_SIZE*f.decks-(req?f.decks-1:0);if(pool<need)er.push(`Pas assez de cartes disponibles avec ces règles (${pool} pour ${need} nécessaires).`);}
   if(!f.pub&&!f.inv.size)er.push("Coche au moins un participant, ou rends l'inscription ouverte à tous.");
   if(er.length)return errList("tErr",er);
-  const row={bracket_enabled:!!f.bracket,starts_at:startsAt,invite_only:!f.pub,format:f.draft&&!f.decks?"draft":"standard",name,description:$("tDesc").value.trim(),deck_count:f.decks,allow_duplicates:!!f.decks&&f.dup,required_card:req,required_rarity:rar,banned_cards:ban};
+  const row={bracket_enabled:!!f.bracket,bracket_format:f.bo||"bo1",starts_at:startsAt,invite_only:!f.pub,format:f.draft&&!f.decks?"draft":"standard",name,description:$("tDesc").value.trim(),deck_count:f.decks,allow_duplicates:!!f.decks&&f.dup,required_card:req,required_rarity:rar,banned_cards:ban};
   const q=S.editId?sb.from("tournaments").update(row).eq("id",S.editId).select().single():sb.from("tournaments").insert({...row,organizer_id:myId(),open:true,visible:false}).select().single();
   const {data:saved,error}=await q;if(error)return errList("tErr",[error.message]);
   const del=await sb.from("tournament_invites").delete().eq("tournament_id",saved.id);
@@ -1194,7 +1199,7 @@ function buildBracket(ids){const P=[...ids];for(let i=P.length-1;i>0;i--){const 
   return propagate({rounds,created_at:new Date().toISOString()});}
 async function renderBracket(){
   const t=S.cur;if(!t)return go("list","list");const mg=canManage(t);errList("bErr",[]);
-  $("bracketTitle").textContent="Bracket : "+t.name;
+  $("bracketTitle").innerHTML=esc("Bracket : "+t.name)+`<small class="sub">Matchs en ${(t.bracket_format||"bo1")==="bo3"?"BO3 : le premier à 2 victoires":"BO1 : une seule partie"}</small>`;
   const {data:e}=await sb.from("entries").select("user_id").eq("tournament_id",t.id);const ids=(e||[]).map(x=>x.user_id);
   const g=$("bGen");g.classList.toggle("hide",!mg||(isPast(t)&&!!t.bracket));g.dataset.c="";g.textContent=t.bracket?"Régénérer le bracket":`Générer le bracket (${plural(ids.length,"inscrit")})`;g.dataset.n=ids.length;
   const br=t.bracket;
