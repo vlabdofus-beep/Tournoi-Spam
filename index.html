@@ -192,6 +192,7 @@ dialog#fiche::backdrop{background:#0c0816d0}
 .tour .datefull{color:var(--cyan);font-weight:600;margin:0 0 6px}
 .tour.past .datefull{color:var(--mut)}
 @media(max-width:560px){.tour{grid-template-columns:minmax(0,1fr)}.tour .when{display:flex;gap:10px;align-items:baseline;justify-content:flex-start;padding:8px 12px;margin-bottom:10px}.tour .when .d{font-size:28px;margin:0}.tour .when .h{margin:0}}
+.dt{display:grid;grid-template-columns:minmax(0,1fr) 110px;gap:10px}
 .listhead{font-size:22px;color:var(--mut);margin:26px 0 12px}
 .tours{display:grid;gap:14px}
 .tour{background:var(--plum);padding:18px 20px;--cut:14px;clip-path:polygon(var(--cut) 0,100% 0,100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,0 100%,0 var(--cut))}
@@ -379,7 +380,7 @@ body.dock-on .top .wrap,body.dock-on main.wrap{max-width:1180px}
     <div class="form-grid">
       <div>
         <div class="field"><label for="tName">Nom du tournoi</label><input id="tName" type="text" maxlength="60" required></div>
-        <div class="field"><label for="tDate">Date et heure du tournoi</label><input id="tDate" type="datetime-local" required><small>Heure de Paris, affichée sur la liste des tournois.</small></div>
+        <div class="field"><label for="tDay">Date et heure du tournoi</label><div class="dt"><input id="tDay" type="text" inputmode="numeric" placeholder="JJ/MM/AAAA" maxlength="10" autocomplete="off" aria-label="Date du tournoi (JJ/MM/AAAA)"><input id="tTime" type="text" inputmode="numeric" placeholder="HH:MM" maxlength="5" autocomplete="off" aria-label="Heure du tournoi (HH:MM, de 00:00 à 23:59)"></div><small>Format JJ/MM/AAAA et HH:MM (de 00:00 à 23:59), heure de Paris.</small></div>
         <div class="field"><label for="tDesc">Description</label><textarea id="tDesc" maxlength="500" placeholder="Date, format des matchs, lots, lien Discord…"></textarea></div>
         <div class="field"><label>Nombre de decks par joueur</label><div class="seg" id="tDecks"><button type="button" data-v="0" aria-pressed="false">Sans deck</button><button type="button" data-v="1" aria-pressed="false">1</button><button type="button" data-v="2" aria-pressed="true">2</button><button type="button" data-v="3" aria-pressed="false">3</button></div></div>
         <div class="rule hide" id="rDraft"><div class="tg"><p>Format draft<small>Une salle de pick &amp; ban par match. Ordre en serpent : A, B, B, A puis A, B, B, A. Chaque joueur bannit 2 cartes et en choisit 2.</small></p><button type="button" class="sw" id="tDraft" role="switch" aria-checked="false" aria-label="Format draft"></button></div></div>
@@ -472,11 +473,16 @@ const cname=n=>BY.get(n)?.[1]||"Carte inconnue";
 const plural=(n,w)=>`${n} ${w}${n>1?"s":""}`;
 const TZ="Europe/Paris";
 const dParts=iso=>{const d=new Date(iso),f=o=>new Intl.DateTimeFormat("fr-FR",{timeZone:TZ,...o}).format(d);
-  return {wd:f({weekday:"long"}),d:f({day:"numeric"}),m:f({month:"long"}),y:f({year:"numeric"}),h:f({hour:"2-digit",minute:"2-digit"}).replace(":"," h ")};};
-const dateLong=iso=>{if(!iso)return "";const p=dParts(iso);return `${p.wd[0].toUpperCase()+p.wd.slice(1)} ${p.d} ${p.m} ${p.y}, ${p.h}`;};
+  return {wd:f({weekday:"long"}),d:f({day:"numeric"}),m:f({month:"long"}),y:f({year:"numeric"}),h:f({hour:"2-digit",minute:"2-digit",hourCycle:"h23"}),dmy:f({day:"2-digit",month:"2-digit",year:"numeric"})};};
+const dateLong=iso=>{if(!iso)return "";const p=dParts(iso);return `${p.wd[0].toUpperCase()+p.wd.slice(1)} ${p.dmy}, ${p.h}`;};
 const toLocalInput=iso=>{if(!iso)return "";const p=new Intl.DateTimeFormat("sv-SE",{timeZone:TZ,year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit"}).format(new Date(iso));return p.replace(" ","T");};
 function fromLocalInput(v){if(!v)return null;const guess=new Date(v+":00Z");if(isNaN(guess))return null;
   const off=new Date(guess.toLocaleString("en-US",{timeZone:TZ}))-new Date(guess.toLocaleString("en-US",{timeZone:"UTC"}));return new Date(guess.getTime()-off).toISOString();}
+function readDateFR(){const d=$("tDay").value.trim(),h=$("tTime").value.trim();
+  const md=d.match(/^(\d{2})\/(\d{2})\/(\d{4})$/),mh=h.match(/^([01]\d|2[0-3]):([0-5]\d)$/);
+  if(!md||!mh)return null;const [,dd,mm,yy]=md;const test=new Date(Date.UTC(+yy,+mm-1,+dd));
+  if(test.getUTCDate()!==+dd||test.getUTCMonth()!==+mm-1)return null;return fromLocalInput(`${yy}-${mm}-${dd}T${mh[1]}:${mh[2]}`);}
+function writeDateFR(iso){if(!iso){$("tDay").value="";$("tTime").value="";return;}const v=toLocalInput(iso);const [d,t]=v.split("T");const [y,m,dd]=d.split("-");$("tDay").value=`${dd}/${m}/${y}`;$("tTime").value=t;}
 const isPast=t=>!!t.starts_at&&new Date(t.starts_at).getTime()<Date.now()-6*3600e3;
 
 const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
@@ -782,6 +788,9 @@ function syncForm(){const f=S.form;
 $("tDecks").addEventListener("click",e=>{const b=e.target.closest("[data-v]");if(b){S.form.decks=+b.dataset.v;syncForm();}});
 [["tDup","dup"],["tReqOn","reqOn"],["tRarOn","rarOn"],["tBanOn","banOn"]].forEach(([id,k])=>$(id).addEventListener("click",()=>{S.form[k]=!S.form[k];syncForm();}));
 $("tRar").addEventListener("change",syncForm);
+$("tDay").addEventListener("input",e=>{const i=e.target;if(e.inputType?.startsWith("delete"))return;let v=i.value.replace(/\D/g,"").slice(0,8);
+  if(v.length>4)v=v.slice(0,2)+"/"+v.slice(2,4)+"/"+v.slice(4);else if(v.length>2)v=v.slice(0,2)+"/"+v.slice(2);i.value=v;});
+$("tTime").addEventListener("input",e=>{const i=e.target;if(e.inputType?.startsWith("delete"))return;let v=i.value.replace(/\D/g,"").slice(0,4);if(v.length>2)v=v.slice(0,2)+":"+v.slice(2);i.value=v;});
 $("tDraft").addEventListener("click",()=>{S.form.draft=!S.form.draft;syncForm();});
 $("tPubOn").addEventListener("click",()=>{S.form.pub=!S.form.pub;syncForm();});
 $("tInvQ").addEventListener("input",e=>{S.form.invQ=e.target.value;syncForm();$("tInvQ").focus();});
@@ -791,18 +800,18 @@ $("tInvAll").addEventListener("click",()=>{$("tInvList").querySelectorAll("[data
 $("tInvNone").addEventListener("click",()=>{$("tInvList").querySelectorAll("[data-inv]").forEach(c=>S.form.inv.delete(c.dataset.inv));syncForm();});
 $("tBanAdd").addEventListener("change",e=>{const n=+e.target.value;if(n&&!S.form.ban.includes(n))S.form.ban.push(n);syncForm();});
 $("tBanList").addEventListener("click",e=>{const b=e.target.closest("[data-unban]");if(b){S.form.ban=S.form.ban.filter(x=>x!==+b.dataset.unban);syncForm();}});
-function resetForm(){S.editId=null;S.form={decks:2,draft:false,dup:false,reqOn:false,rarOn:false,banOn:false,ban:[],pub:true,inv:new Set(),invQ:""};$("tInvQ").value="";$("tDate").value="";$("tName").value="";$("tDesc").value="";$("tReq").value="";errList("tErr",[]);syncForm();}
+function resetForm(){S.editId=null;S.form={decks:2,draft:false,dup:false,reqOn:false,rarOn:false,banOn:false,ban:[],pub:true,inv:new Set(),invQ:""};$("tInvQ").value="";writeDateFR(null);$("tName").value="";$("tDesc").value="";$("tReq").value="";errList("tErr",[]);syncForm();}
 $("tCancel").addEventListener("click",resetForm);
 async function editTour(t){S.editId=t.id;S.form={decks:t.deck_count,draft:t.format==="draft",dup:t.allow_duplicates,reqOn:!!t.required_card,rarOn:!!t.required_rarity,banOn:!!t.banned_cards?.length,ban:[...(t.banned_cards||[])],pub:!t.invite_only,inv:new Set(),invQ:""};
   if(t.invite_only){const {data}=await sb.from("tournament_invites").select("user_id").eq("tournament_id",t.id);S.form.inv=new Set((data||[]).map(x=>x.user_id));}$("tInvQ").value="";
-  $("tName").value=t.name;$("tDate").value=toLocalInput(t.starts_at);$("tDesc").value=t.description||"";if(t.required_rarity)$("tRar").value=t.required_rarity;syncForm();$("tReq").value=t.required_card||"";
+  $("tName").value=t.name;writeDateFR(t.starts_at);$("tDesc").value=t.description||"";if(t.required_rarity)$("tRar").value=t.required_rarity;syncForm();$("tReq").value=t.required_card||"";
   errList("tErr",[]);$("tForm").scrollIntoView({behavior:"smooth"});}
 $("tForm").addEventListener("submit",async e=>{
   e.preventDefault();const f=S.form,er=[];const name=$("tName").value.trim();
   const cardsOn=f.decks>0||f.draft;
   const req=f.decks&&f.reqOn?+$("tReq").value||null:null,rar=cardsOn&&f.rarOn?$("tRar").value:null,ban=cardsOn&&f.banOn?f.ban:[];
   if(name.length<3)er.push("Le nom doit faire au moins 3 caractères.");
-  const startsAt=fromLocalInput($("tDate").value);if(!startsAt)er.push("Indique la date et l'heure du tournoi.");
+  const startsAt=readDateFR();if(!startsAt)er.push("Indique une date valide au format JJ/MM/AAAA et une heure au format HH:MM (de 00:00 à 23:59).");
   if(f.decks&&f.reqOn&&!req)er.push("Choisis la carte imposée.");
   if(req&&ban.includes(req))er.push("La carte imposée ne peut pas être bannie.");
   if(req&&rar&&BY.get(req)[3]!==rar)er.push("La carte imposée doit être de la rareté imposée.");
