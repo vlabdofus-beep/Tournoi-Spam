@@ -624,7 +624,7 @@ const bannedLine=t=>t.banned_cards?.length?`Cartes bannies : ${t.banned_cards.ma
 /* ---------- navigation ---------- */
 function tabsFor(){
   if(!S.session)return [["login","Connexion"],["signup","Créer un compte"]];
-  const t=[["list","Tournois"],["free","Draft"+(S.freeNew?` <span class="dot">${S.freeNew}</span>`:"")]];t.push(["stats","Statistiques"]);if(orga())t.push(["orga","Organiser"]);if(admin())t.push(["admin","Administration"]);return t;
+  const t=[["list","Tournois à venir"],["past","Tournois passés"],["free","Draft"+(S.freeNew?` <span class="dot">${S.freeNew}</span>`:"")]];t.push(["stats","Statistiques"]);if(orga())t.push(["orga","Organiser"]);if(admin())t.push(["admin","Administration"]);return t;
 }
 function renderChrome(){
   const t=tabsFor();if(!t.some(x=>x[0]===S.tab)){S.tab=t[0][0];S.view=S.tab;}
@@ -640,12 +640,12 @@ function renderChrome(){
   $("status").innerHTML=st;
   renderDock();
 }
-function go(view,tab){S.view=view;if(tab)S.tab=tab;renderChrome();
+function go(view,tab){S.view=view;if(tab==="list"&&S.tab==="past")tab="past";if(tab)S.tab=tab;renderChrome();
   if(view==="list")renderList();if(view==="entry")renderEntry();if(view==="decks")loadRegs();if(view==="orga")renderOrga();if(view==="admin")loadAdmin();
   if(view==="draft")loadDraft();if(view==="match")renderMatch();if(view==="bracket")renderBracket();if(view==="stats")loadStats();if(view==="free"){S.freeNew=0;renderChrome();loadFree();}
   if(view!=="match")stopMatch();
   window.scrollTo({top:0});}
-$("tabs").addEventListener("click",e=>{const b=e.target.closest("[data-tab]");if(!b)return;const k=b.dataset.tab;go(k,k);if(k==="list"||k==="orga")loadTours();});
+$("tabs").addEventListener("click",e=>{const b=e.target.closest("[data-tab]");if(!b)return;const k=b.dataset.tab;S.tab=k;go(k==="past"?"list":k);if(k==="list"||k==="past"||k==="orga")loadTours();});
 document.addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(!b)return;const v=b.dataset.go==="back"?S.back:b.dataset.go;go(v,v==="orga"?"orga":"list");});
 
 /* ---------- comptes ---------- */
@@ -697,9 +697,10 @@ async function loadTours(){
 
 /* ---------- liste des tournois ---------- */
 function renderList(){
-  if(!S.tours.length){$("tours").innerHTML=`<p class="empty">Aucun tournoi pour l'instant.${orga()?" Crée le premier dans l'onglet Organiser.":""}</p>`;return;}
-  const key=t=>t.starts_at?new Date(t.starts_at).getTime():Infinity;
-  const up=S.tours.filter(t=>!isPast(t)).sort((a,b)=>key(a)-key(b)),past=S.tours.filter(isPast).sort((a,b)=>key(b)-key(a));
+  const showPast=S.tab==="past",key=t=>t.starts_at?new Date(t.starts_at).getTime():Infinity;
+  const list=S.tours.filter(t=>isPast(t)===showPast).sort((a,b)=>showPast?key(b)-key(a):key(a)-key(b));
+  if(!list.length){$("tours").innerHTML=`<p class="empty">${showPast?"Aucun tournoi passé pour l'instant.":`Aucun tournoi à venir.${orga()?" Crée-en un dans l'onglet Organiser.":""}`}</p>`;return;}
+  const mineL=list.filter(t=>S.myEntries.has(t.id)),others=list.filter(t=>!S.myEntries.has(t.id));
   const card=t=>{const mine=S.myEntries.get(t.id),mg=canManage(t);
     const invited=!t.invite_only||S.myInvites.has(t.id);
     const can=t.open&&invited&&!S.profile?.blocked&&S.profile?.can_register!==false;
@@ -716,7 +717,7 @@ function renderList(){
       <button class="btn ghost" data-tchat="${t.id}">Chat du tournoi</button></div>
       ${mg?`<div class="quick"><span>Inscriptions <b>${t.open?"ouvertes":"fermées"}</b></span><button class="sm" data-qt="open" data-id="${t.id}">${t.open?"Fermer les inscriptions":"Ouvrir les inscriptions"}</button>
         ${t.deck_count?`<span>Decks des joueurs <b>${t.visible?"visibles par tous":"masqués"}</b></span><button class="sm" data-qt="visible" data-id="${t.id}">${t.visible?"Masquer les decks":"Afficher les decks à tous"}</button>`:""}</div>`:""}</div></article>`;};
-  $("tours").innerHTML=up.map(card).join("")+(past.length?`<h2 class="listhead">Tournois passés</h2>`+past.map(card).join(""):"");
+  $("tours").innerHTML=mineL.length?`<h2 class="listhead">${showPast?"Tournois auxquels tu as participé":"Tes inscriptions"}</h2>`+mineL.map(card).join("")+(others.length?`<h2 class="listhead">${showPast?"Autres tournois passés":"Autres tournois"}</h2>`+others.map(card).join(""):""):others.map(card).join("");
 }
 $("tours").addEventListener("click",e=>{
   const en=e.target.closest("[data-enter]");if(en)return openEntry(en.dataset.enter);
