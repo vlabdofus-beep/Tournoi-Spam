@@ -413,9 +413,9 @@ body.dock-on .top .wrap,body.dock-on main.wrap{max-width:1180px}
 td .dc{margin:2px 0 0}
 .opt{color:var(--mut);font-weight:400}
 .mebtn{background:none;border:0;padding:0;color:var(--ink);font:inherit;font-weight:700;cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px}
-#profil{border:0;padding:0;background:var(--plum);color:var(--ink);max-width:min(460px,92vw);width:100%}
+#profil{border:0;padding:0;background:var(--plum);color:var(--ink);max-width:min(460px,92vw);width:100%;max-height:92vh;overflow:auto}
 #profil::backdrop{background:rgba(5,3,10,.7)}
-#profil .pform{padding:24px;display:block}#profil h2{margin-bottom:14px}#profil .row{display:flex;gap:10px;margin-top:14px}
+#profil .pform{padding:24px;display:block}#profil .pw{border-top:1px solid var(--line)}#profil .pw h3{font-size:22px;margin-bottom:10px}#profil h2{margin:0}#profil .phead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}#profil .row{display:flex;gap:10px;margin-top:14px}
 @media(max-width:900px){.dock-tab{display:none!important}.chathead{display:inline-flex;gap:6px;align-items:center;background:var(--cyan);color:#0c0816}#guest .chathead{flex:none}
   .top .me .sm,.top .me .sm-btn{font-size:14px;padding:5px 10px;white-space:nowrap}
   .me .role{display:none}
@@ -452,7 +452,7 @@ td .dc{margin:2px 0 0}
   <div class="wrap">
     <a class="brand" href="./" id="home" aria-label="Retour aux tournois à venir"><h1><img src="https://spamgame.com/img/LogoSPAM.png" alt="SPAM" onerror="this.replaceWith('SPAM')"></h1><span>Tournois<small>Communautaires, non officiels</small></span></a>
     <div class="me hide" id="guest"><button class="sm" data-auth="login">Se connecter</button><button class="btn sm-btn" data-auth="signup">Créer un compte</button><button class="sm chathead" data-chatopen aria-label="Ouvrir le chat">Chat<span class="dot hide cdot"></span></button></div>
-    <div class="me hide" id="me"><span><span class="lbl">Connecté : </span><button type="button" class="mebtn" id="meName" title="Mon profil"></button></span><button class="sm sound" id="soundBtn" aria-pressed="true" aria-label="Son des notifications">Son</button><button class="sm chathead" data-chatopen aria-label="Ouvrir le chat">Chat<span class="dot hide cdot"></span></button><button class="sm" id="logout">Déconnexion</button></div>
+    <div class="me hide" id="me"><span><span class="lbl">Connecté : </span><button type="button" class="mebtn" id="meName" title="Mon profil : Discord et mot de passe"></button></span><button class="sm sound" id="soundBtn" aria-pressed="true" aria-label="Son des notifications">Son</button><button class="sm chathead" data-chatopen aria-label="Ouvrir le chat">Chat<span class="dot hide cdot"></span></button><button class="sm" id="logout">Déconnexion</button></div>
   </div>
 </header>
 
@@ -628,10 +628,19 @@ td .dc{margin:2px 0 0}
 </aside>
 <button class="dock-tab hide" id="dockOpen" aria-label="Ouvrir le chat">Chat<span class="dot hide" id="dockDot"></span></button>
 <dialog id="profil" aria-labelledby="profilTitle"><form class="pform" id="profilForm" method="dialog">
-  <h2 id="profilTitle">Mon profil</h2>
+  <div class="phead"><h2 id="profilTitle">Mon profil</h2><button class="sm" type="button" id="profilClose">Fermer</button></div>
   <div class="field"><label for="pd">Pseudo Discord <span class="opt">(facultatif)</span></label><input id="pd" type="text" maxlength="40" autocomplete="off" placeholder="exemple : arnaud ou Arnaud#1234"><small>Visible par les joueurs connectés. Laisse vide pour le retirer.</small></div>
   <ul class="errs" id="profilErr"></ul>
-  <div class="row"><button class="btn" type="submit" id="profilSave">Enregistrer</button><button class="sm" type="button" id="profilClose">Fermer</button></div>
+  <div class="row"><button class="btn" type="submit" id="profilSave">Enregistrer le Discord</button></div>
+</form>
+<form class="pform pw" id="pwForm">
+  <h3>Changer de mot de passe</h3>
+  <input type="text" autocomplete="username" id="pwUser" hidden>
+  <div class="field"><label for="pw0">Mot de passe actuel</label><input id="pw0" type="password" autocomplete="current-password" required></div>
+  <div class="field"><label for="pw1">Nouveau mot de passe</label><input id="pw1" type="password" autocomplete="new-password" minlength="6" required><small>6 caractères minimum.</small></div>
+  <div class="field"><label for="pw2">Confirmer le nouveau mot de passe</label><input id="pw2" type="password" autocomplete="new-password" required></div>
+  <ul class="errs" id="pwErr"></ul>
+  <div class="row"><button class="btn" type="submit" id="pwSave">Changer le mot de passe</button></div>
 </form></dialog>
 <dialog id="fiche" aria-labelledby="ficheTitle"><div class="fiche" id="ficheBody"></div></dialog>
 <p class="foot">Tournois organisés par la communauté, sans lien officiel avec l'éditeur. Illustrations et données des cartes : <a href="https://spamgame.com/spamdex">spamgame.com</a>.</p>
@@ -1283,13 +1292,26 @@ function labelRows(tb){const ths=[...tb.closest("table").querySelectorAll("thead
 ["myTours","accounts"].forEach(id=>{const tb=$(id);new MutationObserver(()=>labelRows(tb)).observe(tb,{childList:true});});
 
 /* ---------- profil : pseudo Discord ---------- */
-$("meName").addEventListener("click",()=>{$("pd").value=discordOf(myId());errList("profilErr",[]);$("profil").showModal();$("pd").focus();});
+$("meName").addEventListener("click",()=>{$("pd").value=discordOf(myId());errList("profilErr",[]);errList("pwErr",[]);$("pwForm").reset();$("pwUser").value=S.profile?.pseudo||"";$("profil").showModal();$("pd").focus();});
 $("profilClose").addEventListener("click",()=>$("profil").close());
 $("profilForm").addEventListener("submit",async e=>{e.preventDefault();const v=$("pd").value.trim();
   if(v&&(v.length<2||v.length>40))return errList("profilErr",["Le pseudo Discord doit faire de 2 à 40 caractères."]);
   $("profilSave").disabled=true;const {error}=await sb.rpc("set_discord",{d:v});$("profilSave").disabled=false;
   if(error)return errList("profilErr",[error.message]);
-  if(v)S.discord.set(myId(),v);else S.discord.delete(myId());$("profil").close();if(S.view==="decks")renderRegs();});
+  if(v)S.discord.set(myId(),v);else S.discord.delete(myId());$("profilErr").innerHTML=`<li class="okmsg" style="list-style:none;margin-left:-18px">${v?"Pseudo Discord enregistré.":"Pseudo Discord retiré."}</li>`;if(S.view==="decks")renderRegs();});
+
+$("pwForm").addEventListener("submit",async e=>{e.preventDefault();const p0=$("pw0").value,p1=$("pw1").value,p2=$("pw2").value,er=[];
+  if(p1.length<6)er.push("Le nouveau mot de passe doit faire au moins 6 caractères.");
+  if(p1!==p2)er.push("Les deux nouveaux mots de passe ne sont pas identiques.");
+  if(p1&&p1===p0)er.push("Le nouveau mot de passe doit être différent de l'actuel.");
+  if(er.length)return errList("pwErr",er);
+  $("pwSave").disabled=true;
+  // vérifie le mot de passe actuel avant de le remplacer
+  const {error:e1}=await sb.auth.signInWithPassword({email:toEmail(S.profile.pseudo),password:p0});
+  if(e1){$("pwSave").disabled=false;return errList("pwErr",["Le mot de passe actuel est incorrect."]);}
+  const {error:e2}=await sb.auth.updateUser({password:p1});$("pwSave").disabled=false;
+  if(e2)return errList("pwErr",[e2.message]);
+  $("pwForm").reset();$("pwErr").innerHTML=`<li class="okmsg" style="list-style:none;margin-left:-18px">Mot de passe changé. Utilise-le à ta prochaine connexion.</li>`;});
 
 /* ---------- statistiques ---------- */
 async function loadStats(){
