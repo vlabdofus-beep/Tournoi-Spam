@@ -241,27 +241,42 @@ select:focus{border-bottom-color:var(--cyan);outline:none}
 .side .mini{grid-template-columns:repeat(4,minmax(0,96px));min-height:20px}
 .confirm{position:sticky;bottom:0;z-index:5;display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:#0c0816;padding:12px 16px;margin-top:12px;border-top:2px solid var(--cyan)}
 .tag.pick{background:var(--ok);color:#0c0816}
-/* chat */
-.chat{display:grid;grid-template-columns:260px minmax(0,1fr);gap:16px;min-height:520px}
-@media(max-width:760px){.chat{grid-template-columns:minmax(0,1fr)}}
-.chans{background:var(--plum);padding:12px;display:flex;flex-direction:column;gap:4px;max-height:640px;overflow:auto}
-.chans input{margin-bottom:8px}
-.chans button{text-align:left;border:0;background:none;color:var(--mut);padding:9px 10px;font-weight:600;font-size:16px;display:flex;justify-content:space-between;gap:8px}
+/* chat : panneau fixe à droite */
+:root{--dock:360px}
+body.dock-on .top,body.dock-on main{margin-right:var(--dock)}
+body.dock-on .top .wrap,body.dock-on main.wrap{max-width:1180px}
+.dock{position:fixed;top:0;right:0;bottom:0;width:var(--dock);z-index:40;background:#0c0816;border-left:2px solid var(--line);display:flex;flex-direction:column}
+.dock-h{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 14px 10px}
+.dock-h h2{font-size:26px}
+.dock-modes{display:flex;gap:4px;padding:0 14px 10px}
+.dock-modes button{flex:1;padding:6px 8px;font-size:16px;min-height:38px}
+.chans{padding:0 14px 10px;display:flex;flex-direction:column;gap:2px;max-height:45vh;overflow:auto}
+.chans:empty{display:none}
+.chans input,.chans select{margin-bottom:6px}
+.chans button{text-align:left;border:0;background:none;color:var(--mut);padding:8px 10px;font-weight:600;font-size:16px;display:flex;justify-content:space-between;gap:8px}
 .chans button:hover{color:var(--ink);background:var(--raise)}
-.chans button[aria-current=true]{color:var(--ink);background:var(--raise);box-shadow:inset 3px 0 0 var(--cyan)}
-.chans .dot{min-width:20px;height:20px;padding:0 6px;background:var(--mag);color:#fff;font-size:12px;display:inline-flex;align-items:center;justify-content:center}
-.chans .hint{color:var(--mut);font-size:14px;padding:4px 10px}
-.pane{background:var(--plum);display:flex;flex-direction:column;min-height:520px;max-height:72vh}
-.pane h3{font-size:22px;padding:14px 16px;border-bottom:1px solid var(--line)}
-.msgs{flex:1;overflow:auto;padding:12px 16px;display:flex;flex-direction:column;gap:10px}
-.msg .who{font-weight:700;margin-right:8px}.msg .who.me{color:var(--cyan)}
+.chans .hint{color:var(--mut);font-size:14px;padding:4px 2px;margin:0}
+.dot{min-width:20px;height:20px;padding:0 6px;background:var(--mag);color:#fff;font:600 12px "Barlow Semi Condensed";display:inline-flex;align-items:center;justify-content:center}
+.pane{flex:1;min-height:0;display:flex;flex-direction:column;border-top:1px solid var(--line)}
+.pane.hide{display:none}
+.pane-h{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line)}
+.pane-h h3{font-size:19px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.msgs{flex:1;overflow:auto;padding:10px 14px;display:flex;flex-direction:column;gap:9px}
+.msg .who{font-weight:700;margin-right:6px}.msg .who.me{color:var(--cyan)}
 .msg time{color:var(--mut);font-size:13px}
-.msg p{margin:2px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
-.msg .del{border:0;background:none;color:var(--mut);font-size:13px;margin-left:8px;padding:0}
+.msg p{margin:1px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.msg .del{border:0;background:none;color:var(--mut);font-size:13px;margin-left:6px;padding:0}
 .msg .del:hover{color:var(--bad)}
-.send{display:flex;gap:8px;padding:12px 16px;border-top:1px solid var(--line)}
+.send{display:flex;gap:8px;padding:10px 14px;border-top:1px solid var(--line)}
 .send textarea{min-height:46px;height:46px;flex:1}
-.subtabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.send .btn{padding:10px 14px;font-size:17px}
+.dock-tab{position:fixed;right:0;top:50%;transform:translateY(-50%);z-index:39;writing-mode:vertical-rl;border:0;background:var(--cyan);color:#0c0816;font:20px "Lilita One";padding:18px 10px;display:flex;align-items:center;gap:8px}
+.dock-tab .dot{writing-mode:horizontal-tb}
+@media(max-width:1100px){:root{--dock:320px}}
+@media(max-width:900px){
+  body.dock-on .top,body.dock-on main{margin-right:0}
+  .dock{width:100%;border-left:0}
+  .dock-tab{top:auto;bottom:16px;right:16px;transform:none;writing-mode:horizontal-tb;padding:12px 18px;--cut:8px;clip-path:polygon(var(--cut) 0,100% 0,100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,0 100%,0 var(--cut))}}
 .tabs button .dot{margin-left:6px;min-width:20px;height:20px;padding:0 6px;background:var(--mag);color:#fff;font:600 12px "Barlow Semi Condensed";display:inline-flex;align-items:center;justify-content:center;vertical-align:3px}
 .invites{margin-top:10px}
 .invites .head{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
@@ -398,15 +413,6 @@ select:focus{border-bottom-color:var(--cyan);outline:none}
   <div class="confirm hide" id="mconfirm"><span id="mconfirmTxt"></span><button class="btn" id="mgo"></button><button class="btn ghost" id="mcancel">Annuler</button><span class="errs" id="merr"></span></div>
 </section>
 
-<section id="v-chat" class="hide">
-  <div class="subtabs seg" id="chatModes"><button type="button" data-m="public" aria-pressed="true">Général</button><button type="button" data-m="dm" aria-pressed="false">Messages privés</button><button type="button" data-m="tour" aria-pressed="false">Tournois</button></div>
-  <div class="chat">
-    <div class="chans" id="chans"></div>
-    <div class="pane"><h3 id="paneTitle">Général</h3><div class="msgs" id="msgs" aria-live="polite"></div>
-      <form class="send" id="sendForm"><textarea id="msgIn" maxlength="1000" placeholder="Écris un message" aria-label="Message"></textarea><button class="btn" type="submit">Envoyer</button></form></div>
-  </div>
-</section>
-
 <section id="v-admin" class="hide">
   <div class="panel">
     <h2>Gestion des comptes</h2>
@@ -416,6 +422,14 @@ select:focus{border-bottom-color:var(--cyan);outline:none}
   </div>
 </section>
 
+<aside class="dock hide" id="dock" aria-label="Chat">
+  <div class="dock-h"><h2>Chat</h2><button class="sm" id="dockClose" aria-label="Réduire le chat">Réduire</button></div>
+  <div class="seg dock-modes" id="chatModes"><button type="button" data-m="public" aria-pressed="true">Général</button><button type="button" data-m="dm" aria-pressed="false">Privés</button><button type="button" data-m="tour" aria-pressed="false">Tournois</button></div>
+  <div class="chans" id="chans"></div>
+  <div class="pane" id="pane"><div class="pane-h"><button class="sm hide" id="dmBack">Conversations</button><h3 id="paneTitle">Général</h3></div><div class="msgs" id="msgs" aria-live="polite"></div>
+    <form class="send" id="sendForm"><textarea id="msgIn" maxlength="1000" placeholder="Écris un message" aria-label="Message"></textarea><button class="btn" type="submit">Envoyer</button></form></div>
+</aside>
+<button class="dock-tab hide" id="dockOpen" aria-label="Ouvrir le chat">Chat<span class="dot hide" id="dockDot"></span></button>
 <dialog id="fiche" aria-labelledby="ficheTitle"><div class="fiche" id="ficheBody"></div></dialog>
 <p class="foot">Tournois organisés par la communauté, sans lien officiel avec l'éditeur. Illustrations et données des cartes : <a href="https://spamgame.com/spamdex">spamgame.com</a>.</p>
 </main>
@@ -481,13 +495,12 @@ const bannedLine=t=>t.banned_cards?.length?`Cartes bannies : ${t.banned_cards.ma
 /* ---------- navigation ---------- */
 function tabsFor(){
   if(!S.session)return [["login","Connexion"],["signup","Créer un compte"]];
-  const un=[...S.chat.unread.values()].reduce((a,b)=>a+b,0);
-  const t=[["list","Tournois"],["chat","Chat"+(un?`<span class="dot">${un}</span>`:"")]];if(orga())t.push(["orga","Organiser"]);if(admin())t.push(["admin","Administration"]);return t;
+  const t=[["list","Tournois"]];if(orga())t.push(["orga","Organiser"]);if(admin())t.push(["admin","Administration"]);return t;
 }
 function renderChrome(){
   const t=tabsFor();if(!t.some(x=>x[0]===S.tab)){S.tab=t[0][0];S.view=S.tab;}
   $("tabs").innerHTML=t.map(([k,l])=>`<button role="tab" data-tab="${k}" aria-selected="${S.tab===k}">${l}</button>`).join("");
-  for(const v of ["login","signup","list","entry","decks","orga","admin","draft","match","chat"])$("v-"+v).classList.toggle("hide",v!==S.view);
+  for(const v of ["login","signup","list","entry","decks","orga","admin","draft","match"])$("v-"+v).classList.toggle("hide",v!==S.view);
   $("me").classList.toggle("hide",!S.session);
   $("meName").textContent=S.profile?S.profile.pseudo+(admin()?" (admin)":orga()?" (organisateur)":""):"";
   let st="";const t2=S.cur&&["entry","decks","draft","match"].includes(S.view)?S.cur:null;
@@ -496,10 +509,11 @@ function renderChrome(){
   if(S.profile?.blocked)st+=`<span class="off">Compte bloqué</span>`;
   else if(S.profile&&S.profile.can_register===false)st+=`<span class="off">Inscription non autorisée</span>`;
   $("status").innerHTML=st;
+  renderDock();
 }
 function go(view,tab){S.view=view;if(tab)S.tab=tab;renderChrome();
   if(view==="list")renderList();if(view==="entry")renderEntry();if(view==="decks")loadRegs();if(view==="orga")renderOrga();if(view==="admin")loadAdmin();
-  if(view==="draft")loadDraft();if(view==="match")renderMatch();if(view==="chat")openChat();
+  if(view==="draft")loadDraft();if(view==="match")renderMatch();
   if(view!=="match")stopMatch();
   window.scrollTo({top:0});}
 $("tabs").addEventListener("click",e=>{const b=e.target.closest("[data-tab]");if(!b)return;const k=b.dataset.tab;go(k,k);if(k==="list"||k==="orga")loadTours();});
@@ -572,7 +586,7 @@ $("tours").addEventListener("click",e=>{
   const en=e.target.closest("[data-enter]");if(en)return openEntry(en.dataset.enter);
   const se=e.target.closest("[data-see]");if(se){S.cur=S.tours.find(t=>t.id===se.dataset.see);S.back="list";return go("decks","list");}
   const dr=e.target.closest("[data-draft]");if(dr){S.cur=S.tours.find(t=>t.id===dr.dataset.draft);return go("draft","list");}
-  const tc=e.target.closest("[data-tchat]");if(tc){S.chat.mode="tour";S.chat.ch="t:"+tc.dataset.tchat;return go("chat","chat");}
+  const tc=e.target.closest("[data-tchat]");if(tc){S.chat.mode="tour";S.chat.ch="t:"+tc.dataset.tchat;return setDock(true);}
   const qt=e.target.closest("[data-qt]");if(qt)return quickToggle(qt.dataset.id,qt.dataset.qt);
 });
 async function quickToggle(id,field){const t=S.tours.find(x=>x.id===id);if(!t||!canManage(t))return;
@@ -904,49 +918,66 @@ $("mgo").addEventListener("click",async()=>{const card=S.pending;if(!card)return
   if(error){$("merr").textContent=error.message;return refreshMatch();}
   S.pending=null;const {data}=await sb.from("matches").select("*").eq("id",S.match.id).maybeSingle();if(data)S.match=data;renderMatch();});
 
-/* ---------- chat ---------- */
+/* ---------- chat (panneau fixe à droite) ---------- */
 const dmCh=other=>"dm:"+[S.session.user.id,other].sort().join(":");
-const chTitle=ch=>ch==="public"?"Général":ch.startsWith("t:")?"Tournoi : "+(S.tours.find(t=>"t:"+t.id===ch)?.name||"?"):"Avec "+pname(ch.split(":").slice(1).find(x=>x!==S.session.user.id));
+const dmOther=ch=>ch.split(":").slice(1).find(x=>x!==S.session.user.id);
+const chTitle=ch=>ch==="public"?"Général":ch.startsWith("t:")?(S.tours.find(t=>"t:"+t.id===ch)?.name||"Tournoi"):pname(dmOther(ch));
+let dockOpen=(()=>{try{return localStorage.getItem("dock")!=="0"&&innerWidth>900}catch(e){return innerWidth>900}})();
+function renderDock(){const on=!!S.session;
+  $("dock").classList.toggle("hide",!on||!dockOpen);$("dockOpen").classList.toggle("hide",!on||dockOpen);
+  document.body.classList.toggle("dock-on",on&&dockOpen);
+  const un=[...S.chat.unread.values()].reduce((a,b)=>a+b,0);$("dockDot").textContent=un;$("dockDot").classList.toggle("hide",!un);}
+function setDock(open){dockOpen=open;try{localStorage.setItem("dock",open?"1":"0")}catch(e){}renderDock();if(open)openChat();}
+$("dockOpen").addEventListener("click",()=>setDock(true));
+$("dockClose").addEventListener("click",()=>setDock(false));
 let chatSub=null;
 function startChat(){stopChat();
-  chatSub=sb.channel("chat").on("postgres_changes",{event:"INSERT",schema:"public",table:"messages"},p=>onMsg(p.new)).subscribe();}
+  chatSub=sb.channel("chat").on("postgres_changes",{event:"INSERT",schema:"public",table:"messages"},p=>onMsg(p.new)).subscribe();
+  if(dockOpen)openChat();}
 function stopChat(){if(chatSub){sb.removeChannel(chatSub);chatSub=null;}}
 function onMsg(m){
-  if(S.view==="chat"&&m.channel===S.chat.ch){if(!S.chatMsgs?.some(x=>x.id===m.id)){S.chatMsgs.push(m);renderMsgs(true);}return;}
+  if(dockOpen&&m.channel===S.chat.ch){if(!S.chatMsgs?.some(x=>x.id===m.id)){S.chatMsgs.push(m);renderMsgs(true);}return;}
   if(m.sender===S.session?.user.id)return;
   S.chat.unread.set(m.channel,(S.chat.unread.get(m.channel)||0)+1);
   if(m.channel.startsWith("dm:")&&!S.chat.dms.includes(m.channel))S.chat.dms.unshift(m.channel);
-  renderChrome();if(S.view==="chat")renderChans();}
+  renderDock();if(dockOpen){renderChans();modeDots();}}
+function modeDots(){const c=S.chat;$("chatModes").querySelectorAll("button").forEach(b=>{const n=[...c.unread].filter(([ch])=>b.dataset.m==="public"?ch==="public":b.dataset.m==="dm"?ch.startsWith("dm:"):ch.startsWith("t:")).reduce((a,[,v])=>a+v,0);
+    b.setAttribute("aria-pressed",b.dataset.m===c.mode);b.innerHTML=({public:"Général",dm:"Privés",tour:"Tournois"})[b.dataset.m]+(n?` <span class="dot">${n}</span>`:"");});}
 async function openChat(){
-  $("chatModes").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m===S.chat.mode));
-  if(S.chat.mode==="dm"){const {data}=await sb.from("messages").select("channel,created_at").like("channel","dm:%").order("created_at",{ascending:false}).limit(400);
-    const seen=[];(data||[]).forEach(x=>{if(!seen.includes(x.channel))seen.push(x.channel);});S.chat.dms=[...new Set([...S.chat.dms.filter(c=>!seen.includes(c)),...seen])];
-    if(!S.chat.ch.startsWith("dm:"))S.chat.ch=S.chat.dms[0]||"";}
-  if(S.chat.mode==="tour"&&!S.chat.ch.startsWith("t:"))S.chat.ch=S.tours[0]?"t:"+S.tours[0].id:"";
-  if(S.chat.mode==="public")S.chat.ch="public";
+  if(!S.session)return;const c=S.chat;modeDots();
+  if(c.mode==="public")c.ch="public";const n=[...c.unread].filter(([ch])=>b.dataset.m==="public"?ch==="public":b.dataset.m==="dm"?ch.startsWith("dm:"):ch.startsWith("t:")).reduce((a,[,v])=>a+v,0);
+
+  if(c.mode==="tour"&&!c.ch.startsWith("t:"))c.ch=S.tours[0]?"t:"+S.tours[0].id:"";
+  if(c.mode==="dm"){const {data}=await sb.from("messages").select("channel,created_at").like("channel","dm:%").order("created_at",{ascending:false}).limit(400);
+    const seen=[];(data||[]).forEach(x=>{if(!seen.includes(x.channel))seen.push(x.channel);});c.dms=[...new Set([...seen,...c.dms])];
+    if(!c.ch.startsWith("dm:"))c.ch="";}
   renderChans();await loadMsgs();}
 function renderChans(){const c=S.chat,dot=ch=>c.unread.get(ch)?`<span class="dot">${c.unread.get(ch)}</span>`:"";
-  if(c.mode==="public")$("chans").innerHTML=`<button aria-current="true" data-ch="public">Général${dot("public")}</button><p class="hint">Salon ouvert à tous les joueurs connectés.</p>`;
-  else if(c.mode==="tour")$("chans").innerHTML=S.tours.length?S.tours.map(t=>`<button data-ch="t:${t.id}" aria-current="${c.ch==="t:"+t.id}">${esc(t.name)}${dot("t:"+t.id)}</button>`).join(""):`<p class="hint">Aucun tournoi.</p>`;
-  else{const q=c.dmQ.trim().toLowerCase(),me=S.session.user.id;
-    const found=q?[...S.names].filter(([id,n])=>id!==me&&n.toLowerCase().includes(q)).slice(0,8):[];
-    $("chans").innerHTML=`<input type="search" id="dmQ" placeholder="Chercher un joueur" aria-label="Chercher un joueur à contacter" value="${esc(c.dmQ)}">`+
-      (q?(found.length?found.map(([id,n])=>`<button data-ch="${dmCh(id)}">${esc(n)}</button>`).join(""):`<p class="hint">Aucun joueur trouvé.</p>`)+`<p class="hint">Conversations</p>`:"")+
-      (c.dms.length?c.dms.map(ch=>`<button data-ch="${ch}" aria-current="${c.ch===ch}">${esc(chTitle(ch).replace("Avec ",""))}${dot(ch)}</button>`).join(""):`<p class="hint">Aucune conversation. Cherche un joueur pour lui écrire.</p>`);
-    const inp=$("dmQ");if(inp&&document.activeElement?.id!=="dmQ"&&q){inp.focus();inp.setSelectionRange(q.length,q.length);}}}
-$("chatModes").addEventListener("click",e=>{const b=e.target.closest("[data-m]");if(!b)return;S.chat.mode=b.dataset.m;if(b.dataset.m!=="dm")S.chat.ch="";openChat();});
-$("chans").addEventListener("click",e=>{const b=e.target.closest("[data-ch]");if(!b)return;S.chat.ch=b.dataset.ch;if(b.dataset.ch.startsWith("dm:")&&!S.chat.dms.includes(b.dataset.ch))S.chat.dms.unshift(b.dataset.ch);S.chat.dmQ="";renderChans();loadMsgs();});
-$("chans").addEventListener("input",e=>{if(e.target.id!=="dmQ")return;S.chat.dmQ=e.target.value;renderChans();$("dmQ").focus();});
-async function loadMsgs(){const ch=S.chat.ch;$("paneTitle").textContent=ch?chTitle(ch):"Aucun salon";$("sendForm").classList.toggle("hide",!ch);
-  if(!ch){S.chatMsgs=[];$("msgs").innerHTML=`<p class="empty">${S.chat.mode==="dm"?"Cherche un joueur à gauche pour lui écrire.":"Aucun salon disponible."}</p>`;return;}
-  S.chat.unread.delete(ch);renderChrome();
+  const inDm=c.mode==="dm"&&c.ch;$("dmBack").classList.toggle("hide",!inDm);$("pane").classList.toggle("hide",c.mode==="dm"&&!c.ch);
+  if(c.mode==="public"){$("chans").innerHTML="";return;}
+  if(c.mode==="tour"){$("chans").innerHTML=S.tours.length?`<select id="tourCh" aria-label="Salon du tournoi">${S.tours.map(t=>`<option value="t:${t.id}" ${c.ch==="t:"+t.id?"selected":""}>${esc(t.name)}${c.unread.get("t:"+t.id)?` (${c.unread.get("t:"+t.id)})`:""}</option>`).join("")}</select>`:`<p class="hint">Aucun tournoi.</p>`;return;}
+  if(inDm){$("chans").innerHTML="";return;}
+  const q=c.dmQ.trim().toLowerCase(),me=S.session.user.id;
+  const found=q?[...S.names].filter(([id,n])=>id!==me&&n.toLowerCase().includes(q)).slice(0,8):[];
+  $("chans").innerHTML=`<input type="search" id="dmQ" placeholder="Chercher un joueur à contacter" aria-label="Chercher un joueur à contacter" value="${esc(c.dmQ)}">`+
+    (q?(found.length?found.map(([id,n])=>`<button data-ch="${dmCh(id)}">${esc(n)}</button>`).join(""):`<p class="hint">Aucun joueur trouvé.</p>`):
+      (c.dms.length?`<p class="hint">Conversations</p>`+c.dms.map(ch=>`<button data-ch="${ch}">${esc(chTitle(ch))}${dot(ch)}</button>`).join(""):`<p class="hint">Aucune conversation. Cherche un joueur pour lui écrire.</p>`));
+  if(q){const i=$("dmQ");i.focus();i.setSelectionRange(q.length,q.length);}}
+$("chatModes").addEventListener("click",e=>{const b=e.target.closest("[data-m]");if(!b)return;S.chat.mode=b.dataset.m;S.chat.ch="";openChat();});
+$("chans").addEventListener("click",e=>{const b=e.target.closest("[data-ch]");if(!b)return;S.chat.ch=b.dataset.ch;S.chat.dmQ="";if(!S.chat.dms.includes(b.dataset.ch))S.chat.dms.unshift(b.dataset.ch);renderChans();loadMsgs();});
+$("chans").addEventListener("input",e=>{if(e.target.id==="dmQ"){S.chat.dmQ=e.target.value;renderChans();}});
+$("chans").addEventListener("change",e=>{if(e.target.id==="tourCh"){S.chat.ch=e.target.value;loadMsgs();}});
+$("dmBack").addEventListener("click",()=>{S.chat.ch="";openChat();});
+async function loadMsgs(){const ch=S.chat.ch;$("paneTitle").textContent=ch?chTitle(ch):"";
+  if(!ch){S.chatMsgs=[];$("msgs").innerHTML="";return;}
+  S.chat.unread.delete(ch);renderDock();
   const {data}=await sb.from("messages").select("*").eq("channel",ch).order("created_at",{ascending:false}).limit(100);
-  if(S.chat.ch!==ch)return;S.chatMsgs=(data||[]).reverse();renderMsgs(true);renderChans();}
+  if(S.chat.ch!==ch)return;S.chatMsgs=(data||[]).reverse();renderMsgs(true);modeDots();}
 function canDelMsg(m){const me=S.session.user.id;if(m.sender===me||admin())return true;
   if(m.channel.startsWith("t:")){const t=S.tours.find(x=>"t:"+x.id===m.channel);return !!t&&t.organizer_id===me;}return false;}
 function renderMsgs(scroll){const me=S.session.user.id,box=$("msgs");
   box.innerHTML=S.chatMsgs.length?S.chatMsgs.map(m=>`<div class="msg"><span class="who${m.sender===me?" me":""}">${esc(pname(m.sender))}</span><time>${esc(fmt(m.created_at))}</time>${canDelMsg(m)?`<button class="del" data-mdel="${m.id}">Supprimer</button>`:""}<p>${esc(m.body)}</p></div>`).join("")
-    :`<p class="empty">Aucun message pour l'instant. Lance la conversation.</p>`;
+    :`<p class="empty" style="padding:8px 0">Aucun message pour l'instant. Lance la conversation.</p>`;
   if(scroll)box.scrollTop=box.scrollHeight;}
 $("msgs").addEventListener("click",async e=>{const b=e.target.closest("[data-mdel]");if(!b)return;
   const {error}=await sb.from("messages").delete().eq("id",b.dataset.mdel);if(!error){S.chatMsgs=S.chatMsgs.filter(m=>String(m.id)!==b.dataset.mdel);renderMsgs();}});
@@ -954,7 +985,7 @@ $("sendForm").addEventListener("submit",async e=>{e.preventDefault();const body=
   $("msgIn").value="";const {data,error}=await sb.from("messages").insert({channel:S.chat.ch,body}).select().single();
   if(error){$("msgIn").value=body;$("msgs").insertAdjacentHTML("beforeend",`<p class="errs">Message non envoyé : ${esc(/row-level/i.test(error.message)?"compte bloqué ou salon non autorisé.":error.message)}</p>`);return;}
   if(!S.chatMsgs.some(m=>m.id===data.id)){S.chatMsgs.push(data);renderMsgs(true);}
-  if(S.chat.ch.startsWith("dm:")&&!S.chat.dms.includes(S.chat.ch)){S.chat.dms.unshift(S.chat.ch);renderChans();}});
+  if(S.chat.ch.startsWith("dm:")&&!S.chat.dms.includes(S.chat.ch))S.chat.dms.unshift(S.chat.ch);});
 $("msgIn").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();$("sendForm").requestSubmit();}});
 
 /* ---------- fiche d'une carte ---------- */
