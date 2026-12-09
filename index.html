@@ -1193,7 +1193,7 @@ async function loadFearLock(m){S.fearLock=new Set();const t=m.tournament_id&&S.t
 function openRoom(m){if(!m)return;S.fearLock=new Set();loadFearLock(m).then(()=>{if(S.match?.id===m.id&&S.view==="match")renderMatch();});S.match=m;if(!m.tournament_id)S.roomFrom="free";else S.roomFrom="draft";S.pending=null;S.mq="";S.mel="";$("mq").value="";go("match",m.tournament_id?"list":"free");
   stopMatch();
   matchSub=sb.channel("match-"+m.id).on("postgres_changes",{event:"UPDATE",schema:"public",table:"matches",filter:`id=eq.${m.id}`},p=>{S.match=p.new;renderMatch();}).subscribe();
-  matchPoll=setInterval(refreshMatch,4000);clearInterval(timerInt);timerInt=setInterval(tickTimer,250);}
+  matchPoll=setInterval(()=>{if(!document.hidden)refreshMatch();},8000);clearInterval(timerInt);timerInt=setInterval(tickTimer,250);}
 function stopMatch(){clearInterval(timerInt);timerInt=null;if(matchSub){sb.removeChannel(matchSub);matchSub=null;}if(matchPoll){clearInterval(matchPoll);matchPoll=null;}}
 async function refreshMatch(){if(!S.match)return;const {data}=await sb.from("matches").select("*").eq("id",S.match.id).maybeSingle();
   if(data&&(data.steps.length!==S.match.steps.length||data.status!==S.match.status||data.turn_started_at!==S.match.turn_started_at||data.accepted_a!==S.match.accepted_a||data.accepted_b!==S.match.accepted_b)){S.match=data;renderMatch();}}
@@ -1422,16 +1422,25 @@ document.addEventListener("click",async e=>{const a=e.target.closest("[data-acc]
   if(acc&&data)return openRoom(data);
   if(S.view==="match"&&data){S.match=data;renderMatch();}else if(S.view==="free")loadFree();else if(S.view==="draft")loadDraft();});
 let matchNew=null;
-function startMatchWatch(){if(matchNew)sb.removeChannel(matchNew);
-  matchNew=sb.channel("new-matches").on("postgres_changes",{event:"INSERT",schema:"public",table:"matches"},p=>{const m=p.new,me=myId();
-    if(!me||m.created_by===me||![m.player_a,m.player_b].includes(me))return;
+// Notifications de défis : chaque joueur n'écoute que les matchs où il joue
+// (filtrés côté serveur), pour ne pas recevoir chaque coup de chaque draft.
+function startMatchWatch(){if(matchNew){sb.removeChannel(matchNew);matchNew=null;}const me=myId();if(!me)return;
+  const onNew=p=>{const m=p.new;if(m.created_by===me)return;
     if(S.view==="free")loadFree();else if(!m.tournament_id){S.freeNew++;renderChrome();}
     if(!m.tournament_id)ding("defi");
-    if(m.tournament_id&&S.view==="draft")loadDraft();})
-  .on("postgres_changes",{event:"UPDATE",schema:"public",table:"matches"},p=>{const m=p.new,me=myId();
-    if(!me||![m.player_a,m.player_b].includes(me))return;
+    if(m.tournament_id&&S.view==="draft")loadDraft();};
+  const onUpd=p=>{const m=p.new;
     if(m.status==="active"&&!m.steps?.length&&m.created_by===me&&!(S.acceptedSeen||(S.acceptedSeen=new Set())).has(m.id)){S.acceptedSeen.add(m.id);ding("defi");}
-    if(S.view==="free")loadFree();else if(S.view==="draft"&&m.tournament_id)loadDraft();}).subscribe();}
+    // pas de rechargement des listes à chaque coup : seulement quand le statut change ou le draft se termine
+    const key=m.status+":"+(m.steps?.length>=NSTEP);if((S.mkey||(S.mkey={}))[m.id]===key)return;S.mkey[m.id]=key;
+    if(S.view==="free")loadFree();else if(S.view==="draft"&&m.tournament_id)loadDraft();};
+  matchNew=sb.channel("my-matches-"+me);
+  for(const col of ["player_a","player_b"]){
+    matchNew.on("postgres_changes",{event:"INSERT",schema:"public",table:"matches",filter:`${col}=eq.${me}`},onNew)
+            .on("postgres_changes",{event:"UPDATE",schema:"public",table:"matches",filter:`${col}=eq.${me}`},onUpd);}
+  matchNew.subscribe();}
+// Listes de défis et de salles : rafraîchies toutes les 20 s tant qu'elles sont affichées (spectateurs compris)
+setInterval(()=>{if(document.hidden)return;if(S.view==="free")loadFree();else if(S.view==="draft"&&S.cur)loadDraft();},20000);
 
 /* ---------- chat (panneau fixe à droite) ---------- */
 const dmCh=other=>"dm:"+[myId(),other].sort().join(":");
@@ -1449,7 +1458,7 @@ document.addEventListener("click",e=>{if(e.target.closest("[data-chatopen]"))set
 $("dockClose").addEventListener("click",()=>setDock(false));
 let chatSub=null;
 function startChat(){stopChat();
-  chatSub=sb.channel("chat").on("postgres_changes",{event:"INSERT",schema:"public",table:"messages"},p=>onMsg(p.new)).subscribe();
+  chatSub=sb.channel("chat").on("postgres_changes",S.session?{event:"INSERT",schema:"public",table:"messages"}:{event:"INSERT",schema:"public",table:"messages",filter:"channel=eq.public"},p=>onMsg(p.new)).subscribe();
   if(dockOpen)openChat();startMatchWatch();}
 function stopChat(){if(chatSub){sb.removeChannel(chatSub);chatSub=null;}}
 function onMsg(m){
