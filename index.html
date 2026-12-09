@@ -409,6 +409,13 @@ body.dock-on .top .wrap,body.dock-on main.wrap{max-width:1180px}
 .send .btn{padding:10px 14px;font-size:17px}
 #tBoBox{display:block!important;margin-top:10px;width:100%}#tBoBox.hide{display:none!important}#tBoBox label{display:block;font-weight:600;margin-bottom:6px}#tBoBox small{display:block!important;color:var(--mut);margin-top:6px;font-size:14px}
 .chathead{display:none}
+.fear{margin:6px 0 14px}
+.fear .fhead{margin:0 0 6px;color:var(--mut);font-size:15px}.fear .fhead b{color:var(--bad);margin-right:8px;font-size:16px}
+.fearrow{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:6px;max-width:100%}
+.fearrow .c{width:100%;border-width:2px;cursor:zoom-in;filter:grayscale(1) brightness(.6);transition:filter .15s}
+.fearrow .c:hover,.fearrow .c:focus-visible{filter:grayscale(.4) brightness(.85)}
+.fearrow .c b{font-size:9px;padding:10px 2px 2px;line-height:1.05}.fearrow .c .eli{width:12px;height:12px;top:2px;left:2px}.fearrow .c .gem{display:none}
+@media(max-width:700px){.fearrow{grid-template-columns:repeat(8,minmax(0,1fr))}.fearrow .c b{display:none}}
 .dc{display:inline-block;font:600 14px "Barlow Semi Condensed",system-ui,sans-serif;color:#9aa4ff;margin-left:10px;vertical-align:2px}
 td .dc{margin:2px 0 0}
 .opt{color:var(--mut);font-weight:400}
@@ -604,7 +611,7 @@ td .dc{margin:2px 0 0}
   <div class="seq" id="seq"></div>
   <div class="sides" id="sides"></div>
   <div class="picker">
-    <p class="note hide" id="fearNote"></p>
+    <div class="fear hide" id="fearNote"></div>
     <div class="mbar"><h2>Cartes disponibles</h2><span id="turn2"></span><span class="timer" id="mtimer2"></span></div>
     <div class="filters" id="mfilters"><input type="search" id="mq" placeholder="Carte, capacité ou passif" aria-label="Chercher une carte"></div>
     <div class="grid" id="mgrid"></div>
@@ -1225,7 +1232,8 @@ function renderMatch(){
   $("mfilters").querySelectorAll("[data-mel]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.mel===(S.mel||"")));
   const lock=S.fearLock||new Set();
   $("fearNote").classList.toggle("hide",!lock.size);
-  if(lock.size)$("fearNote").innerHTML=`<b>Fearless :</b> ${plural(lock.size,"carte")} déjà choisie${lock.size>1?"s":""} dans ce duel ${lock.size>1?"sont bannies":"est bannie"} pour ce draft : ${[...lock].map(n=>esc(cname(n))).join(", ")}.`;
+  if(lock.size)$("fearNote").innerHTML=`<p class="fhead"><b>Fearless</b> ${plural(lock.size,"carte")} choisie${lock.size>1?"s":""} aux parties précédentes, bannie${lock.size>1?"s":""} pour ce draft</p>
+    <div class="fearrow">${[...lock].map(n=>`<button type="button" class="c" data-n="${n}" style="${cardStyle(n)}" title="${esc(cname(n))}">${cardInner(n)}</button>`).join("")}</div>`;
   const pool=CARDS.filter(c=>!used.has(c[0])&&!lock.has(c[0])&&(!S.mel||c[2]===S.mel)&&(!t.required_rarity||c[3]===t.required_rarity)&&!t.banned_cards?.includes(c[0])&&(!q||c[1].toLowerCase().includes(q)||(DATA.get(c[0])?.search||"").includes(q)));
   $("mgrid").innerHTML=pool.map(c=>{const n2=c[0],u=used.get(n2);
     const tag=u?`<span class="tag ${u.action==="ban"?"ban":"pick"}">${u.action==="ban"?"Bannie":"Choisie"} par ${esc(pname(u.by))}</span>`:S.pending===n2?`<span class="tag lock">Sélection</span>`:"";
@@ -1355,6 +1363,7 @@ async function loadStats(){
   $("stPick").innerHTML=list(P,"pick");$("stBan").innerHTML=list(B,"ban");$("stDeck").innerHTML=list(D,"deck");}
 $("statsReload").addEventListener("click",loadStats);
 $("v-stats").addEventListener("click",e=>{const c=e.target.closest(".c[data-n]");if(c)openFiche(+c.dataset.n);});
+$("fearNote").addEventListener("click",e=>{const c=e.target.closest(".c[data-n]");if(c)openFiche(+c.dataset.n);});
 
 /* ---------- sons discrets (synthétisés, désactivables) ---------- */
 let soundOn=true,actx=null;try{soundOn=localStorage.getItem("spamSound")!=="off";}catch(e){}
