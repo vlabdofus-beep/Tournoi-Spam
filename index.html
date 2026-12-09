@@ -353,10 +353,13 @@ select:focus{border-bottom-color:var(--cyan);outline:none}
 .round{display:flex;flex-direction:column;justify-content:space-around;gap:14px;min-width:200px}
 .round h3{font-size:19px;color:var(--mut);margin-bottom:4px}
 .bm{background:var(--plum);display:flex;flex-direction:column}
-.bm>button,.bm>span{display:flex;justify-content:space-between;align-items:center;gap:8px;border:0;background:none;color:var(--ink);text-align:left;padding:9px 12px;font-weight:600;font-size:16px;min-height:40px}
-.bm>button+button,.bm>span+span,.bm>button+span,.bm>span+button{border-top:1px solid var(--line)}
-.bm>button:hover:not(:disabled){background:var(--raise)}
-.bm>button:disabled{cursor:default}
+.bm .pl,.bm>span{display:flex;justify-content:space-between;align-items:center;gap:8px;border:0;background:none;color:var(--ink);text-align:left;padding:9px 12px;font-weight:600;font-size:16px;min-height:40px}
+.bm>*+*{border-top:1px solid var(--line)}
+.bm>.prow{display:flex;align-items:stretch}.bm>.prow>.pl{flex:1;min-width:0}
+.bm .pl:hover:not(:disabled){background:var(--raise)}
+.bm .pl:disabled{cursor:default}
+.bm .cp{flex:none;border:0;border-left:1px solid var(--line);background:none;color:var(--cyan);font:600 13px "Barlow Semi Condensed",system-ui,sans-serif;padding:0 10px;min-height:40px;line-height:1.1;text-align:center}
+.bm .cp:hover{background:var(--raise)}.bm .cp.ok{color:var(--ok)}
 .bm .win{color:var(--cyan);box-shadow:inset 3px 0 0 var(--cyan)}
 .bm .lose{color:var(--mut)}.bm .lose .pn{text-decoration:line-through}
 .bm .pn{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -1281,7 +1284,8 @@ async function renderBracket(){
     if(!id)return `<span class="tbd">${r===0&&m[side==="a"?"b":"a"]?"Exempt":"À venir"}</span>`;
     const cls=m.w?(m.w===id?"win":"lose"):"";const sc=side==="a"?(m.sa||0):(m.sb||0);
     const can=canEdit(m,r,i)&&!m.w&&!boWin(m);const bye=!m.a||!m.b;const pend=!m.w&&boWin(m)===id?" pend":"";
-    return `<button class="${cls}${pend}" ${can?`data-bw="${r}:${i}:${id}" title="Donner la partie ${(m.sa||0)+(m.sb||0)+1} à ${esc(pname(id))}"`:"disabled"}><span class="pn">${esc(pname(id))}</span>${bye?"":`<b class="sc">${sc}</b>`}</button>`;};
+    const code=fcodeOf(id);
+    return `<div class="prow"><button class="pl ${cls}${pend}" ${can?`data-bw="${r}:${i}:${id}" title="Donner la partie ${(m.sa||0)+(m.sb||0)+1} à ${esc(pname(id))}"`:"disabled"}><span class="pn">${esc(pname(id))}</span>${bye?"":`<b class="sc">${sc}</b>`}</button>${code?`<button class="cp" data-copy="${esc(code)}" title="Copier le code ami de ${esc(pname(id))} : ${esc(code)}">Copier le<br>code ami</button>`:""}</div>`;};
   const foot=(m,r,i)=>{if(!m.a||!m.b)return "";const played=(m.sa||0)+(m.sb||0);
     const bw=boWin(m),score=`${Math.max(m.sa||0,m.sb||0)}-${Math.min(m.sa||0,m.sb||0)}`;
     if(!m.w&&bw)return `<div class="bfoot done"><span>${esc(pname(bw))} gagne ${score}${canEdit(m,r,i)?"":" : en attente de validation"}</span>${canEdit(m,r,i)?`<button class="btn bval" data-bval="${r}:${i}">Valider le résultat</button><button class="lnk" data-breset="${r}:${i}">Corriger</button>`:""}</div>`;
@@ -1298,7 +1302,10 @@ $("bGen").addEventListener("click",async e=>{const b=e.currentTarget,t=S.cur;con
   const br=buildBracket((e2||[]).map(x=>x.user_id));
   const {error}=await sb.from("tournaments").update({bracket:br}).eq("id",t.id);if(error)return errList("bErr",[error.message]);
   t.bracket=br;await loadTours();S.cur=S.tours.find(x=>x.id===t.id)||t;renderBracket();});
-$("bracketBox").addEventListener("click",async e=>{  const b=e.target.closest("[data-bw],[data-breset],[data-bval]");if(!b)return;const t=S.cur;
+$("bracketBox").addEventListener("click",async e=>{  const cp=e.target.closest("[data-copy]");
+  if(cp){try{await navigator.clipboard.writeText(cp.dataset.copy);cp.innerHTML="Copié !";cp.classList.add("ok");}
+    catch(_){cp.innerHTML=esc(cp.dataset.copy);}setTimeout(()=>{cp.innerHTML="Copier le<br>code ami";cp.classList.remove("ok");},1800);return;}
+  const b=e.target.closest("[data-bw],[data-breset],[data-bval]");if(!b)return;const t=S.cur;
   if(b.dataset.bval){const [r,i]=b.dataset.bval.split(":");b.disabled=true;
     const {data,error}=await sb.rpc("bracket_validate",{tid:t.id,r:+r,i:+i});b.disabled=false;
     if(error)return errList("bErr",[error.message]);t.bracket=data;return renderBracket();}
