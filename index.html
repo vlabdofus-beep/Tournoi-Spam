@@ -836,7 +836,7 @@ async function loadTours(){
     sb.from("profiles").select("id,pseudo"),
     me0?sb.from("entries").select("*").eq("user_id",me0):none,
     me0?sb.from("tournament_invites").select("tournament_id").eq("user_id",me0):none]);
-  const {data:fill}=await sb.rpc("tournament_fill");S.fill=new Map((fill||[]).map(x=>[x.tournament_id,x]));
+  const {data:fill}=await sb.rpc("tournament_fill");S.fill=new Map((Array.isArray(fill)?fill:[]).map(x=>[x.tournament_id,x]));
   S.myInvites=new Set((inv||[]).map(x=>x.tournament_id));
   S.tours=t||[];S.names=new Map((p||[]).map(x=>[x.id,x.pseudo]));
   S.discord=new Map();S.fcode=new Map();
