@@ -778,12 +778,16 @@ function authMsg(e){const m=String(e?.message||e||"");
   if(/Password should be/i.test(m))return "Mot de passe trop court (6 caractères minimum).";
   if(/Email not confirmed/i.test(m))return "Compte non activé : l'organisateur doit désactiver la confirmation par e-mail dans Supabase.";
   if(/rate limit/i.test(m))return "Trop de tentatives, réessaie dans quelques minutes.";
+  if(/Database error saving new user/i.test(m))return "Le compte n'a pas pu être enregistré. Réessaie sans pseudo Discord ni code ami ; si ça bloque encore, préviens un admin.";
   return "Erreur : "+m;}
 $("signupForm").addEventListener("submit",async e=>{
   e.preventDefault();const p=$("sp").value.trim(),w=$("sw").value,w2=$("sw2").value,er=[];
   if(!PSEUDO_RE.test(p))er.push("Pseudo invalide : 3 à 20 caractères, lettres, chiffres, _ ou -, sans espace ni accent.");
   if(w.length<6)er.push("Mot de passe trop court (6 caractères minimum).");
   if(w!==w2)er.push("Les deux mots de passe ne correspondent pas.");
+  const dc=$("sd").value.trim(),fc=$("sf").value.trim();
+  if(dc&&(dc.length<2||dc.length>40))er.push("Pseudo Discord : 2 à 40 caractères, ou laisse le champ vide.");
+  if(fc&&(fc.length<2||fc.length>40))er.push("Code ami : 2 à 40 caractères, ou laisse le champ vide.");
   if(er.length)return errList("signupErr",er);
   const {data:free}=await sb.rpc("pseudo_available",{p});if(free===false)return errList("signupErr",["Ce pseudo est déjà pris."]);
   const {data,error}=await sb.auth.signUp({email:toEmail(p),password:w,options:{data:{pseudo:p,discord:$("sd").value.trim(),friend_code:$("sf").value.trim()}}});
