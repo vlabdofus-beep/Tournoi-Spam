@@ -412,6 +412,9 @@ body.dock-on .top .wrap,body.dock-on main.wrap{max-width:1180px}
 .send .btn{padding:10px 14px;font-size:17px}
 #tBoBox{display:block!important;margin-top:10px;width:100%}#tBoBox.hide{display:none!important}#tBoBox label{display:block;font-weight:600;margin-bottom:6px}#tBoBox small{display:block!important;color:var(--mut);margin-top:6px;font-size:14px}
 .chathead{display:none}
+.reg .rk{font:600 14px "Barlow Semi Condensed",system-ui,sans-serif;color:var(--mut);background:var(--night);padding:2px 8px;margin-right:10px;vertical-align:3px}
+.reg.waiting{opacity:.75}.reg.waiting .rk{color:#ffc83d}
+.listhead small{display:block;font:400 14px "Barlow Semi Condensed",system-ui,sans-serif;color:var(--mut);margin-top:4px}
 .fear{margin:6px 0 14px}
 .fear .fhead{margin:0 0 6px;color:var(--mut);font-size:15px}.fear .fhead b{color:var(--bad);margin-right:8px;font-size:16px}
 .fearrow{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:6px;max-width:100%}
@@ -544,6 +547,7 @@ td .dc{margin:2px 0 0}
         <div class="field"><label for="tName">Nom du tournoi</label><input id="tName" type="text" maxlength="60" required></div>
         <div class="field"><label for="tDay">Date et heure du tournoi</label><div class="dt"><input id="tDay" type="text" inputmode="numeric" placeholder="JJ/MM/AAAA" maxlength="10" autocomplete="off" aria-label="Date du tournoi (JJ/MM/AAAA)"><input id="tTime" type="text" inputmode="numeric" placeholder="HH:MM" maxlength="5" autocomplete="off" aria-label="Heure du tournoi (HH:MM, de 00:00 à 23:59)"></div><small>Format JJ/MM/AAAA et HH:MM (de 00:00 à 23:59), heure de Paris.</small></div>
         <div class="field"><label for="tDesc">Description</label><textarea id="tDesc" maxlength="500" placeholder="Date, format des matchs, lots, lien Discord…"></textarea></div>
+        <div class="field"><label>Nombre maximum de joueurs</label><div class="seg" id="tMax"><button type="button" data-v="0" aria-pressed="true">Illimité</button><button type="button" data-v="8" aria-pressed="false">8</button><button type="button" data-v="16" aria-pressed="false">16</button><button type="button" data-v="32" aria-pressed="false">32</button></div><small>Au-delà, les joueurs sont placés en liste d'attente, dans l'ordre d'inscription.</small></div>
         <div class="field"><label>Nombre de decks par joueur</label><div class="seg" id="tDecks"><button type="button" data-v="0" aria-pressed="false">Sans deck</button><button type="button" data-v="1" aria-pressed="false">1</button><button type="button" data-v="2" aria-pressed="true">2</button><button type="button" data-v="3" aria-pressed="false">3</button></div></div>
         <div class="rule hide" id="rDraft"><div class="tg"><p>Format draft<small>Une salle de pick &amp; ban par match. Chaque joueur bannit 2 cartes et en choisit 4, soit un deck SPAM. 40 secondes par sélection.</small></p><button type="button" class="sw" id="tDraft" role="switch" aria-checked="false" aria-label="Format draft"></button></div>
           <div class="tg hide" id="rFear" style="margin-top:12px"><p>Fearless<small>Dans un même duel, les cartes choisies lors d'un draft restent bannies pour les parties suivantes du BO.</small></p><button type="button" class="sw" id="tFear" role="switch" aria-checked="false" aria-label="Fearless"></button></div></div>
@@ -733,8 +737,13 @@ const cardStyle=n=>{const c=BY.get(n);return c?`--el:${EL[c[2]][1]}`:"";};
 const cardTitle=n=>{const c=BY.get(n);return c?`${c[1]}, ${EL[c[2]][0]}, ${RAR[c[3]][0]}`:"";};
 
 /* ---------- règles d'un tournoi ---------- */
+// places : total inscrits, rang du joueur connecté, liste d'attente
+function seats(t){const f=S.fill?.get(t.id)||{total:0,my_rank:null},max=t.max_players||0,total=f.total||0;
+  return {max,total,taken:max?Math.min(total,max):total,wait:max?Math.max(0,total-max):0,full:!!max&&total>=max,
+    myRank:f.my_rank,waiting:!!(max&&f.my_rank&&f.my_rank>max),waitPos:max&&f.my_rank>max?f.my_rank-max:0};}
 function rulesList(t){
   const r=[...(t.invite_only?[["Sur invitation",1]]:[])];
+  {const z=seats(t);if(z.max)r.push([`${z.taken}/${z.max} places${z.wait?` (${z.wait} en attente)`:""}`,z.full?1:0]);}
   if(t.format==="draft")r.push(["Draft : 2 bans et 4 picks par joueur et par match",1]);
   if(t.format==="draft"&&t.fearless)r.push(["Fearless : les picks restent bannis pour la suite du BO",1]);
   else if(!t.deck_count)r.push(["Inscription sans deck",0]);
@@ -827,6 +836,7 @@ async function loadTours(){
     sb.from("profiles").select("id,pseudo"),
     me0?sb.from("entries").select("*").eq("user_id",me0):none,
     me0?sb.from("tournament_invites").select("tournament_id").eq("user_id",me0):none]);
+  const {data:fill}=await sb.rpc("tournament_fill");S.fill=new Map((fill||[]).map(x=>[x.tournament_id,x]));
   S.myInvites=new Set((inv||[]).map(x=>x.tournament_id));
   S.tours=t||[];S.names=new Map((p||[]).map(x=>[x.id,x.pseudo]));
   S.discord=new Map();S.fcode=new Map();
@@ -845,13 +855,14 @@ function renderList(){
   const card=t=>{const mine=S.myEntries.get(t.id),mg=canManage(t);
     const invited=!t.invite_only||S.myInvites.has(t.id);
     const can=t.open&&invited&&!S.profile?.blocked&&S.profile?.can_register!==false;
-    const state=isPast(t)?`<span class="state done">Terminé</span>`:mine?"":!invited?`<span class="state off">Sur invitation, tu ne fais pas partie des participants</span>`:`<span class="state ${t.open?"on":"off"}">Inscriptions ${t.open?"ouvertes":"fermées"}</span>`;
+    const z=seats(t);
+    const state=isPast(t)?`<span class="state done">Terminé</span>`:mine?(z.waiting?`<span class="state off">Liste d'attente : n°${z.waitPos}</span>`:""):!invited?`<span class="state off">Sur invitation, tu ne fais pas partie des participants</span>`:`<span class="state ${t.open?"on":"off"}">Inscriptions ${t.open?"ouvertes":"fermées"}</span>`;
     const p=t.starts_at?dParts(t.starts_at):null;
     return `<article class="tour${isPast(t)?" past":""}"><div class="when">${p?`<span class="wd">${esc(p.wd)}</span><span class="d">${esc(p.d)}</span><span class="m">${esc(p.m)}</span><span class="h">${esc(p.h)}</span>`:`<span class="wd">Date</span><span class="d">?</span><span class="m">à définir</span>`}</div><div class="body">
       <header><h3>${esc(t.name)}</h3>${S.names.get(t.organizer_id)?`<span class="by">Organisé par ${esc(S.names.get(t.organizer_id))}</span>`:""}${state}</header>
       ${champOf(t)?`<p class="champline">Vainqueur : <b>${esc(pname(champOf(t)))}</b></p>`:""}
       ${t.description?`<p class="desc">${esc(t.description)}</p>`:""}<ul class="rules">${rulesList(t)}</ul>${t.banned_cards?.length?`<p class="banned">${esc(bannedLine(t))}</p>`:""}
-      <div class="row">${!S.session&&t.open&&!isPast(t)&&!t.invite_only?`<button class="btn" data-auth="login">Se connecter pour s'inscrire</button>`:can?`<button class="btn" data-enter="${t.id}">${mine?(t.deck_count?"Modifier mon inscription":"Mon inscription"):"M'inscrire"}</button>`:mine?`<button class="act" data-enter="${t.id}">Mon inscription</button>`:""}
+      <div class="row">${!S.session&&t.open&&!isPast(t)&&!t.invite_only?`<button class="btn" data-auth="login">Se connecter pour s'inscrire</button>`:can?`<button class="btn" data-enter="${t.id}">${mine?(t.deck_count?"Modifier mon inscription":"Mon inscription"):z.full?"M'inscrire en liste d'attente":"M'inscrire"}</button>`:mine?`<button class="act" data-enter="${t.id}">Mon inscription</button>`:""}
       ${t.format==="draft"&&!isPast(t)?`<button class="${can||mine?"act":"btn"}" data-draft="${t.id}">Salles de draft</button>`:""}
       ${t.bracket_enabled&&(t.bracket||mg)?`<button class="act" data-bracket="${t.id}">Bracket</button>`:""}
       ${t.visible||mg?`<button class="act" data-see="${t.id}">${t.deck_count?"Decks inscrits":"Inscrits"}</button>`:""}
@@ -903,6 +914,9 @@ function renderEntry(){
   else if(noReg)h=`<div class="note warn">Ton compte n'est pas autorisé à s'inscrire pour le moment. Contacte un organisateur.</div>`;
   else if(!t.open)h=`<div class="note warn">Les inscriptions à ce tournoi sont fermées.${mine?" Ton inscription reste enregistrée.":""}</div>`;
   else if(mine)h=t.deck_count?`<div class="note">Tu es inscrit${mine.updated_at?` (dernière modification le <b>${esc(fmt(mine.updated_at))}</b>)`:""}. Tu peux encore modifier et revalider.</div>`:`<div class="note">Tu es inscrit${mine.updated_at?` depuis le <b>${esc(fmt(mine.updated_at))}</b>`:""}.${t.format==="draft"?" Les salles de draft s'ouvrent depuis la liste des tournois.":""}</div>`;
+  {const z=seats(t);
+    if(mine&&z.waiting&&!blocked)h=`<div class="note warn">Tu es en <b>liste d'attente</b> (n°${z.waitPos}) : le tournoi est complet (${z.max} places). Tu montes automatiquement si un inscrit se retire ou est retiré par l'organisateur.</div>`;
+    else if(!mine&&z.full&&t.open)h+=`<div class="note warn">Le tournoi est complet (${z.max} places). Si tu t'inscris, tu seras en liste d'attente, en position ${z.wait+1}.</div>`;}
   $("formNote").innerHTML=h;
   const editable=t.open&&!blocked&&!noReg;
   $("submit").textContent=mine?"Mettre à jour mon inscription":"Valider mon inscription";$("submit").disabled=!editable;
@@ -992,10 +1006,15 @@ async function loadRegs(){
 }
 function renderRegs(){
   const t=S.cur,q=S.rq.trim().toLowerCase(),mg=canManage(t);
-  const list=S.regs.filter(r=>!q||r.pseudo.toLowerCase().includes(q)||r.decks.flat().some(n=>cname(n).toLowerCase().includes(q))).sort((a,b)=>a.pseudo.localeCompare(b.pseudo,"fr"));
-  $("rcount").textContent=plural(S.regs.length,"inscrit");$("copy").classList.toggle("hide",!mg);
+  const max=t.max_players||0;
+  const order=[...S.regs].sort((a,b)=>(a.created_at||"").localeCompare(b.created_at||"")||a.user_id.localeCompare(b.user_id));
+  order.forEach((r,i)=>{r.rank=i+1;r.waiting=!!max&&i>=max;});
+  const list=S.regs.filter(r=>!q||r.pseudo.toLowerCase().includes(q)||r.decks.flat().some(n=>cname(n).toLowerCase().includes(q))).sort((a,b)=>max?a.rank-b.rank:a.pseudo.localeCompare(b.pseudo,"fr"));
+  const nWait=max?Math.max(0,S.regs.length-max):0;
+  $("rcount").textContent=max?`${Math.min(S.regs.length,max)}/${max} places${nWait?`, ${nWait} en liste d'attente`:""}`:plural(S.regs.length,"inscrit");$("copy").classList.toggle("hide",!mg);
   const mini=a=>`<div class="mini">${a.map(n=>`<div class="c" data-n="${n}" style="${cardStyle(n)}" title="${esc(cardTitle(n))}">${cardInner(n)}</div>`).join("")}</div>`;
-  $("regs").innerHTML=list.length?list.map(r=>`<article class="reg"><header><h3>${esc(r.pseudo)}${r.user_id===myId()?" (toi)":""}${discordTag(r.user_id)}</h3><time>${esc(fmt(r.updated_at))}</time>${mg?`<button class="sm danger" data-delreg="${esc(r.user_id)}">Supprimer l'inscription</button>`:""}</header>
+  const head=(r,i)=>max&&r.waiting&&(i===0||!list[i-1].waiting)?`<h2 class="listhead">Liste d'attente${mg?" <small>Retire un inscrit pour faire monter le premier de la liste.</small>":""}</h2>`:max&&!r.waiting&&i===0?`<h2 class="listhead">Places confirmées</h2>`:"";
+  $("regs").innerHTML=list.length?list.map((r,i)=>`${head(r,i)}<article class="reg${r.waiting?" waiting":""}"><header><h3>${max?`<span class="rk">${r.waiting?"Attente n°"+(r.rank-max):"n°"+r.rank}</span>`:""}${esc(r.pseudo)}${r.user_id===myId()?" (toi)":""}${discordTag(r.user_id)}</h3><time>${esc(fmt(r.updated_at))}</time>${mg?`<button class="sm danger" data-delreg="${esc(r.user_id)}">Supprimer l'inscription</button>`:""}</header>
     ${r.decks.length?`<div class="rd" style="grid-template-columns:${r.decks.length===1?"minmax(0,560px)":`repeat(${Math.min(r.decks.length,2)},minmax(0,1fr))`}">${r.decks.map((d,i)=>`<div><span>${r.decks.length>1?"Deck "+(i+1):"Deck"}</span>${mini(d)}</div>`).join("")}</div>`:`<p class="empty" style="padding:0">Inscrit, sans deck.</p>`}</article>`).join("")
     :`<p class="empty">Aucune inscription pour l'instant.</p>`;
 }
@@ -1017,6 +1036,7 @@ const cardOpts=(filterRar,ph)=>`<option value="">${ph}</option>`+BYNAME.filter(c
 $("tRar").innerHTML=Object.entries(RAR).map(([k,v])=>`<option value="${k}">${v[0]}</option>`).join("");
 function syncForm(){const f=S.form;
   $("tDecks").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.v===f.decks));
+  $("tMax").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.v===(f.max||0)));
   if(f.decks>0)f.draft=false;
   $("rDraft").classList.toggle("hide",f.decks!==0);$("tDraft").setAttribute("aria-checked",f.draft);
   $("rFear").classList.toggle("hide",!f.draft);$("tFear").setAttribute("aria-checked",!!f.fear);
@@ -1043,6 +1063,7 @@ $("tRar").addEventListener("change",syncForm);
 $("tDay").addEventListener("input",e=>{const i=e.target;if(e.inputType?.startsWith("delete"))return;let v=i.value.replace(/\D/g,"").slice(0,8);
   if(v.length>4)v=v.slice(0,2)+"/"+v.slice(2,4)+"/"+v.slice(4);else if(v.length>2)v=v.slice(0,2)+"/"+v.slice(2);i.value=v;});
 $("tTime").addEventListener("input",e=>{const i=e.target;if(e.inputType?.startsWith("delete"))return;let v=i.value.replace(/\D/g,"").slice(0,4);if(v.length>2)v=v.slice(0,2)+":"+v.slice(2);i.value=v;});
+$("tMax").addEventListener("click",e=>{const b=e.target.closest("[data-v]");if(b){S.form.max=+b.dataset.v;syncForm();}});
 $("tFear").addEventListener("click",()=>{S.form.fear=!S.form.fear;syncForm();});
 $("tBracket").addEventListener("click",()=>{S.form.bracket=!S.form.bracket;syncForm();});
 $("tDraft").addEventListener("click",()=>{S.form.draft=!S.form.draft;syncForm();});
@@ -1056,7 +1077,7 @@ $("tBanAdd").addEventListener("change",e=>{const n=+e.target.value;if(n&&!S.form
 $("tBanList").addEventListener("click",e=>{const b=e.target.closest("[data-unban]");if(b){S.form.ban=S.form.ban.filter(x=>x!==+b.dataset.unban);syncForm();}});
 function resetForm(){S.editId=null;S.form={bracket:false,bo:"bo1",decks:2,draft:false,dup:false,reqOn:false,rarOn:false,banOn:false,ban:[],pub:true,inv:new Set(),invQ:""};$("tInvQ").value="";writeDateFR(null);$("tName").value="";$("tDesc").value="";$("tReq").value="";errList("tErr",[]);syncForm();}
 $("tCancel").addEventListener("click",resetForm);
-async function editTour(t){S.editId=t.id;S.form={fear:!!t.fearless,bracket:!!t.bracket_enabled,bo:t.bracket_format||"bo1",decks:t.deck_count,draft:t.format==="draft",dup:t.allow_duplicates,reqOn:!!t.required_card,rarOn:!!t.required_rarity,banOn:!!t.banned_cards?.length,ban:[...(t.banned_cards||[])],pub:!t.invite_only,inv:new Set(),invQ:""};
+async function editTour(t){S.editId=t.id;S.form={max:t.max_players||0,fear:!!t.fearless,bracket:!!t.bracket_enabled,bo:t.bracket_format||"bo1",decks:t.deck_count,draft:t.format==="draft",dup:t.allow_duplicates,reqOn:!!t.required_card,rarOn:!!t.required_rarity,banOn:!!t.banned_cards?.length,ban:[...(t.banned_cards||[])],pub:!t.invite_only,inv:new Set(),invQ:""};
   if(t.invite_only){const {data}=await sb.from("tournament_invites").select("user_id").eq("tournament_id",t.id);S.form.inv=new Set((data||[]).map(x=>x.user_id));}$("tInvQ").value="";
   $("tName").value=t.name;writeDateFR(t.starts_at);$("tDesc").value=t.description||"";if(t.required_rarity)$("tRar").value=t.required_rarity;syncForm();$("tReq").value=t.required_card||"";
   errList("tErr",[]);$("tForm").scrollIntoView({behavior:"smooth"});}
@@ -1072,7 +1093,7 @@ $("tForm").addEventListener("submit",async e=>{
   if(cardsOn){const pool=CARDS.filter(c=>(!rar||c[3]===rar)&&!ban.includes(c[0])).length;const need=f.draft?12:f.dup?1:DECK_SIZE*f.decks-(req?f.decks-1:0);if(pool<need)er.push(`Pas assez de cartes disponibles avec ces règles (${pool} pour ${need} nécessaires).`);}
   if(!f.pub&&!f.inv.size)er.push("Coche au moins un participant, ou rends l'inscription ouverte à tous.");
   if(er.length)return errList("tErr",er);
-  const row={fearless:!!(f.draft&&!f.decks&&f.fear),bracket_enabled:!!f.bracket,bracket_format:f.bo||"bo1",starts_at:startsAt,invite_only:!f.pub,format:f.draft&&!f.decks?"draft":"standard",name,description:$("tDesc").value.trim(),deck_count:f.decks,allow_duplicates:!!f.decks&&f.dup,required_card:req,required_rarity:rar,banned_cards:ban};
+  const row={max_players:f.max||null,fearless:!!(f.draft&&!f.decks&&f.fear),bracket_enabled:!!f.bracket,bracket_format:f.bo||"bo1",starts_at:startsAt,invite_only:!f.pub,format:f.draft&&!f.decks?"draft":"standard",name,description:$("tDesc").value.trim(),deck_count:f.decks,allow_duplicates:!!f.decks&&f.dup,required_card:req,required_rarity:rar,banned_cards:ban};
   const q=S.editId?sb.from("tournaments").update(row).eq("id",S.editId).select().single():sb.from("tournaments").insert({...row,organizer_id:myId(),open:true,visible:false}).select().single();
   const {data:saved,error}=await q;if(error)return errList("tErr",[error.message]);
   const del=await sb.from("tournament_invites").delete().eq("tournament_id",saved.id);
@@ -1152,10 +1173,12 @@ function matchStatus(m){const me=myId(),n=m.steps.length,{turn}=matchState(m),mi
   return {st:turn===me?`<b style="color:var(--cyan)">À toi de jouer</b> (étape ${n+1} sur ${NSTEP})`:`Étape ${n+1} sur ${NSTEP}`,open:mine};}
 const answerBtns=m=>`<button class="btn" data-acc="${m.id}">Accepter</button><button class="sm danger" data-dec="${m.id}">Refuser</button>`;
 const pname=id=>S.names.get(id)||"?";
+// joueurs ayant une place (les N premiers inscrits), sans la liste d'attente
+const confirmed=(t,rows)=>{const o=[...(rows||[])].sort((a,b)=>(a.created_at||"").localeCompare(b.created_at||"")||a.user_id.localeCompare(b.user_id)).map(x=>x.user_id);return t.max_players?o.slice(0,t.max_players):o;};
 async function loadDraft(){
   const t=S.cur;if(!t)return go("list","list");$("draftTitle").textContent="Draft : "+t.name;errList("draftErr",[]);
-  const [{data:m},{data:e}]=await Promise.all([sb.from("matches").select("*").eq("tournament_id",t.id).order("created_at",{ascending:false}),sb.from("entries").select("user_id").eq("tournament_id",t.id)]);
-  S.matches=m||[];S.draftEntries=(e||[]).map(x=>x.user_id).sort((a,b)=>pname(a).localeCompare(pname(b),"fr"));renderDraft();
+  const [{data:m},{data:e}]=await Promise.all([sb.from("matches").select("*").eq("tournament_id",t.id).order("created_at",{ascending:false}),sb.from("entries").select("user_id,created_at").eq("tournament_id",t.id)]);
+  S.matches=m||[];S.draftEntries=confirmed(t,e).sort((a,b)=>pname(a).localeCompare(pname(b),"fr"));renderDraft();
 }
 function renderDraft(){
   const t=S.cur,me=myId(),mg=canManage(t),reg=!!me&&S.draftEntries.includes(me);
@@ -1272,7 +1295,7 @@ function buildBracket(ids){const P=[...ids];for(let i=P.length-1;i>0;i--){const 
 async function renderBracket(){
   const t=S.cur;if(!t)return go("list","list");const mg=canManage(t);errList("bErr",[]);
   $("bracketTitle").innerHTML=esc("Bracket : "+t.name)+`<small class="sub">Matchs en ${(t.bracket_format||"bo1")==="bo3"?"BO3 : le premier à 2 victoires":"BO1 : une seule partie"}</small>`;
-  const {data:e}=await sb.from("entries").select("user_id").eq("tournament_id",t.id);const ids=(e||[]).map(x=>x.user_id);
+  const {data:e}=await sb.from("entries").select("user_id,created_at").eq("tournament_id",t.id);const ids=confirmed(t,e);
   const g=$("bGen");g.classList.toggle("hide",!mg||(isPast(t)&&!!t.bracket));g.dataset.c="";g.textContent=t.bracket?"Régénérer le bracket":`Générer le bracket (${plural(ids.length,"inscrit")})`;g.dataset.n=ids.length;
   const br=t.bracket;
   if(!br){$("bracketBox").innerHTML=`<p class="empty">${mg?"Le bracket n'est pas encore généré. Ferme les inscriptions, puis clique sur « Générer le bracket » : les joueurs sont placés au hasard, avec des exemptions si leur nombre n'est pas une puissance de 2.":"Le bracket n'est pas encore généré par l'organisateur."}</p>`;return;}
@@ -1298,8 +1321,8 @@ async function renderBracket(){
 $("bGen").addEventListener("click",async e=>{const b=e.currentTarget,t=S.cur;const n=+b.dataset.n;
   if(n<2)return errList("bErr",["Il faut au moins deux inscrits pour générer un bracket."]);
   if(t.bracket&&b.dataset.c!=="1"){b.dataset.c="1";b.textContent="Confirmer : les résultats saisis seront effacés";return;}
-  const {data:e2}=await sb.from("entries").select("user_id").eq("tournament_id",t.id);
-  const br=buildBracket((e2||[]).map(x=>x.user_id));
+  const {data:e2}=await sb.from("entries").select("user_id,created_at").eq("tournament_id",t.id);
+  const br=buildBracket(confirmed(t,e2));
   const {error}=await sb.from("tournaments").update({bracket:br}).eq("id",t.id);if(error)return errList("bErr",[error.message]);
   t.bracket=br;await loadTours();S.cur=S.tours.find(x=>x.id===t.id)||t;renderBracket();});
 $("bracketBox").addEventListener("click",async e=>{  const cp=e.target.closest("[data-copy]");
