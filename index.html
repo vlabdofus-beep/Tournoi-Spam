@@ -77,7 +77,7 @@ main{padding:0 0 72px}
 .sm{min-height:36px;padding:5px 12px;border:0;background:var(--raise);color:var(--ink);font-size:15px;font-weight:600;--cut:6px;clip-path:polygon(var(--cut) 0,100% 0,100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,0 100%,0 var(--cut))}
 .sm:hover{background:var(--line)}
 .sm.danger{color:var(--bad)}
-input[type=text],input[type=search],input[type=password],input[type=datetime-local]{color-scheme:dark;min-height:46px;padding:10px 12px;border:0;border-bottom:2px solid var(--line);background:#0c0816;color:var(--ink);font-size:17px;width:100%;border-radius:0}
+input[type=text],input[type=search],input[type=password],input[type=datetime-local],input[type=url]{color-scheme:dark;min-height:46px;padding:10px 12px;border:0;border-bottom:2px solid var(--line);background:#0c0816;color:var(--ink);font-size:17px;width:100%;border-radius:0}
 input:focus{border-bottom-color:var(--cyan);outline:none}
 input::placeholder{color:#7d719a}
 .field{display:grid;gap:6px;margin-bottom:18px}
@@ -412,6 +412,35 @@ body.dock-on .top .wrap,body.dock-on main.wrap{max-width:1180px}
 .send .btn{padding:10px 14px;font-size:17px}
 #tBoBox{display:block!important;margin-top:10px;width:100%}#tBoBox.hide{display:none!important}#tBoBox label{display:block;font-weight:600;margin-bottom:6px}#tBoBox small{display:block!important;color:var(--mut);margin-top:6px;font-size:14px}
 .chathead{display:none}
+a.act{display:inline-flex;align-items:center;text-decoration:none}
+.logo-in input[type=file]::file-selector-button{font:600 15px "Barlow Semi Condensed",system-ui,sans-serif;background:var(--raise);color:var(--ink);border:0;padding:8px 14px;margin-right:10px;cursor:pointer}
+.logo-in input[type=file]::file-selector-button:hover{background:var(--cyan);color:#0c0816}
+/* logos */
+.logo-row{display:flex;align-items:center;gap:12px}.logo-in{flex:1;display:flex;flex-direction:column;gap:6px;min-width:0}
+.logo-in input[type=file]{font:inherit;color:var(--mut);padding:6px 0}
+.logo-prev{width:64px;height:64px;object-fit:contain;background:var(--night);padding:4px;flex:none}
+.tour header .tlogo{width:44px;height:44px;object-fit:contain;background:var(--night);padding:3px;margin-right:4px;flex:none;align-self:center}
+/* panneau partenaires à gauche */
+:root{--pdock:270px}
+.pdock{position:fixed;top:0;left:0;bottom:0;width:var(--pdock);z-index:40;background:#0c0816;border-right:2px solid var(--line);display:flex;flex-direction:column}
+.pdock .plist{overflow-y:auto;padding:0 14px 16px}
+body.pdock-on .top,body.pdock-on main,body.pdock-on .foot,body.pdock-on .pfoot{margin-left:var(--pdock)}
+.pdock-tab{position:fixed;left:0;top:50%;transform:translateY(-50%);z-index:39;writing-mode:vertical-rl;rotate:180deg;border:0;background:var(--plum);color:var(--cyan);box-shadow:inset -3px 0 0 var(--cyan);font:20px "Lilita One",system-ui,sans-serif;padding:18px 10px}
+.pdock-tab:hover{background:var(--raise)}
+.part{background:var(--plum);padding:12px;margin-top:12px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+.part img{max-width:100%;max-height:110px;object-fit:contain}
+.part h3{font-size:20px;margin:0}
+.part .links{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.part .links a{font:600 14px "Barlow Semi Condensed",system-ui,sans-serif;padding:5px 10px;background:var(--night);color:var(--ink);text-decoration:none}
+.part .links a:hover{background:var(--raise)}
+.part .links .dc-l{box-shadow:inset 0 -2px 0 #8a9bff}.part .links .tw-l{box-shadow:inset 0 -2px 0 #b58cff}.part .links .yt-l{box-shadow:inset 0 -2px 0 #ff5a5a}
+.pfoot{margin-top:28px;padding-top:18px;border-top:1px solid var(--line)}
+.pfoot .plist{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}.pfoot .part{margin-top:0}
+.pgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 18px}.pgrid .logo-f,.pgrid .errs,.pgrid .row{grid-column:1/-1}
+@media(max-width:700px){.pgrid{grid-template-columns:minmax(0,1fr)}}
+.prow-a{display:flex;align-items:center;gap:12px}.prow-a img{width:44px;height:44px;object-fit:contain;background:var(--night);padding:3px}
+@media(max-width:900px){.pdock,.pdock-tab{display:none!important}body.pdock-on .top,body.pdock-on main,body.pdock-on .foot,body.pdock-on .pfoot{margin-left:0}}
+@media(min-width:901px){.pfoot{display:none!important}}
 .reg .rk{font:600 14px "Barlow Semi Condensed",system-ui,sans-serif;color:var(--mut);background:var(--night);padding:2px 8px;margin-right:10px;vertical-align:3px}
 .reg.waiting{opacity:.75}.reg.waiting .rk{color:#ffc83d}
 .listhead small{display:block;font:400 14px "Barlow Semi Condensed",system-ui,sans-serif;color:var(--mut);margin-top:4px}
@@ -546,7 +575,11 @@ td .dc{margin:2px 0 0}
       <div>
         <div class="field"><label for="tName">Nom du tournoi</label><input id="tName" type="text" maxlength="60" required></div>
         <div class="field"><label for="tDay">Date et heure du tournoi</label><div class="dt"><input id="tDay" type="text" inputmode="numeric" placeholder="JJ/MM/AAAA" maxlength="10" autocomplete="off" aria-label="Date du tournoi (JJ/MM/AAAA)"><input id="tTime" type="text" inputmode="numeric" placeholder="HH:MM" maxlength="5" autocomplete="off" aria-label="Heure du tournoi (HH:MM, de 00:00 à 23:59)"></div><small>Format JJ/MM/AAAA et HH:MM (de 00:00 à 23:59), heure de Paris.</small></div>
-        <div class="field"><label for="tDesc">Description</label><textarea id="tDesc" maxlength="500" placeholder="Date, format des matchs, lots, lien Discord…"></textarea></div>
+        <div class="field"><label for="tDesc">Description</label><textarea id="tDesc" maxlength="500" placeholder="Format des matchs, lots, infos pratiques…"></textarea></div>
+        <div class="field"><label for="tDiscord">Discord du tournoi <span class="opt">(facultatif)</span></label><input id="tDiscord" type="url" inputmode="url" placeholder="https://discord.gg/…"></div>
+        <div class="field logo-f" data-logo="tLogo" data-folder="tournois"><label>Logo du tournoi <span class="opt">(facultatif)</span></label>
+          <div class="logo-row"><img class="logo-prev hide" id="tLogoPrev" alt=""><div class="logo-in"><input type="file" id="tLogoFile" accept="image/png,image/jpeg,image/webp,image/gif" aria-label="Envoyer une image"><input type="url" id="tLogoUrl" placeholder="ou colle l'adresse d'une image (https://…)" aria-label="Adresse de l'image"></div><button type="button" class="sm hide" id="tLogoClear">Retirer</button></div>
+          <small id="tLogoMsg">PNG, JPG, WebP ou GIF, 2 Mo maximum.</small></div>
         <div class="field"><label>Nombre maximum de joueurs</label><div class="seg" id="tMax"><button type="button" data-v="0" aria-pressed="true">Illimité</button><button type="button" data-v="8" aria-pressed="false">8</button><button type="button" data-v="16" aria-pressed="false">16</button><button type="button" data-v="32" aria-pressed="false">32</button></div><small>Au-delà, les joueurs sont placés en liste d'attente, dans l'ordre d'inscription.</small></div>
         <div class="field"><label>Nombre de decks par joueur</label><div class="seg" id="tDecks"><button type="button" data-v="0" aria-pressed="false">Sans deck</button><button type="button" data-v="1" aria-pressed="false">1</button><button type="button" data-v="2" aria-pressed="true">2</button><button type="button" data-v="3" aria-pressed="false">3</button></div></div>
         <div class="rule hide" id="rDraft"><div class="tg"><p>Format draft<small>Une salle de pick &amp; ban par match. Chaque joueur bannit 2 cartes et en choisit 4, soit un deck SPAM. 40 secondes par sélection.</small></p><button type="button" class="sw" id="tDraft" role="switch" aria-checked="false" aria-label="Format draft"></button></div>
@@ -633,8 +666,29 @@ td .dc{margin:2px 0 0}
     <div class="scroll"><table class="stack"><thead><tr><th>Pseudo</th><th>Statut</th><th>Organisateur</th><th>Peut s'inscrire</th><th>Tournois</th><th>Créé le</th><th>Actions</th></tr></thead><tbody id="accounts"></tbody></table></div>
     <p class="errs" id="adminErr"></p>
   </div>
+  <div class="panel" id="partAdmin">
+    <h2>Partenaires</h2>
+    <p class="note" style="margin-top:0">Ils s'affichent dans le panneau « Partenaires » à gauche du site (en bas de page sur mobile). Toutes les lignes sont facultatives, mais il en faut au moins une.</p>
+    <form id="pForm" class="pgrid" novalidate>
+      <div class="field"><label for="pName">Nom <span class="opt">(facultatif)</span></label><input id="pName" maxlength="60"></div>
+      <div class="field logo-f" data-logo="pLogo" data-folder="partenaires"><label>Logo <span class="opt">(facultatif)</span></label>
+          <div class="logo-row"><img class="logo-prev hide" id="pLogoPrev" alt=""><div class="logo-in"><input type="file" id="pLogoFile" accept="image/png,image/jpeg,image/webp,image/gif" aria-label="Envoyer une image"><input type="url" id="pLogoUrl" placeholder="ou colle l'adresse d'une image (https://…)" aria-label="Adresse de l'image"></div><button type="button" class="sm hide" id="pLogoClear">Retirer</button></div>
+          <small id="pLogoMsg">PNG, JPG, WebP ou GIF, 2 Mo maximum.</small></div>
+      <div class="field"><label for="pDiscord">Discord <span class="opt">(facultatif)</span></label><input id="pDiscord" type="url" inputmode="url" placeholder="https://discord.gg/…"></div>
+      <div class="field"><label for="pTwitch">Twitch <span class="opt">(facultatif)</span></label><input id="pTwitch" type="url" inputmode="url" placeholder="https://twitch.tv/…"></div>
+      <div class="field"><label for="pYoutube">YouTube <span class="opt">(facultatif)</span></label><input id="pYoutube" type="url" inputmode="url" placeholder="https://youtube.com/@…"></div>
+      <ul class="errs" id="pErr"></ul>
+      <div class="row"><button class="btn" type="submit" id="pSave">Ajouter le partenaire</button><button class="sm hide" type="button" id="pCancel">Annuler la modification</button></div>
+    </form>
+    <div class="matches" id="pAdminList"></div>
+  </div>
 </section>
 
+<aside class="pdock hide" id="pdock" aria-label="Partenaires">
+  <div class="dock-h"><h2>Partenaires</h2><button class="sm" id="pdockClose">Réduire</button></div>
+  <div class="plist" id="plist"></div>
+</aside>
+<button class="pdock-tab hide" id="pdockOpen" aria-label="Afficher les partenaires">Partenaires</button>
 <aside class="dock hide" id="dock" aria-label="Chat">
   <div class="dock-h"><h2>Chat</h2><button class="sm" id="dockClose" aria-label="Réduire le chat">Réduire</button></div>
   <div class="seg dock-modes" id="chatModes"><button type="button" data-m="public" aria-pressed="true">Général</button><button type="button" data-m="dm" aria-pressed="false">Privés</button><button type="button" data-m="tour" aria-pressed="false">Tournois</button></div>
@@ -661,6 +715,7 @@ td .dc{margin:2px 0 0}
   <div class="row"><button class="btn" type="submit" id="pwSave">Changer le mot de passe</button></div>
 </form></dialog>
 <dialog id="fiche" aria-labelledby="ficheTitle"><div class="fiche" id="ficheBody"></div></dialog>
+<div class="pfoot hide" id="pfoot"><h2>Partenaires</h2><div class="plist" id="plist2"></div></div>
 <p class="foot">Tournois organisés par la communauté, sans lien officiel avec l'éditeur. Illustrations et données des cartes : <a href="https://spamgame.com/spamdex">spamgame.com</a>.</p>
 </main>
 
@@ -781,7 +836,7 @@ function renderChrome(){
 function tabFade(){const e=$("tabs");e.classList.toggle("more",e.scrollLeft+e.clientWidth<e.scrollWidth-4);}
 $("tabs").addEventListener("scroll",tabFade);addEventListener("resize",tabFade);
 function go(view,tab){S.view=view;if(tab==="list"&&S.tab==="past")tab="past";if(tab)S.tab=tab;renderChrome();
-  if(view==="list")renderList();if(view==="entry")renderEntry();if(view==="decks")loadRegs();if(view==="orga")renderOrga();if(view==="admin")loadAdmin();
+  if(view==="list")renderList();if(view==="entry")renderEntry();if(view==="decks")loadRegs();if(view==="orga")renderOrga();if(view==="admin"){loadAdmin();renderPartAdmin();}
   if(view==="draft")loadDraft();if(view==="match")renderMatch();if(view==="bracket")renderBracket();if(view==="stats")loadStats();if(view==="free"){S.freeNew=0;renderChrome();loadFree();}
   if(view!=="match")stopMatch();
   window.scrollTo({top:0});}
@@ -859,14 +914,15 @@ function renderList(){
     const state=isPast(t)?`<span class="state done">Terminé</span>`:mine?(z.waiting?`<span class="state off">Liste d'attente : n°${z.waitPos}</span>`:""):!invited?`<span class="state off">Sur invitation, tu ne fais pas partie des participants</span>`:`<span class="state ${t.open?"on":"off"}">Inscriptions ${t.open?"ouvertes":"fermées"}</span>`;
     const p=t.starts_at?dParts(t.starts_at):null;
     return `<article class="tour${isPast(t)?" past":""}"><div class="when">${p?`<span class="wd">${esc(p.wd)}</span><span class="d">${esc(p.d)}</span><span class="m">${esc(p.m)}</span><span class="h">${esc(p.h)}</span>`:`<span class="wd">Date</span><span class="d">?</span><span class="m">à définir</span>`}</div><div class="body">
-      <header><h3>${esc(t.name)}</h3>${S.names.get(t.organizer_id)?`<span class="by">Organisé par ${esc(S.names.get(t.organizer_id))}</span>`:""}${state}</header>
+      <header>${safeUrl(t.logo_url)?`<img class="tlogo" src="${esc(t.logo_url)}" alt="" loading="lazy">`:""}<h3>${esc(t.name)}</h3>${S.names.get(t.organizer_id)?`<span class="by">Organisé par ${esc(S.names.get(t.organizer_id))}</span>`:""}${state}</header>
       ${champOf(t)?`<p class="champline">Vainqueur : <b>${esc(pname(champOf(t)))}</b></p>`:""}
       ${t.description?`<p class="desc">${esc(t.description)}</p>`:""}<ul class="rules">${rulesList(t)}</ul>${t.banned_cards?.length?`<p class="banned">${esc(bannedLine(t))}</p>`:""}
       <div class="row">${!S.session&&t.open&&!isPast(t)&&!t.invite_only?`<button class="btn" data-auth="login">Se connecter pour s'inscrire</button>`:can?`<button class="btn" data-enter="${t.id}">${mine?(t.deck_count?"Modifier mon inscription":"Mon inscription"):z.full?"M'inscrire en liste d'attente":"M'inscrire"}</button>`:mine?`<button class="act" data-enter="${t.id}">Mon inscription</button>`:""}
       ${t.format==="draft"&&!isPast(t)?`<button class="${can||mine?"act":"btn"}" data-draft="${t.id}">Salles de draft</button>`:""}
       ${t.bracket_enabled&&(t.bracket||mg)?`<button class="act" data-bracket="${t.id}">Bracket</button>`:""}
       ${t.visible||mg?`<button class="act" data-see="${t.id}">${t.deck_count?"Decks inscrits":"Inscrits"}</button>`:""}
-      ${S.session?`<button class="act" data-tchat="${t.id}">Chat du tournoi</button>`:""}</div>
+      ${S.session?`<button class="act" data-tchat="${t.id}">Chat du tournoi</button>`:""}
+      ${safeUrl(t.discord_url)?`<a class="act" href="${esc(t.discord_url)}" target="_blank" rel="noopener">Discord du tournoi</a>`:""}</div>
       ${mg?`<div class="quick"><span class="qlbl">Gestion</span><label class="qsw"><button class="sw" role="switch" data-qt="open" data-id="${t.id}" aria-checked="${!!t.open}"></button>Inscriptions ouvertes</label>
         ${t.deck_count?`<label class="qsw"><button class="sw" role="switch" data-qt="visible" data-id="${t.id}" aria-checked="${!!t.visible}"></button>Decks visibles par tous</label>`:""}</div>`:""}</div></article>`;};
 const champOf=t=>t.bracket?.rounds?.at(-1)?.[0]?.w||null;
@@ -1075,11 +1131,11 @@ $("tInvAll").addEventListener("click",()=>{$("tInvList").querySelectorAll("[data
 $("tInvNone").addEventListener("click",()=>{$("tInvList").querySelectorAll("[data-inv]").forEach(c=>S.form.inv.delete(c.dataset.inv));syncForm();});
 $("tBanAdd").addEventListener("change",e=>{const n=+e.target.value;if(n&&!S.form.ban.includes(n))S.form.ban.push(n);syncForm();});
 $("tBanList").addEventListener("click",e=>{const b=e.target.closest("[data-unban]");if(b){S.form.ban=S.form.ban.filter(x=>x!==+b.dataset.unban);syncForm();}});
-function resetForm(){S.editId=null;S.form={bracket:false,bo:"bo1",decks:2,draft:false,dup:false,reqOn:false,rarOn:false,banOn:false,ban:[],pub:true,inv:new Set(),invQ:""};$("tInvQ").value="";writeDateFR(null);$("tName").value="";$("tDesc").value="";$("tReq").value="";errList("tErr",[]);syncForm();}
+function resetForm(){S.editId=null;S.form={bracket:false,bo:"bo1",decks:2,draft:false,dup:false,reqOn:false,rarOn:false,banOn:false,ban:[],pub:true,inv:new Set(),invQ:""};$("tInvQ").value="";writeDateFR(null);$("tName").value="";$("tDesc").value="";$("tDiscord").value="";setLogo("tLogo","");$("tReq").value="";errList("tErr",[]);syncForm();}
 $("tCancel").addEventListener("click",resetForm);
 async function editTour(t){S.editId=t.id;S.form={max:t.max_players||0,fear:!!t.fearless,bracket:!!t.bracket_enabled,bo:t.bracket_format||"bo1",decks:t.deck_count,draft:t.format==="draft",dup:t.allow_duplicates,reqOn:!!t.required_card,rarOn:!!t.required_rarity,banOn:!!t.banned_cards?.length,ban:[...(t.banned_cards||[])],pub:!t.invite_only,inv:new Set(),invQ:""};
   if(t.invite_only){const {data}=await sb.from("tournament_invites").select("user_id").eq("tournament_id",t.id);S.form.inv=new Set((data||[]).map(x=>x.user_id));}$("tInvQ").value="";
-  $("tName").value=t.name;writeDateFR(t.starts_at);$("tDesc").value=t.description||"";if(t.required_rarity)$("tRar").value=t.required_rarity;syncForm();$("tReq").value=t.required_card||"";
+  $("tName").value=t.name;writeDateFR(t.starts_at);$("tDesc").value=t.description||"";$("tDiscord").value=t.discord_url||"";setLogo("tLogo",t.logo_url||"");if(t.required_rarity)$("tRar").value=t.required_rarity;syncForm();$("tReq").value=t.required_card||"";
   errList("tErr",[]);$("tForm").scrollIntoView({behavior:"smooth"});}
 $("tForm").addEventListener("submit",async e=>{
   e.preventDefault();const f=S.form,er=[];const name=$("tName").value.trim();
@@ -1093,7 +1149,10 @@ $("tForm").addEventListener("submit",async e=>{
   if(cardsOn){const pool=CARDS.filter(c=>(!rar||c[3]===rar)&&!ban.includes(c[0])).length;const need=f.draft?12:f.dup?1:DECK_SIZE*f.decks-(req?f.decks-1:0);if(pool<need)er.push(`Pas assez de cartes disponibles avec ces règles (${pool} pour ${need} nécessaires).`);}
   if(!f.pub&&!f.inv.size)er.push("Coche au moins un participant, ou rends l'inscription ouverte à tous.");
   if(er.length)return errList("tErr",er);
-  const row={max_players:f.max||null,fearless:!!(f.draft&&!f.decks&&f.fear),bracket_enabled:!!f.bracket,bracket_format:f.bo||"bo1",starts_at:startsAt,invite_only:!f.pub,format:f.draft&&!f.decks?"draft":"standard",name,description:$("tDesc").value.trim(),deck_count:f.decks,allow_duplicates:!!f.decks&&f.dup,required_card:req,required_rarity:rar,banned_cards:ban};
+  const dUrl=normUrl($("tDiscord").value),lUrl=normUrl($("tLogoUrl").value);
+  if($("tDiscord").value.trim()&&!dUrl)return errList("tErr",["Le lien Discord doit être une adresse web (https://…)."]);
+  if($("tLogoUrl").value.trim()&&!lUrl)return errList("tErr",["L'adresse du logo doit commencer par https://."]);
+  const row={discord_url:dUrl||null,logo_url:lUrl||null,max_players:f.max||null,fearless:!!(f.draft&&!f.decks&&f.fear),bracket_enabled:!!f.bracket,bracket_format:f.bo||"bo1",starts_at:startsAt,invite_only:!f.pub,format:f.draft&&!f.decks?"draft":"standard",name,description:$("tDesc").value.trim(),deck_count:f.decks,allow_duplicates:!!f.decks&&f.dup,required_card:req,required_rarity:rar,banned_cards:ban};
   const q=S.editId?sb.from("tournaments").update(row).eq("id",S.editId).select().single():sb.from("tournaments").insert({...row,organizer_id:myId(),open:true,visible:false}).select().single();
   const {data:saved,error}=await q;if(error)return errList("tErr",[error.message]);
   const del=await sb.from("tournament_invites").delete().eq("tournament_id",saved.id);
@@ -1377,6 +1436,66 @@ $("pwForm").addEventListener("submit",async e=>{e.preventDefault();const p0=$("p
   const {error:e2}=await sb.auth.updateUser({password:p1});$("pwSave").disabled=false;
   if(e2)return errList("pwErr",[e2.message]);
   $("pwForm").reset();$("pwErr").innerHTML=`<li class="okmsg" style="list-style:none;margin-left:-18px">Mot de passe changé. Utilise-le à ta prochaine connexion.</li>`;});
+
+/* ---------- liens et logos ---------- */
+const safeUrl=u=>typeof u==="string"&&/^https:\/\/[^\s"'<>]+$/i.test(u)?u:"";
+function normUrl(v){v=(v||"").trim();if(!v)return "";if(!/^[a-z]+:\/\//i.test(v))v="https://"+v;return safeUrl(v);}
+async function uploadLogo(file,folder){
+  if(!/^image\/(png|jpeg|webp|gif)$/.test(file.type))throw new Error("Format non accepté : PNG, JPG, WebP ou GIF.");
+  if(file.size>2*1024*1024)throw new Error("Image trop lourde : 2 Mo maximum.");
+  const ext={"image/png":"png","image/jpeg":"jpg","image/webp":"webp","image/gif":"gif"}[file.type];
+  const path=`${folder}/${Date.now()}-${Math.random().toString(36).slice(2,8)}.${ext}`;
+  const {error}=await sb.storage.from("logos").upload(path,file,{contentType:file.type,upsert:false});if(error)throw error;
+  return sb.storage.from("logos").getPublicUrl(path).data.publicUrl;}
+function setLogo(p,url){$(p+"Url").value=url||"";$(p+"File").value="";const ok=safeUrl(url);
+  $(p+"Prev").classList.toggle("hide",!ok);if(ok)$(p+"Prev").src=ok;else $(p+"Prev").removeAttribute("src");$(p+"Clear").classList.toggle("hide",!url);}
+document.querySelectorAll("[data-logo]").forEach(box=>{const p=box.dataset.logo,folder=box.dataset.folder,msg=$(p+"Msg"),base=msg.textContent;
+  $(p+"File").addEventListener("change",async e=>{const f=e.target.files[0];if(!f)return;msg.textContent="Envoi de l'image…";
+    try{setLogo(p,await uploadLogo(f,folder));msg.textContent="Image envoyée. Pense à enregistrer.";}
+    catch(err){msg.textContent=(err.message||"Envoi impossible.")+" Tu peux aussi coller l'adresse d'une image.";e.target.value="";}});
+  $(p+"Url").addEventListener("input",e=>{const u=normUrl(e.target.value);$(p+"Prev").classList.toggle("hide",!u);if(u)$(p+"Prev").src=u;$(p+"Clear").classList.toggle("hide",!e.target.value);msg.textContent=base;});
+  $(p+"Clear").addEventListener("click",()=>{setLogo(p,"");msg.textContent=base;});});
+
+/* ---------- partenaires ---------- */
+let pdockOpen=false;try{pdockOpen=localStorage.getItem("pdock")==="1";}catch(e){}
+async function loadPartners(){const {data,error}=await sb.from("partners").select("*").order("position").order("created_at");
+  S.partners=error?[]:(data||[]);renderPartners();if(S.view==="admin")renderPartAdmin();}
+function partCard(p){const l=[["discord_url","Discord","dc-l"],["twitch_url","Twitch","tw-l"],["youtube_url","YouTube","yt-l"]].filter(([k])=>safeUrl(p[k]));
+  return `<div class="part">${safeUrl(p.logo_url)?`<img src="${esc(p.logo_url)}" alt="${esc(p.name||"Logo du partenaire")}" loading="lazy">`:""}${p.name?`<h3>${esc(p.name)}</h3>`:""}
+    ${l.length?`<div class="links">${l.map(([k,t,c])=>`<a class="${c}" href="${esc(p[k])}" target="_blank" rel="noopener">${t}</a>`).join("")}</div>`:""}</div>`;}
+function renderPartners(){const has=!!S.partners?.length,html=(S.partners||[]).map(partCard).join("");
+  $("plist").innerHTML=html;$("plist2").innerHTML=html;$("pfoot").classList.toggle("hide",!has);
+  $("pdock").classList.toggle("hide",!has||!pdockOpen);$("pdockOpen").classList.toggle("hide",!has||pdockOpen);
+  document.body.classList.toggle("pdock-on",has&&pdockOpen);}
+function setPdock(o){pdockOpen=o;try{localStorage.setItem("pdock",o?"1":"0");}catch(e){}renderPartners();}
+$("pdockOpen").addEventListener("click",()=>setPdock(true));$("pdockClose").addEventListener("click",()=>setPdock(false));
+function renderPartAdmin(){const L=S.partners||[];
+  $("pAdminList").innerHTML=L.length?L.map((p,i)=>`<div class="mrow"><div class="prow-a">${safeUrl(p.logo_url)?`<img src="${esc(p.logo_url)}" alt="">`:""}<h3>${esc(p.name||"Sans nom")}</h3></div>
+    <span class="st">${["Discord","Twitch","YouTube"].filter((t,j)=>safeUrl(p[["discord_url","twitch_url","youtube_url"][j]])).join(", ")||"Aucun lien"}</span>
+    ${i?`<button class="sm" data-pup="${p.id}" title="Monter">Monter</button>`:""}${i<L.length-1?`<button class="sm" data-pdown="${p.id}" title="Descendre">Descendre</button>`:""}
+    <button class="sm" data-pedit="${p.id}">Modifier</button><button class="sm danger" data-pdel="${p.id}">Supprimer</button></div>`).join(""):`<p class="empty">Aucun partenaire pour l'instant.</p>`;}
+function resetPForm(){S.pEdit=null;["pName","pDiscord","pTwitch","pYoutube"].forEach(k=>$(k).value="");setLogo("pLogo","");errList("pErr",[]);$("pSave").textContent="Ajouter le partenaire";$("pCancel").classList.add("hide");}
+$("pCancel").addEventListener("click",resetPForm);
+$("pForm").addEventListener("submit",async e=>{e.preventDefault();const er=[];
+  const v={name:$("pName").value.trim()||null};
+  for(const [id,k,lbl] of [["pLogoUrl","logo_url","du logo"],["pDiscord","discord_url","Discord"],["pTwitch","twitch_url","Twitch"],["pYoutube","youtube_url","YouTube"]]){
+    const raw=$(id).value.trim(),u=normUrl(raw);if(raw&&!u)er.push(`L'adresse ${lbl.startsWith("du")?lbl:"du lien "+lbl} n'est pas valide (https://…).`);v[k]=u||null;}
+  if(!Object.values(v).some(Boolean))er.push("Remplis au moins une ligne.");
+  if(er.length)return errList("pErr",er);
+  $("pSave").disabled=true;
+  const q=S.pEdit?sb.from("partners").update(v).eq("id",S.pEdit):sb.from("partners").insert({...v,position:(S.partners?.length||0)});
+  const {error}=await q;$("pSave").disabled=false;if(error)return errList("pErr",[error.message]);
+  resetPForm();loadPartners();});
+$("pAdminList").addEventListener("click",async e=>{const b=e.target.closest("button");if(!b)return;const L=S.partners||[];
+  if(b.dataset.pedit){const p=L.find(x=>x.id===b.dataset.pedit);if(!p)return;S.pEdit=p.id;$("pName").value=p.name||"";$("pDiscord").value=p.discord_url||"";$("pTwitch").value=p.twitch_url||"";$("pYoutube").value=p.youtube_url||"";setLogo("pLogo",p.logo_url||"");
+    $("pSave").textContent="Enregistrer les modifications";$("pCancel").classList.remove("hide");$("pForm").scrollIntoView({behavior:"smooth",block:"start"});return;}
+  if(b.dataset.pdel){if(b.dataset.c!=="1"){b.dataset.c="1";b.textContent="Confirmer";return;}
+    const {error}=await sb.from("partners").delete().eq("id",b.dataset.pdel);if(error)return errList("pErr",[error.message]);if(S.pEdit===b.dataset.pdel)resetPForm();return loadPartners();}
+  const id=b.dataset.pup||b.dataset.pdown;if(!id)return;const i=L.findIndex(x=>x.id===id),j=b.dataset.pup?i-1:i+1;if(j<0||j>=L.length)return;
+  const order=[...L];[order[i],order[j]]=[order[j],order[i]];
+  const res=await Promise.all(order.map((p,k)=>sb.from("partners").update({position:k}).eq("id",p.id)));
+  const err=res.find(r=>r.error);if(err)errList("pErr",[err.error.message]);loadPartners();});
+loadPartners();
 
 /* ---------- statistiques ---------- */
 async function loadStats(){
