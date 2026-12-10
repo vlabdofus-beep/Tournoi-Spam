@@ -1,0 +1,102 @@
+<style>
+/* VOICE  : soirée de compétition, ambiance arène nocturne, pas de bling
+   IDEA   : une main de 4 cartes officielles abattue sous le titre, comme au moment du draft
+   COLOUR : nuit violette #0c0718, violet profond #241042, or légendaire #ffc83d, lueurs des 4 éléments
+   TYPE   : Lilita One (police du jeu) pour l'affichage, Inter pour le texte
+   LAYOUT : titre centré, éventail de cartes au cœur, récompenses puis dates, appel final en pied */
+@font-face{font-family:"LO";src:url(/assets/LilitaOne-Regular-C8J_njg9.ttf)}
+@font-face{font-family:"IN";src:url(/assets/Inter_18pt-Regular-BpskOkD5.ttf)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#05030b}
+#poster{position:relative;width:1080px;height:1350px;overflow:hidden;color:#f4eefe;font-family:"IN",system-ui,sans-serif;
+  background:radial-gradient(900px 620px at 50% 47%,#3a1b6e 0%,#1d0d3a 48%,#0c0718 78%)}
+#poster .fog{position:absolute;inset:0;background:url(/img/spamdex/fog-voronoi01.webp) center/cover;opacity:.14;mix-blend-mode:screen}
+#poster .fog2{position:absolute;inset:0;background:url(/img/spamdex/fog-noise09.webp) center/700px;opacity:.07;mix-blend-mode:overlay}
+#poster .vig{position:absolute;inset:0;background:radial-gradient(1200px 900px at 50% 45%,transparent 55%,rgba(3,2,8,.85) 100%)}
+/* lueurs des éléments derrière l'éventail */
+.glow{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55}
+/* en-tête */
+.head{position:absolute;top:70px;left:0;right:0;text-align:center}
+.kick{font-size:24px;letter-spacing:.02em;color:#c9b8f0}
+.kick b{color:#ffc83d;font-weight:400}
+.title{font-family:"LO";font-size:178px;line-height:.86;margin-top:18px;color:#fff;
+  text-shadow:0 6px 0 #7a3cff,0 14px 0 #2a0f5c,0 26px 40px rgba(0,0,0,.6)}
+.title span{display:block;color:#ffc83d;text-shadow:0 6px 0 #b86a00,0 14px 0 #4a2300,0 26px 40px rgba(0,0,0,.6)}
+.mode{display:inline-flex;align-items:center;gap:16px;margin-top:34px;font-family:"LO";font-size:40px;color:#fff}
+.mode i{font-style:normal;font-family:"LO";font-size:26px;color:#0c0718;background:#5ff0ff;padding:7px 16px 5px;border-radius:6px;transform:rotate(-3deg);box-shadow:0 0 24px rgba(95,240,255,.45)}
+/* éventail de cartes */
+.hand{position:absolute;left:50%;top:590px;width:0;height:0}
+.card{position:absolute;width:214px;aspect-ratio:138/197.3;left:-107px;top:-152px;transform-origin:50% 140%;
+  filter:drop-shadow(0 22px 26px rgba(0,0,0,.65))}
+.card .clip{position:absolute;inset:0;border-radius:11px;overflow:hidden}
+.card .art{position:absolute;inset:0;background-size:cover;background-position:50% 0}
+.card .body{position:absolute;inset:0;background-size:100% 100%}
+.card .shade{position:absolute;left:0;right:0;top:0;height:17%;background:linear-gradient(rgba(6,3,16,.85),rgba(6,3,16,0))}
+.card .ico{position:absolute;width:30%;aspect-ratio:1;left:-10%;top:-6%;background-size:contain;background-repeat:no-repeat;filter:drop-shadow(0 4px 6px rgba(0,0,0,.6))}
+.card .rar{position:absolute;width:30%;aspect-ratio:2/1;left:35%;bottom:-6%;background:url(/data/img/frame/rarity-legendary.webp) center/contain no-repeat}
+.card .nm{position:absolute;left:0;right:0;top:66%;text-align:center;font-family:"LO";font-size:40px;color:#fff;text-shadow:0 3px 0 rgba(0,0,0,.35)}
+.card .sub{position:absolute;left:0;right:0;top:81%;text-align:center;font-size:15px;color:rgba(255,255,255,.82)}
+/* bloc récompenses */
+.prizes{position:absolute;top:842px;left:90px;right:90px;display:grid;grid-template-columns:1.05fr 1fr;align-items:stretch;
+  background:linear-gradient(180deg,rgba(36,16,66,.92),rgba(20,9,40,.92));border:2px solid rgba(255,200,61,.55);border-radius:18px;
+  box-shadow:0 0 0 6px rgba(255,200,61,.08),0 30px 60px rgba(0,0,0,.5)}
+.prize{padding:26px 34px 24px;text-align:center}
+.prize+.prize{border-left:2px solid rgba(255,255,255,.08)}
+.prize .lbl{font-size:22px;color:#c9b8f0}
+.prize .big{font-family:"LO";font-size:96px;line-height:1;color:#ffc83d;margin-top:6px;text-shadow:0 5px 0 #8a4f00}
+.prize .mid{font-family:"LO";font-size:46px;line-height:1.05;color:#fff;margin-top:14px}
+.prize .note{font-size:20px;color:#c9b8f0;margin-top:8px}
+.tag{position:absolute;top:1046px;left:0;right:0;text-align:center;font-size:24px;color:#e7defa}
+/* dates */
+.dates{position:absolute;top:1100px;left:90px;right:90px;display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.date{border-radius:14px;padding:18px 24px;background:rgba(12,7,24,.72);border:2px solid rgba(201,184,240,.22);display:flex;align-items:center;gap:20px}
+.date.final{border-color:#5ff0ff;box-shadow:0 0 30px rgba(95,240,255,.18)}
+.date .cal{flex:none;width:78px;text-align:center;border-radius:10px;background:#241042;padding:8px 0 6px}
+.date.final .cal{background:#5ff0ff;color:#0c0718}
+.date .cal small{display:block;font-size:15px;opacity:.85}
+.date .cal b{display:block;font-family:"LO";font-weight:400;font-size:40px;line-height:1}
+.date h3{font-family:"LO";font-weight:400;font-size:30px;line-height:1.05}
+.date p{font-size:19px;color:#c9b8f0;margin-top:4px}
+/* pied */
+.foot{position:absolute;left:0;right:0;bottom:44px;display:flex;justify-content:center;align-items:center;gap:22px}
+.req{display:flex;align-items:center;gap:12px;font-family:"LO";font-size:28px;color:#ffc83d}
+.req img{height:34px}
+.cta{font-family:"LO";font-size:28px;color:#0c0718;background:#ffc83d;padding:12px 24px 10px;border-radius:10px;box-shadow:0 6px 0 #9a5a00}
+.sep{width:2px;height:34px;background:rgba(255,255,255,.18)}
+</style>
+<div id="poster">
+  <div class="fog"></div><div class="fog2"></div>
+  <div class="glow" style="width:420px;height:360px;left:110px;top:430px;background:#ff5a2a"></div>
+  <div class="glow" style="width:420px;height:360px;left:300px;top:380px;background:#2f8fff"></div>
+  <div class="glow" style="width:420px;height:360px;left:420px;top:420px;background:#3ccf5c"></div>
+  <div class="glow" style="width:420px;height:360px;left:560px;top:450px;background:#d0893e"></div>
+  <div class="vig"></div>
+
+  <div class="head">
+    <p class="kick">Tournoi communautaire <b>SPAM</b></p>
+    <h1 class="title">Skilled<span>Cup</span></h1>
+  </div>
+
+  <div class="hand" id="hand"></div>
+
+  <div class="prizes">
+    <div class="prize"><p class="lbl">Vainqueur</p><p class="big">50 €</p></div>
+    <div class="prize"><p class="lbl">Du 2<sup>e</sup> au 8<sup>e</sup></p><p class="mid">Pass<br>&amp; orbes</p><p class="note">à se partager</p></div>
+  </div>
+  <p class="tag">Une semaine de qualifs. Un dimanche pour soulever la coupe.</p>
+
+  <div class="dates">
+    <div class="date"><div class="cal"><small>lun.</small><b>14</b></div><div><h3>Qualifications</h3><p>du lundi 14 au samedi 19 décembre</p></div></div>
+    <div class="date final"><div class="cal"><small>dim.</small><b>20</b></div><div><h3>Le tournoi</h3><p>dimanche 20 décembre, 20 h</p></div></div>
+  </div>
+
+  <div class="foot">
+    <p class="req"><img src="/img/spamdex/rarity-legendary.png" alt="">Réservé au top 16 Légende</p>
+    <span class="sep"></span>
+    <p class="cta">Inscriptions : spam-league.fr</p>
+  </div>
+</div>
+<script>
+const C=[["fire","esprit_feu.6e135e24","Feu","Esprit Feu",-21,-250,34],["water","esprit_eau.dc059585","Eau","Esprit Eau",-7,-84,6],["nature","esprit_nature.40fb9c03","Plante","Esprit Nature",7,84,6],["earth","esprit_terre.821d5fd6","Terre","Esprit Terre",21,250,34]];
+document.getElementById("hand").innerHTML=C.map(([el,art,nm,sub,rot,dx,dy])=>`<div class="card" style="transform:translate(${dx}px,${dy}px) rotate(${rot}deg)"><div class="clip"><div class="art" style="background-image:url(/data/img/illustrations/512/${art}.webp)"></div><div class="body" style="background-image:url(/data/img/frame/body-${el}.webp)"></div><div class="shade"></div><p class="nm">${nm}</p><p class="sub">${sub}</p></div><div class="ico" style="background-image:url(/data/img/elements/${el}.webp)"></div><div class="rar"></div></div>`).join("");
+</script>
