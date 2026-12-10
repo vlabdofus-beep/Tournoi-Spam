@@ -27,9 +27,10 @@ html,body{background:#05030b}
 /* éventail de cartes */
 .hand{position:absolute;left:50%;top:650px;width:0;height:0}
 .card{position:absolute;width:224px;aspect-ratio:138/197.3;left:-112px;top:-160px;transform-origin:50% 140%;
-  filter:drop-shadow(0 22px 26px rgba(0,0,0,.65))}
-.card .clip{position:absolute;inset:0;border-radius:11px;overflow:hidden}
-.card .art{position:absolute;inset:0;background-size:cover;background-position:50% 0}
+  filter:drop-shadow(0 26px 30px rgba(0,0,0,.7))}
+.card .clip{position:absolute;inset:0;border-radius:14px;overflow:hidden;box-shadow:0 0 0 4px #f4eefe,0 0 0 6px rgba(12,7,24,.6),0 0 46px var(--gl)}
+.card .art{position:absolute;inset:0;background-size:cover;background-position:50% 50%}
+.card .sheen{position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.18) 0%,rgba(255,255,255,0) 38%,rgba(0,0,0,0) 70%,rgba(0,0,0,.25) 100%)}
 .card .body{position:absolute;inset:0;background-size:100% 100%}
 .card .shade{position:absolute;left:0;right:0;top:0;height:17%;background:linear-gradient(rgba(6,3,16,.85),rgba(6,3,16,0))}
 .card .ico{position:absolute;width:30%;aspect-ratio:1;left:-10%;top:-6%;background-size:contain;background-repeat:no-repeat;filter:drop-shadow(0 4px 6px rgba(0,0,0,.6))}
@@ -66,10 +67,10 @@ html,body{background:#05030b}
 </style>
 <div id="poster">
   <div class="fog"></div><div class="fog2"></div>
-  <div class="glow" style="width:420px;height:360px;left:110px;top:430px;background:#ff5a2a"></div>
-  <div class="glow" style="width:420px;height:360px;left:300px;top:380px;background:#2f8fff"></div>
-  <div class="glow" style="width:420px;height:360px;left:420px;top:420px;background:#3ccf5c"></div>
-  <div class="glow" style="width:420px;height:360px;left:560px;top:450px;background:#d0893e"></div>
+  <div class="glow" style="width:420px;height:360px;left:100px;top:450px;background:#ff6a2a"></div>
+  <div class="glow" style="width:420px;height:360px;left:290px;top:380px;background:#d84ad0"></div>
+  <div class="glow" style="width:420px;height:360px;left:420px;top:450px;background:#e8c23a"></div>
+  <div class="glow" style="width:420px;height:360px;left:580px;top:420px;background:#3ccf5c"></div>
   <div class="vig"></div>
 
   <div class="head">
@@ -98,6 +99,6 @@ html,body{background:#05030b}
   </div>
 </div>
 <script>
-(()=>{const C=[["fire","esprit_feu.6e135e24","Feu","Esprit Feu",-19,-250,28],["water","esprit_eau.dc059585","Eau","Esprit Eau",-7,-88,4],["nature","esprit_nature.40fb9c03","Plante","Esprit Nature",7,88,4],["earth","esprit_terre.821d5fd6","Terre","Esprit Terre",19,250,28]];
-document.getElementById("hand").innerHTML=C.map(([el,art,nm,sub,rot,dx,dy])=>`<div class="card" style="transform:translate(${dx}px,${dy}px) rotate(${rot}deg)"><div class="clip"><div class="art" style="background-image:url(/data/img/illustrations/512/${art}.webp)"></div><div class="body" style="background-image:url(/data/img/frame/body-${el}.webp)"></div><div class="shade"></div><p class="nm">${nm}</p><p class="sub">${sub}</p></div><div class="ico" style="background-image:url(/data/img/elements/${el}.webp)"></div><div class="rar"></div></div>`).join("");})();
+(()=>{const C=[["keria_lensorcelee.9ad28244",-15,-262,38,1.0,1,"#ff6a2a"],["chouette_polychrome.b004d4a2",6,-92,-14,1.05,3,"#ff5fcf"],["shinobi_eclairant.6024e210",-4,78,22,.97,2,"#ffd84a"],["verdelune.5607e9a8",11,252,-2,1.02,4,"#3ccf5c"]];
+document.getElementById("hand").innerHTML=C.map(([art,rot,dx,dy,sc,z,gl])=>`<div class="card" style="z-index:${z};transform:translate(${dx}px,${dy}px) rotate(${rot}deg) scale(${sc});--gl:${gl}"><div class="clip"><div class="art" style="background-image:url(/data/img/illustrations/1024/${art}.webp)"></div><div class="sheen"></div></div></div>`).join("");})();
 </script>
