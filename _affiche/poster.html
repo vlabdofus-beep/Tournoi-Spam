@@ -98,6 +98,6 @@ html,body{background:#05030b}
   </div>
 </div>
 <script>
-const C=[["fire","esprit_feu.6e135e24","Feu","Esprit Feu",-21,-250,34],["water","esprit_eau.dc059585","Eau","Esprit Eau",-7,-84,6],["nature","esprit_nature.40fb9c03","Plante","Esprit Nature",7,84,6],["earth","esprit_terre.821d5fd6","Terre","Esprit Terre",21,250,34]];
-document.getElementById("hand").innerHTML=C.map(([el,art,nm,sub,rot,dx,dy])=>`<div class="card" style="transform:translate(${dx}px,${dy}px) rotate(${rot}deg)"><div class="clip"><div class="art" style="background-image:url(/data/img/illustrations/512/${art}.webp)"></div><div class="body" style="background-image:url(/data/img/frame/body-${el}.webp)"></div><div class="shade"></div><p class="nm">${nm}</p><p class="sub">${sub}</p></div><div class="ico" style="background-image:url(/data/img/elements/${el}.webp)"></div><div class="rar"></div></div>`).join("");
+(()=>{const C=[["fire","esprit_feu.6e135e24","Feu","Esprit Feu",-21,-250,34],["water","esprit_eau.dc059585","Eau","Esprit Eau",-7,-84,6],["nature","esprit_nature.40fb9c03","Plante","Esprit Nature",7,84,6],["earth","esprit_terre.821d5fd6","Terre","Esprit Terre",21,250,34]];
+document.getElementById("hand").innerHTML=C.map(([el,art,nm,sub,rot,dx,dy])=>`<div class="card" style="transform:translate(${dx}px,${dy}px) rotate(${rot}deg)"><div class="clip"><div class="art" style="background-image:url(/data/img/illustrations/512/${art}.webp)"></div><div class="body" style="background-image:url(/data/img/frame/body-${el}.webp)"></div><div class="shade"></div><p class="nm">${nm}</p><p class="sub">${sub}</p></div><div class="ico" style="background-image:url(/data/img/elements/${el}.webp)"></div><div class="rar"></div></div>`).join("");})();
 </script>
