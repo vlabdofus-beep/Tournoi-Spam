@@ -14,7 +14,7 @@ html,body{background:#05030b}
 #poster .fog2{position:absolute;inset:0;background:url(/img/spamdex/fog-noise09.webp) center/700px;opacity:.07;mix-blend-mode:overlay}
 #poster .vig{position:absolute;inset:0;background:radial-gradient(1200px 900px at 50% 45%,transparent 55%,rgba(3,2,8,.85) 100%)}
 /* lueurs des éléments derrière l'éventail */
-.glow{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55}
+.glow{position:absolute;border-radius:50%;filter:blur(80px);opacity:.5}
 /* en-tête */
 .head{position:absolute;top:52px;left:0;right:0;text-align:center}
 .kick{font-size:24px;letter-spacing:.02em;color:#c9b8f0}
@@ -25,8 +25,8 @@ html,body{background:#05030b}
 .mode{display:inline-flex;align-items:center;gap:16px;margin-top:40px;font-family:"LO";font-size:40px;color:#fff}
 .mode i{font-style:normal;font-family:"LO";font-size:26px;color:#0c0718;background:#5ff0ff;padding:7px 16px 5px;border-radius:6px;transform:rotate(-3deg);box-shadow:0 0 24px rgba(95,240,255,.45)}
 /* éventail de cartes */
-.hand{position:absolute;left:50%;top:668px;width:0;height:0}
-.card{position:absolute;width:214px;aspect-ratio:138/197.3;left:-107px;top:-152px;transform-origin:50% 140%;
+.hand{position:absolute;left:50%;top:622px;width:0;height:0}
+.card{position:absolute;width:224px;aspect-ratio:138/197.3;left:-112px;top:-160px;transform-origin:50% 140%;
   filter:drop-shadow(0 22px 26px rgba(0,0,0,.65))}
 .card .clip{position:absolute;inset:0;border-radius:11px;overflow:hidden}
 .card .art{position:absolute;inset:0;background-size:cover;background-position:50% 0}
@@ -37,7 +37,7 @@ html,body{background:#05030b}
 .card .nm{position:absolute;left:0;right:0;top:66%;text-align:center;font-family:"LO";font-size:40px;color:#fff;text-shadow:0 3px 0 rgba(0,0,0,.35)}
 .card .sub{position:absolute;left:0;right:0;top:81%;text-align:center;font-size:15px;color:rgba(255,255,255,.82)}
 /* bloc récompenses */
-.prizes{position:absolute;top:868px;left:90px;right:90px;display:grid;grid-template-columns:1.05fr 1fr;align-items:stretch;
+.prizes{position:absolute;top:884px;left:90px;right:90px;display:grid;grid-template-columns:1.05fr 1fr;align-items:stretch;
   background:linear-gradient(180deg,rgba(36,16,66,.92),rgba(20,9,40,.92));border:2px solid rgba(255,200,61,.55);border-radius:18px;
   box-shadow:0 0 0 6px rgba(255,200,61,.08),0 30px 60px rgba(0,0,0,.5)}
 .prize{padding:20px 30px 18px;text-align:center;display:flex;flex-direction:column;justify-content:center}
@@ -46,7 +46,7 @@ html,body{background:#05030b}
 .prize .big{font-family:"LO";font-size:84px;line-height:1;color:#ffc83d;margin-top:4px;text-shadow:0 5px 0 #8a4f00}
 .prize .mid{font-family:"LO";font-size:40px;line-height:1.05;color:#fff;margin-top:8px}
 .prize .note{font-size:19px;color:#c9b8f0;margin-top:6px}
-.tag{position:absolute;top:1062px;left:0;right:0;text-align:center;font-size:24px;color:#e7defa}
+.tag{position:absolute;top:1068px;left:0;right:0;text-align:center;font-size:24px;color:#e7defa}
 /* dates */
 .dates{position:absolute;top:1112px;left:90px;right:90px;display:grid;grid-template-columns:1fr 1fr;gap:18px}
 .date{border-radius:14px;padding:18px 24px;background:rgba(12,7,24,.72);border:2px solid rgba(201,184,240,.22);display:flex;align-items:center;gap:20px}
@@ -87,7 +87,7 @@ html,body{background:#05030b}
   <p class="tag">Une semaine de qualifs. Un dimanche pour soulever la coupe.</p>
 
   <div class="dates">
-    <div class="date"><div class="cal"><small>lun.</small><b>14</b></div><div><h3>Qualifications</h3><p>du lundi 14 au samedi 19 décembre</p></div></div>
+    <div class="date"><div class="cal"><small>lun.</small><b>14</b></div><div><h3>Qualifications</h3><p>du 14 au 19 décembre</p></div></div>
     <div class="date final"><div class="cal"><small>dim.</small><b>20</b></div><div><h3>Le tournoi</h3><p>dimanche 20 décembre, 20 h</p></div></div>
   </div>
 
@@ -98,6 +98,6 @@ html,body{background:#05030b}
   </div>
 </div>
 <script>
-(()=>{const C=[["fire","esprit_feu.6e135e24","Feu","Esprit Feu",-21,-250,34],["water","esprit_eau.dc059585","Eau","Esprit Eau",-7,-84,6],["nature","esprit_nature.40fb9c03","Plante","Esprit Nature",7,84,6],["earth","esprit_terre.821d5fd6","Terre","Esprit Terre",21,250,34]];
+(()=>{const C=[["fire","esprit_feu.6e135e24","Feu","Esprit Feu",-20,-262,30],["water","esprit_eau.dc059585","Eau","Esprit Eau",-7,-88,4],["nature","esprit_nature.40fb9c03","Plante","Esprit Nature",7,88,4],["earth","esprit_terre.821d5fd6","Terre","Esprit Terre",20,262,30]];
 document.getElementById("hand").innerHTML=C.map(([el,art,nm,sub,rot,dx,dy])=>`<div class="card" style="transform:translate(${dx}px,${dy}px) rotate(${rot}deg)"><div class="clip"><div class="art" style="background-image:url(/data/img/illustrations/512/${art}.webp)"></div><div class="body" style="background-image:url(/data/img/frame/body-${el}.webp)"></div><div class="shade"></div><p class="nm">${nm}</p><p class="sub">${sub}</p></div><div class="ico" style="background-image:url(/data/img/elements/${el}.webp)"></div><div class="rar"></div></div>`).join("");})();
 </script>
